@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# kastel sur Kubernetes : même image que le docker-compose (non root, données dans /data).
+# Mise à jour : helm upgrade kastel <chart> --reuse-values --set image.tag=<version> (ou Argo CD / Flux qui suivent
+# image.tag) ; pas de service ksocle-maj en Kubernetes (le contrôleur du cluster fait ce travail).
+
+image:
+  repository: ghcr.io/komavil/kastel
+  # vide = appVersion du chart ; épingler une version (ou une empreinte avec digest) en production
+  tag: ""
+  # sha256:… : image tirée par empreinte (prioritaire sur tag), celle annoncée par la release (kastel-<v>-image.json)
+  digest: ""
+  pullPolicy: IfNotPresent
+
+# Adresse de kastel vue par les navigateurs et par vCenter (certificat autosigné créé au premier démarrage avec ce
+# SAN) ; obligatoire. Noms supplémentaires du certificat : noms (liste).
+adresse: ""
+noms: []
+
+# Certificat propre à la place de l'autosigné : secret TLS existant (clés tls.crt / tls.key), monté en lecture seule
+tlsSecret: ""
+
+# HTTPS de bout en bout : le plugin du vSphere Client épingle ce certificat, pas de terminaison TLS devant
+# (LoadBalancer, NodePort ou passage TCP / TLS passthrough d'un contrôleur d'entrée).
+service:
+  type: ClusterIP
+  port: 443
+  nodePort: null
+  annotations: {}
+
+persistence:
+  # base, secrets, certificat, dépôts de sauvegarde montés par l'hôte : un seul pod écrit (SQLite) → ReadWriteOnce
+  enabled: true
+  size: 20Gi
+  storageClass: ""
+  existingClaim: ""
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    memory: 2Gi
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+podAnnotations: {}
+tz: Europe/Paris

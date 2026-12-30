@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Service de kastel. L'unité commune de ksocle ne convient pas : kastel tourne en root (montages, périphériques, exécution du moteur de
+# données). Le reste (moteur root, premier démarrage, configuration signée, coupure) est fabriqué par « kastel-ctl unites ».
+[Unit]
+Description=kastel : contrôleur de sauvegarde (interface web, API, plugin vSphere Client, planificateur)
+# socle-config-arret : à l'arrêt, les réglages en service sont relus une fois ce service arrêté
+After=network-online.target kastel-premier.service kastel-socle.service kastel-coupure.service remote-fs.target nftables.service socle-config-arret.service
+Wants=network-online.target kastel-socle.service kastel-coupure.service
+Requires=kastel-premier.service nftables.service
+OnFailure=kastel-echec.service
+
+[Service]
+Environment=KASTEL_VEX=/usr/share/kastel/vex.cdx.json:/usr/lib/socle-immuable/vex.cdx.json
+# paramètres et compte initial : écrits par le moteur root depuis la configuration signée, en RAM
+EnvironmentFile=/run/kastel-env/kastel.env
+Environment=PYTHONPATH=/usr/lib/kastel
+Environment=KASTEL_APPLIANCE=1
+# accès scellés : copie qui fait foi demandée au moteur root ; clé des sessions en RAM, jamais sur le disque de données
+Environment=KASTEL_SCEAU_SOCK=/run/kastel-socle/socle.sock
+Environment=KASTEL_CLE_SESSION=/run/kastel/session.key
+# pause posée par le moteur juste avant une mise en service : aucun nouveau travail (kastel/travaux.py)
+Environment=KASTEL_PAUSE=/run/kastel-socle/pause.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+WorkingDirectory=/
+# root : montage des dépôts NFS, des points (FUSE), bac à sable qui lit les disques des VM, adresses de la carte de test ; /sys
+# accessible en écriture (rescan SCSI et retrait des disques rattachés à chaud)
+ExecStart=/usr/bin/python3 -P -s -m kastel.cli serve --host 0.0.0.0 --port 443
+ExecStartPost=+/bin/rm -f /etc/issue.d/kastel-erreur.issue
+RuntimeDirectory=kastel
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectControlGroups=yes
+# propriétés de déploiement (mot de passe initial) : lues par le moteur root seulement
+InaccessiblePaths=-/usr/bin/vmware-rpctool -/usr/lib/x86_64-linux-gnu/libguestlib.so.0
+LockPersonality=yes
+Restart=on-failure
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# kastel-hv-agent — agent kastel pour un hôte Microsoft Hyper-V (Windows Server 2016 et suivants) : service Windows
+# léger, connexion sortante TLS (certificat de l'appliance épinglé) ; lit les zones modifiées (RCT) des disques
+# d'un point de contrôle de récupération et les pousse à l'appliance, réécrit les disques à la restauration.
+[package]
+name = "kastel-hv-agent"
+version = "0.0.1-alpha"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+description = "Agent kastel pour Microsoft Hyper-V (sauvegarde RCT sans agent dans l'invité)"
+
+[[bin]]
+name = "kastel-hv-agent"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+ureq = { version = "2.12", default-features = false, features = ["tls", "json"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-service = "0.7"
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation", "Win32_Storage_Vhd", "Win32_Storage_FileSystem", "Win32_System_IO", "Win32_Security",
+  "Win32_System_Threading", "Win32_System_Ioctl",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = true

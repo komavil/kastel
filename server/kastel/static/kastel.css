@@ -1,0 +1,459 @@
+/* kastel — styles propres à kastel (les composants communs, repris de kstore, sont dans styles.css). Toutes les
+   couleurs passent par les variables du thème : lisibles en clair comme en sombre, texte ≥ 12 px. */
+
+/* ---------------------------------------------------------------- connexion, assistant */
+.kastel .wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- tableau de bord */
+.kastel .stack-bar { display: flex; height: 12px; border-radius: 2px; overflow: hidden; background: var(--track); margin-bottom: 8px; }
+.kastel .stack-bar .seg { min-width: 4px; }
+.kastel .seg-ok { background: var(--ok); } .kastel .seg-info { background: var(--info); } .kastel .seg-warn { background: var(--warn); }
+.kastel .seg-danger { background: var(--danger); } .kastel .seg-off { background: var(--off); flex-grow: 1; }
+.kastel .stack-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin-bottom: 12px; }
+.kastel .stack-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.kastel .stack-legend b { color: var(--text); font-weight: 500; }
+.kastel .sess-prog { display: flex; align-items: center; gap: 4px; margin: 8px 0; }
+.kastel .sess-prog .bar { width: 260px; }
+
+/* ---------------------------------------------------------------- points et vérification */
+.kastel .verif-steps { display: grid; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.kastel .verif-steps li { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13px; color: var(--text); }
+.kastel .verif-steps li .ico { width: 16px; height: 16px; }
+.kastel .verif-steps li.ok .ico { color: var(--ok); } .kastel .verif-steps li.ko .ico { color: var(--danger); } .kastel .verif-steps li.off .ico { color: var(--off); }
+.kastel .verif-steps li .muted { white-space: nowrap; }
+.kastel .chain { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.kastel .chain .ck { font-family: var(--mono); font-size: 12px; padding: 1px 6px; border: 1px solid var(--line-soft); border-radius: 2px; color: var(--text-2); }
+.kastel .chain .ck.full { border-color: var(--info-border); color: var(--info); }
+
+/* ---------------------------------------------------------------- explorateur de fichiers */
+.kastel .fx { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1000px) { .kastel .fx { grid-template-columns: minmax(0, 1fr); } }
+.kastel .fx-vols { display: flex; flex-direction: column; gap: 2px; }
+.kastel .fx-vol { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: center; padding: 8px 10px; border: 0; background: transparent;
+  color: var(--text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; border-left: 3px solid transparent; }
+.kastel .fx-vol:hover:not(:disabled) { background: var(--hover); }
+.kastel .fx-vol.on { background: var(--sel); border-left-color: var(--cyan); }
+.kastel .fx-vol:disabled { cursor: default; color: var(--text-3); }
+.kastel .fx-vol .sub { display: block; color: var(--text-2); font-size: 12px; }
+.kastel .fx-path { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 13px; margin-bottom: 10px; }
+.kastel .fx-path button { background: transparent; border: 0; color: var(--link); font: inherit; cursor: pointer; padding: 2px 4px; }
+.kastel .fx-path button:hover { text-decoration: underline; }
+.kastel .fx-path .here { color: var(--text); padding: 2px 4px; }
+.kastel .fx-name { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 0; padding: 0; font: inherit; color: var(--link); cursor: pointer; text-align: left; }
+.kastel .fx-name:hover { text-decoration: underline; }
+.kastel .fx-name .ico { width: 16px; height: 16px; color: var(--c-disks); }
+.kastel .fx-name.file .ico { color: var(--text-2); }
+.kastel .fx-sel { position: sticky; bottom: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; margin-top: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--cyan); box-shadow: var(--shadow); }
+.kastel .fx-sel .n { color: var(--text); font-weight: 500; }
+.kastel .fx-preview { max-height: 60vh; overflow: auto; }
+.kastel .tbl td.chk, .kastel .tbl th.chk { width: 34px; }
+.kastel .tbl td.num, .kastel .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kastel .mono-sm { font-family: var(--mono); font-size: 12.5px; }
+
+/* ---------------------------------------------------------------- recherche */
+.kastel .search-hero { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 12px; }
+.kastel .search-hero .field { flex: 1; min-width: 280px; }
+.kastel .search-hero .input.big { font-size: 18px; height: 44px; }
+.kastel .res-path { font-family: var(--mono); font-size: 12.5px; color: var(--text-2); overflow-wrap: anywhere; }
+.kastel .versions { display: flex; flex-wrap: wrap; gap: 6px; }
+.kastel .ver { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 1px solid var(--line-soft); border-radius: 2px; font-size: 12.5px;
+  background: transparent; color: var(--text); cursor: pointer; font-family: inherit; }
+.kastel .ver:hover { border-color: var(--cyan); color: var(--link); }
+.kastel .ver .muted { font-size: 12px; }
+
+/* ---------------------------------------------------------------- formulaires */
+.kastel .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 22px; }
+.kastel .inline-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.kastel .pick { display: flex; flex-direction: column; gap: 2px; max-height: 280px; overflow: auto; border: 1px solid var(--line-soft); padding: 4px; }
+.kastel .pick label { display: flex; gap: 8px; align-items: center; padding: 5px 8px; cursor: pointer; font-size: 13px; color: var(--text); }
+.kastel .pick label:hover { background: var(--hover); }
+.kastel .pick input { accent-color: var(--cyan); }
+.kastel .pick .sub { color: var(--text-2); font-size: 12px; margin-left: auto; }
+.kastel .fp { font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; color: var(--text); }
+
+/* ---------------------------------------------------------------- schéma vivant */
+.kastel .live-schema { background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r); padding: 16px; overflow-x: auto; }
+.kastel .live-schema svg { display: block; min-width: 1120px; width: 100%; height: auto; font-family: var(--font); }
+.kastel .live-schema .bx { fill: var(--surface-2); stroke: var(--line); stroke-width: 1; }
+.kastel .live-schema .bx-app { fill: var(--surface-2); stroke: var(--cyan); stroke-width: 1.5; }
+.kastel .live-schema .bx-iso { fill: var(--warn-bg); stroke: var(--warn-border); stroke-dasharray: 5 4; }
+.kastel .live-schema .bx-zone { fill: none; stroke: var(--line-soft); stroke-dasharray: 3 4; }
+.kastel .live-schema .nom { fill: var(--text); font-size: 15px; font-weight: 500; }
+.kastel .live-schema .t { fill: var(--text-2); font-size: 13px; }
+.kastel .live-schema .ip { fill: var(--text); font-family: var(--mono); font-size: 12.5px; }
+.kastel .live-schema .z { fill: var(--text-2); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+.kastel .live-schema .ok { fill: var(--ok); } .kastel .live-schema .ko { fill: var(--danger); } .kastel .live-schema .warn { fill: var(--warn); } .kastel .live-schema .off { fill: var(--off); }
+.kastel .live-schema .ico { color: var(--cyan); }
+.kastel .live-schema .ico-p { color: var(--c-shares); } .kastel .live-schema .ico-i { color: var(--c-disks); } .kastel .live-schema .ico-r { color: var(--c-snapshots); } .kastel .live-schema .ico-a { color: var(--c-volumes); }
+.kastel .live-schema .l { fill: none; stroke: var(--line); stroke-width: 2; }
+.kastel .live-schema .flux { fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-dasharray: 2 12; stroke-linecap: round; animation: flux 1.4s linear infinite; }
+.kastel .live-schema .flux.r { stroke: var(--c-snapshots); }
+.kastel .live-schema .flux.v { stroke: var(--c-volumes); }
+.kastel .live-schema .pointe { fill: var(--cyan); } .kastel .live-schema .pointe.r { fill: var(--c-snapshots); } .kastel .live-schema .pointe.v { fill: var(--c-volumes); }
+.kastel .live-schema .lab { fill: var(--text-2); font-size: 12px; }
+.kastel .live-schema .lab-b { fill: var(--surface); }
+.kastel .live-schema .bar-bg { fill: var(--track); } .kastel .live-schema .bar-fg { fill: var(--cyan); }
+.kastel .live-schema .disk { fill: var(--surface-3); stroke: var(--line); }
+.kastel .live-schema .led { fill: var(--ok); }
+.kastel .live-schema a text { text-decoration: none; }
+@keyframes flux { to { stroke-dashoffset: -28; } }
+@media (prefers-reduced-motion: reduce) { .kastel .live-schema .flux { animation: none; } }
+.kastel .schema-legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); margin-top: 10px; }
+.kastel .schema-legend i { display: inline-block; width: 22px; height: 0; border-top: 3px dotted; vertical-align: middle; margin-right: 6px; }
+.kastel .txt-danger { color: var(--danger); }
+.kastel .detail-point { padding: 10px 0; border-bottom: 1px solid var(--line-soft); display: grid; gap: 6px; }
+.kastel .detail-point:last-child { border-bottom: 0; }
+.kastel .live-schema .sico { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* type de session : icône et libellé sur une ligne */
+.kastel .kind-cell { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+
+/* message long (trace d'exception) : trois lignes, texte complet en infobulle et page Alertes */
+.kastel .clamp3 { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- cohérence d'un point (traitement invité) */
+.kastel details.coherence { margin: 4px 0 0; }
+.kastel details.coherence > summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-2); }
+.kastel details.coherence > summary:focus-visible { outline: 2px solid var(--focus, var(--info)); outline-offset: 2px; }
+.kastel details.coherence .verif-steps li .muted { white-space: normal; overflow-wrap: anywhere; }
+/* valeur longue (writers, bases, sortie) : sur sa propre ligne sous le libellé, pas en colonne écrasée */
+.kastel details.coherence .verif-steps li .muted.long { grid-column: 2 / -1; text-align: left; }
+/* système immuable (0.6.0) : une entrée de menu de plus, lignes resserrées pour tenir sans défilement à 1366×768 */
+/* logo (direction A) : logo.svg = variante pour fond sombre (barre du haut, bandeau de l'assistant, panneau de la
+   connexion, toujours sombres) ; logo-clair.svg sur les surfaces qui suivent le thème (bandeau du tableau de bord,
+   À propos). Une <img> SVG ne voit pas data-theme : les deux variantes sont posées, le thème en masque une. */
+.kastel .logo-clair { display: none; }
+:root[data-theme="clair"] .kastel .logo-clair { display: block; }
+:root[data-theme="clair"] .kastel .logo-sombre { display: none; }
+
+/* Nœuds kstore (0.6.2) : listes simples (droits, plan de kstore, écarts) */
+.kastel ul.plain { margin: 4px 0; padding-left: 18px; }
+.kastel ul.plain li { margin: 2px 0; }
+
+/* ---------------------------------------------------------------- module Reprise (0.6.2)
+   Couleurs des niveaux (texte toujours en couleur de texte du thème : la couleur du niveau ne sert qu'aux bordures,
+   icônes et barres). */
+.kastel { --lvl-bronze: #d08a4f; --lvl-silver: #b9c7d0; --lvl-gold: #e2b93b; --lvl-platinum: #9fc5f0; --lvl-custom: #7fb0c9; }
+:root[data-theme="clair"] .kastel { --lvl-bronze: #9a5a24; --lvl-silver: #66737c; --lvl-gold: #9c7400; --lvl-platinum: #2f6aa8; --lvl-custom: #3f7f99; }
+.kastel .pill.lvl { color: var(--text); background: transparent; border-color: currentColor; }
+.kastel .pill.lvl .ico { color: var(--lc); }
+.kastel .pill.lvl-bronze { --lc: var(--lvl-bronze); border-color: var(--lvl-bronze); } .kastel .pill.lvl-silver { --lc: var(--lvl-silver); border-color: var(--lvl-silver); }
+.kastel .pill.lvl-gold { --lc: var(--lvl-gold); border-color: var(--lvl-gold); } .kastel .pill.lvl-platinum { --lc: var(--lvl-platinum); border-color: var(--lvl-platinum); }
+.kastel .lvl-seg-bronze { background: var(--lvl-bronze); } .kastel .lvl-seg-silver { background: var(--lvl-silver); } .kastel .lvl-seg-gold { background: var(--lvl-gold); }
+.kastel .lvl-seg-platinum { background: var(--lvl-platinum); } .kastel .lvl-seg-custom { background: var(--lvl-custom); } .kastel .lvl-seg-none { background: var(--danger); }
+.kastel .levels-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom: 16px; }
+.kastel .level-card { border-top: 3px solid var(--lc, var(--line)); }
+.kastel .lvl-card-bronze { --lc: var(--lvl-bronze); } .kastel .lvl-card-silver { --lc: var(--lvl-silver); } .kastel .lvl-card-gold { --lc: var(--lvl-gold); } .kastel .lvl-card-platinum { --lc: var(--lvl-platinum); }
+.kastel .level-card .badge { margin-left: 6px; }
+.kastel .kpis-reprise { margin-top: 4px; }
+.kastel .reprise-lists { margin-top: 12px; }
+.kastel .window-row, .kastel .plan-step { border: 1px solid var(--line-soft); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 8px; }
+.kastel .plan-steps { display: grid; gap: 10px; }
+.kastel .plan-step { grid-template-columns: minmax(160px, 2fr) 90px 90px minmax(140px, 2fr) auto; align-items: end; }
+.kastel .plan-step .plan-ip { grid-column: 1 / -2; display: grid; grid-template-columns: 2fr 80px 2fr 2fr; gap: 8px; }
+.kastel .input-num { max-width: 90px; }
+/* schéma de reprise : liens colorés selon l'état (vert / orange / rouge, pointillés gris : non prévu) */
+.kastel .reprise-schema .l { fill: none; stroke-width: 2.5; }
+.kastel .reprise-schema .l.ok { stroke: var(--ok); } .kastel .reprise-schema .l.warn { stroke: var(--warn); } .kastel .reprise-schema .l.ko { stroke: var(--danger); }
+.kastel .reprise-schema .l.off { stroke: var(--off); stroke-dasharray: 6 5; }
+.kastel .reprise-schema .flux { fill: none; } .kastel .reprise-schema .flux.ok { stroke: var(--ok); } .kastel .reprise-schema .flux.warn { stroke: var(--warn); }
+.kastel .reprise-schema .flux.ko, .kastel .reprise-schema .flux.off { display: none; }
+.kastel .reprise-schema .bx-off { stroke-dasharray: 5 4; }
+.kastel .reprise-schema .nom-s { fill: var(--text); font-size: 13px; font-weight: 500; }
+.kastel .reprise-schema .ok-t { fill: var(--ok); font-size: 13px; } .kastel .reprise-schema .ko-t { fill: var(--danger); font-size: 13px; } .kastel .reprise-schema .warn-t { fill: var(--warn); font-size: 13px; }
+.kastel .reprise-schema .chip-r { stroke-width: 1.5; } .kastel .reprise-schema .chip-r.ok { fill: var(--ok-bg); stroke: var(--ok); } .kastel .reprise-schema .chip-r.ko { fill: var(--danger-bg); stroke: var(--danger); }
+.kastel .reprise-schema .chip-t { fill: var(--text); font-size: 18px; font-weight: 600; }
+.kastel .reprise-schema .g-tr { fill: none; stroke: var(--track); stroke-width: 7; }
+.kastel .reprise-schema .g-v { fill: none; stroke-width: 7; stroke-linecap: round; }
+.kastel .reprise-schema .g-v.ok { stroke: var(--ok); } .kastel .reprise-schema .g-v.warn { stroke: var(--warn); } .kastel .reprise-schema .g-v.ko { stroke: var(--danger); }
+.kastel .reprise-schema circle.ok, .kastel .reprise-schema circle.ko, .kastel .reprise-schema circle.warn, .kastel .reprise-schema circle.off { stroke: none; }
+/* feuille imprimable (rapport PRA/PCA, runbook) : toujours en clair, imprimée seule (PDF par le navigateur) */
+.kastel.print-sheet { position: fixed; inset: 0; z-index: 200; overflow: auto; background: #fff; color: #1b2a32; padding: 24px 40px; font-size: 13px; }
+.kastel.print-sheet h1 { font-size: 22px; margin: 0; color: #1b2a32; } .kastel.print-sheet h2 { font-size: 16px; margin: 22px 0 8px; color: #1b2a32; border-bottom: 1px solid #c5ced3; padding-bottom: 4px; }
+.kastel.print-sheet .muted { color: #44545c; }
+.kastel.print-sheet .tbl th, .kastel.print-sheet .tbl td, .kastel.print-sheet dt, .kastel.print-sheet dd { color: #1b2a32; border-color: #c5ced3; background: #fff; }
+.kastel .print-head { display: flex; gap: 16px; align-items: center; margin-bottom: 10px; } .kastel .print-head img { height: 40px; }
+.kastel .print-bar { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 12px; }
+.kastel .runbook { padding-left: 20px; } .kastel .runbook > li { margin: 8px 0; } .kastel .runbook ul { padding-left: 18px; } .kastel .runbook-ip { font-family: var(--mono); font-size: 12.5px; }
+@media print {
+  body.printing > *:not(.print-sheet) { display: none !important; }
+  .kastel.print-sheet { position: static; overflow: visible; padding: 0; }
+  .kastel .no-print { display: none !important; }
+  .kastel.print-sheet .tbl-wrap { overflow: visible; }
+  .kastel.print-sheet tr { break-inside: avoid; }
+}
+.kastel .modal.modal-schema { max-width: min(1240px, 96vw); width: min(1240px, 96vw); }
+.kastel .reprise-schema .pointe.ok { fill: var(--ok); } .kastel .reprise-schema .pointe.warn { fill: var(--warn); } .kastel .reprise-schema .pointe.ko { fill: var(--danger); } .kastel .reprise-schema .pointe.off { fill: var(--off); }
+.kastel .levels-grid > .card { margin-top: 0; }
+/* Reprise, continuité (0.6.3) : clés SSH, relevé des clés d'hôte, cycle de la réplique PCA, journal des adresses */
+.kastel .kc-key { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line-soft); border-radius: var(--r); padding: 8px 10px; background: var(--surface-2); }
+.kastel .kc-key code { flex: 1; font-size: 12px; word-break: break-all; color: var(--code-text, var(--text)); }
+.kastel .kc-pick label { flex-wrap: wrap; }
+.kastel .kc-fp { font-size: 12px; color: var(--text); word-break: break-all; }
+.kastel .kc-pinned { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line-soft); border-left: 3px solid var(--ok); border-radius: var(--r); }
+.kastel .kc-pinned .ico { color: var(--ok); margin-top: 2px; }
+.kastel .kc-ex { font-family: var(--mono); }
+.kastel .prio { display: flex; align-items: center; gap: 4px; margin: -4px 0 0; }
+.kastel .kc-steps { margin: 6px 0 8px 18px; padding: 0; display: grid; gap: 4px; }
+.kastel .kc-chg { display: grid; gap: 2px; font-size: 13px; }
+.kastel .kc-chg .ico { vertical-align: -2px; }
+.kastel .kc-inl { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.kastel .kc-vm { margin-top: 18px; }
+.kastel .kc-cycle { display: grid; gap: 10px; margin: 10px 0 14px; padding: 12px; border: 1px solid var(--line-soft); border-radius: var(--r); background: var(--surface-2); }
+.kastel .kc-frise { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.kastel .kc-st { display: flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px dashed var(--line); border-radius: var(--r); font-size: 13px; color: var(--text); background: var(--surface); flex-wrap: wrap; }
+.kastel .kc-st .ico { color: var(--text-2); flex: none; }
+.kastel .kc-st.on { border: 2px solid var(--cyan); font-weight: 600; }
+.kastel .kc-st.on .ico { color: var(--cyan); }
+.kastel .kc-ici { width: 100%; font-size: 12px; font-weight: 600; color: var(--cyan); }
+.kastel .kc-suites { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.kastel .kc-suites li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+.kastel .kc-suites .muted { margin-left: auto; font-size: 12px; }
+.kastel .kc-derog { border: 1px solid var(--danger); border-left-width: 3px; border-radius: var(--r); padding: 10px 12px; background: var(--danger-bg); display: grid; gap: 6px; }
+.kastel .kc-derog p { margin: 0; color: var(--text); font-size: 13px; }
+
+/* ===== onglets d'une fenêtre (K.panes) ===== */
+.kastel .panes-bar { display: inline-flex; margin-bottom: 16px; }
+.kastel .panes-bar .chip { cursor: pointer; }
+.kastel .panes-bar .chip .ico { width: 14px; height: 14px; }
+.kastel .pane[hidden] { display: none; }
+
+/* ===== identifiants invités (Infrastructure › Comptes invités, panneau d'une VM) ===== */
+.kastel .gc-aide ul { margin: 6px 0 0 18px; padding: 0; display: grid; gap: 3px; }
+.kastel .gc-aide li { font-size: 13px; }
+.kastel .gc-usages { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.kastel .gc-usage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 22px; }
+.kastel .gc-pick { max-height: 220px; }
+.kastel .gc-count { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kastel .gc-name b { font-weight: 600; }
+.kastel .gc-vms { font-size: 13px; }
+.kastel .gc-test { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.kastel .gc-tests { display: grid; gap: 2px; border-top: 1px solid var(--line-soft); }
+.kastel .gc-test-row { display: flex; align-items: center; gap: 8px; padding: 8px 2px; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
+.kastel .gc-test-res { flex: 1; display: inline-flex; align-items: center; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.kastel .gc-vm { display: grid; gap: 12px; }
+.kastel .gc-vm-sys { display: grid; gap: 8px; }
+.kastel .gc-vm-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ===== journaux SQL Server (panneau d'une VM, Reprise › Journaux SQL) ===== */
+.kastel .sql-vm { display: grid; gap: 10px; }
+.kastel .sql-db { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line-soft); border-radius: var(--r-sm); background: var(--surface-2, transparent); }
+.kastel .sql-db-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kastel .sql-db-head .pill { margin-left: auto; }
+.kastel .sql-db .label-upper { margin: 2px 0 4px; }
+.kastel .sql-reason { font-size: 13px; }
+.kastel .sql-wins { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 13px; color: var(--text); }
+.kastel .sql-wins li { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.kastel .sql-wins .ico { color: var(--acc); }
+.kastel .sql-wins-box { display: grid; gap: 4px; }
+.kastel .sql-plan:empty { display: none; }
+.kastel .form > .search { flex: 0 0 auto; max-width: none; }
+.kastel .tbl td code { white-space: nowrap; }
+.kastel .tbl td.actions .btn-row { flex-wrap: nowrap; }
+.kastel .gc-vms-cell { display: grid; gap: 6px; justify-items: start; }
+
+/* retours de compatibilité (pages/retours.js) : refuser et accepter du même poids (même style, même largeur) */
+.kastel .modal:focus { outline: none; }
+.kastel .modal:focus-visible { outline: none; }   /* conteneur focalisé à l'ouverture (aucun bouton favorisé) : pas de cadre */
+.kastel .fb-ask .modal-foot .btn-fb { min-width: 150px; justify-content: center; }
+.kastel .btn-fb { background: transparent; border-color: var(--cyan); color: var(--cyan); }
+.kastel .btn-fb:hover:not(:disabled) { background: var(--cyan-bg); color: var(--cyan-hover); }
+.kastel .fb-intro { margin: 0; color: var(--text); font-size: 14px; }
+.kastel .fb-lists { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.kastel .fb-list { border: 1px solid var(--line-soft); border-radius: var(--r-sm); padding: 10px 14px; }
+.kastel .fb-list h4, .kastel .fb-priv h4 { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--text-strong); }
+.kastel .fb-list ul, .kastel .fb-priv ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text); }
+.kastel .fb-list li, .kastel .fb-priv li { margin: 2px 0; }
+.kastel .fb-yes h4 .ico { color: var(--ok); }
+.kastel .fb-no h4 .ico { color: var(--danger); }
+.kastel .fb-where { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--text); }
+.kastel .fb-url, .kastel .fb-code { font-family: var(--mono); font-size: 12.5px; color: var(--code-text, var(--text)); overflow-wrap: anywhere; }
+.kastel .fb-lbl { display: grid; gap: 2px; justify-items: start; }
+.kastel .fb-sub, .kastel .fb-ver { font-size: 12px; color: var(--text-2); }
+.kastel .fb-ver { font-family: var(--mono); }
+.kastel .fb-meta { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; color: var(--text); }
+.kastel .fb-meta > span { display: inline-flex; align-items: center; gap: 6px; }
+.kastel .fb-raw { max-height: 52vh; font-size: 12.5px; }
+.kastel .fb-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
+.kastel .fb-col { display: grid; gap: 16px; }
+.kastel .fb-col > .card, .kastel .fb-grid > .card { margin: 0; }
+.kastel .fb-page > .card { margin-top: 16px; }
+.kastel .fb-state { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.kastel .fb-state .field-label { min-width: 120px; }
+.kastel .fb-radios { display: grid; gap: 6px; }
+.kastel .fb-privacy { display: grid; gap: 12px; }
+.kastel .fb-priv p { margin: 0; font-size: 13px; color: var(--text); }
+@media (max-width: 1180px) { .kastel .fb-grid { grid-template-columns: 1fr; } .kastel .fb-lists { grid-template-columns: 1fr; } }
+.kastel .fb-rgpd { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text); }
+.kastel .fb-rgpd li { margin: 3px 0; }
+.kastel .fb-p { margin: 0 0 4px; } .kastel .fb-p:last-child { margin-bottom: 0; }
+.kastel .fb-raw { padding: 0; }
+.kastel .fb-line { display: block; padding: 6px 12px; white-space: pre-wrap; word-break: break-all; border-bottom: 1px dashed var(--line-soft); }
+.kastel .fb-line:last-child { border-bottom: 0; }
+
+/* ---------------------------------------------------------------- protection Active Directory (pages/ad.js) */
+.kastel .ad-tabs { display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 1px solid var(--line); margin: 2px 0 14px; }
+.kastel .ad-tab { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border: 0; background: none; cursor: pointer;
+  color: var(--text-2); font: inherit; font-size: 14px; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.kastel .ad-tab .ico { width: 16px; height: 16px; }
+.kastel .ad-tab:hover { color: var(--text); background: var(--cyan-bg); }
+.kastel .ad-tab.on { color: var(--text); font-weight: 600; border-bottom-color: var(--cyan); }
+.kastel .ad-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.kastel .ad-forest-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; } .kastel .ad-forest-head .btn-row { margin: 0; }
+.kastel .ad-tools-row { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.kastel .ad-foret { display: inline-flex; align-items: center; gap: 8px; } .kastel .ad-foret .input { min-width: 220px; }
+.kastel .ad-panel:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.kastel .ad-body > .card, .kastel .ad-body > .note, .kastel .ad-body > details, .kastel .ad-body > .ad-grid2, .kastel .ad-body > .ad-rest, .kastel .ad-body > .ph-stats { margin-bottom: 16px; }
+.kastel .ad-grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.kastel .ad-grid2 > .card { margin: 0; }
+.kastel .ad-aide ul { margin: 6px 0 0; padding-left: 18px; color: var(--text); font-size: 13px; } .kastel .ad-aide li { margin: 4px 0; } .kastel .ad-aide p { margin: 0; color: var(--text); }
+/* âge des points par domaine : barre sur la durée de vie des tombstones, repères à la moitié et à 7 jours de la fin */
+.kastel .ad-doms { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.kastel .ad-dom { border: 1px solid var(--line-soft); border-left: 4px solid var(--ad-c, var(--off)); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 10px; background: var(--surface-2); }
+.kastel .ad-dom-head { display: flex; align-items: center; gap: 8px; } .kastel .ad-dom-head .ico { color: var(--c-dashboard); width: 18px; height: 18px; }
+.kastel .ad-dom-name { font-size: 16px; color: var(--text); margin-right: auto; overflow-wrap: anywhere; }
+.kastel .ad-dom-txt { display: grid; gap: 2px; font-size: 13px; color: var(--text); }
+.kastel .ad-k-ok { --ad-c: var(--ok); } .kastel .ad-k-warn { --ad-c: var(--warn); } .kastel .ad-k-danger { --ad-c: var(--danger); } .kastel .ad-k-off { --ad-c: var(--off); }
+.kastel .txt-warn { color: var(--warn); }
+.kastel .ad-age-bar { position: relative; height: 10px; border-radius: 5px; background: var(--track); border: 1px solid var(--line-soft); }
+.kastel .ad-age-fill { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p); border-radius: 5px; background: var(--ad-c, var(--off)); }
+.kastel .ad-age-mark { position: absolute; top: -4px; bottom: -4px; left: var(--p); width: 2px; background: var(--warn); }
+.kastel .ad-age-mark.ad-age-crit { background: var(--danger); }
+.kastel .ad-roles, .kastel .ad-checkpills, .kastel .ad-vals { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.kastel .ad-vals code { max-width: 360px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: bottom; }
+.kastel .ad-reasons { margin: 4px 0 0; padding-left: 16px; font-size: 12.5px; color: var(--text); } .kastel .ad-reasons li { margin: 2px 0; }
+.kastel .ad-list { margin: 0; padding-left: 18px; }
+.kastel .ad-checks li { grid-template-columns: 20px minmax(0, 1fr) auto; }
+.kastel .ad-dc-name .muted { font-size: 12.5px; }
+.kastel .ad-when .muted { font-size: 12.5px; }
+/* restauration : recherche à gauche, objet à droite */
+.kastel .ad-rest { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(0, 2.2fr); gap: 16px; align-items: start; }
+.kastel .ad-rest > .card, .kastel .ad-objzone > .card { margin: 0; }
+.kastel .ad-objs { display: grid; gap: 2px; max-height: 62vh; overflow: auto; }
+.kastel .ad-obj { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; text-align: left; width: 100%;
+  padding: 7px 8px; border: 1px solid transparent; border-radius: var(--r); background: none; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.kastel .ad-obj:hover { background: var(--hover); } .kastel .ad-obj.on { background: var(--sel); border-color: var(--cyan); }
+.kastel .ad-obj:focus-visible { outline: 2px solid var(--focus); }
+.kastel .ad-obj .ico { color: var(--c-dashboard); } .kastel .ad-obj-dn { overflow-wrap: anywhere; } .kastel .ad-obj > .muted { grid-column: 2 / -1; font-size: 12px; }
+.kastel .ad-obj .pill { justify-self: end; }
+.kastel .ad-at-btn { display: flex; align-items: flex-end; padding-bottom: 2px; }
+.kastel .ad-ck { width: 32px; }
+.kastel .ad-secu { display: grid; gap: 10px; }
+.kastel .ad-plan { display: grid; gap: 10px; } .kastel .ad-plan:empty { display: none; }
+.kastel .ad-ops, .kastel .ad-plan-doms { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; counter-reset: adop; }
+.kastel .ad-ops > li, .kastel .ad-plan-dom { border: 1px solid var(--line-soft); border-radius: var(--r); padding: 10px 12px 10px 44px; position: relative; display: grid; gap: 6px; counter-increment: adop; background: var(--surface-2); }
+.kastel .ad-ops > li::before, .kastel .ad-plan-dom::before { content: counter(adop); position: absolute; left: 10px; top: 9px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--cyan); color: var(--primary-text); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.kastel .ad-op-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--text); } .kastel .ad-op-head .ico { color: var(--c-dashboard); }
+.kastel .ad-mods { margin: 0; padding-left: 16px; font-size: 13px; color: var(--text); display: grid; gap: 3px; }
+.kastel .ad-steps { margin: 4px 0 0; padding-left: 22px; font-size: 13px; color: var(--text); columns: 2; column-gap: 28px; } .kastel .ad-steps li { margin: 2px 0; break-inside: avoid; }
+/* procédure autoritaire : étapes numérotées, commandes copiables */
+.kastel .ad-proc { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.kastel .ad-proc > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; }
+.kastel .ad-proc-n { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--cyan); color: var(--text); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.kastel .ad-proc-body { display: grid; gap: 4px; color: var(--text); } .kastel .ad-proc-body p { margin: 0; font-size: 13px; }
+.kastel .ad-cmd { display: flex; gap: 8px; align-items: flex-start; } .kastel .ad-cmd code { flex: 1; padding: 6px 8px; }
+/* point propre */
+.kastel .ad-clean { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 10px; align-items: stretch; margin: 6px 0 12px; }
+.kastel .ad-clean-step { border: 1px solid var(--line-soft); border-top: 4px solid var(--ad-c); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 4px; align-content: start; background: var(--surface-2); color: var(--text); font-size: 13px; }
+.kastel .ad-clean-step b { font-size: 16px; } .kastel .ad-clean-step .btn { justify-self: start; margin-top: 4px; }
+.kastel .ad-clean-arrow { align-self: center; color: var(--text-3); width: 20px; height: 20px; }
+.kastel .ad-cmp-stats { margin: 0 0 12px; box-shadow: none; border: 1px solid var(--line-soft); }
+.kastel .ad-essai-dom { border: 1px solid var(--line-soft); border-radius: var(--r); padding: 10px 12px; display: grid; gap: 8px; }
+@media (max-width: 1180px) { .kastel .ad-grid2, .kastel .ad-rest { grid-template-columns: 1fr; } .kastel .ad-clean { grid-template-columns: 1fr; } .kastel .ad-clean-arrow { transform: rotate(90deg); justify-self: center; } .kastel .ad-steps { columns: 1; } }
+.kastel .ad-reauth { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--edge); max-width: 360px; }
+/* Copie sur bandes LTO : cartouches (emplacement, remplissage, sélection), lecteurs d'une bandothèque locale */
+.kastel .kb-lieu, .kastel .kb-code, .kastel .kb-type, .kastel .kb-fill { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.kastel .kb-lieu .ico, .kastel .kb-code .ico { color: var(--text-2); }
+.kastel .kb-code code { font-family: var(--mono); font-size: 12.5px; color: var(--text); letter-spacing: .3px; }
+.kastel .kb-fill .bar { width: 80px; margin-right: 0; }
+.kastel .kb-fill span:last-child { font-variant-numeric: tabular-nums; color: var(--text-2); min-width: 3.2em; }
+.kastel .tbl th.kb-sel, .kastel .tbl td.kb-sel { width: 34px; text-align: center; }
+.kastel .tbl td.kb-sel input, .kastel .tbl th.kb-sel input { width: 16px; height: 16px; margin: 0; accent-color: var(--cyan); }
+.kastel .tbl td.kb-act .btn-row { flex-wrap: nowrap; gap: 2px; }
+.kastel .kb-etat { flex-wrap: nowrap; }
+.kastel .kb-drives { display: grid; gap: 8px; }
+.kastel .kb-drive { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: end; padding: 10px; border: 1px solid var(--line-soft); border-radius: var(--r); background: var(--surface-2); }
+.kastel .kb-codes { display: flex; flex-wrap: wrap; gap: 6px; }
+.kastel .kb-codes code { font-family: var(--mono); font-size: 12.5px; padding: 2px 6px; border: 1px solid var(--line-soft); border-radius: var(--r); background: var(--surface-2); }
+.kastel .kb-iqn { display: grid; gap: 6px; margin-top: 12px; }
+/* Sites de reprise du PCA : correspondances site A → site B */
+.kastel .kc-maps { display: grid; gap: 6px; }
+.kastel .kc-map { display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr) 34px; gap: 8px; align-items: center; }
+.kastel .kc-map .ico { color: var(--text-2); justify-self: center; }
+.kastel .kc-map-head { font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--text-2); }
+/* copies sur bande d'une VM (panneau de détail) : une ligne par copie */
+.kastel .kb-copies { list-style: none; margin: 0; padding: 0; }
+.kastel .kb-copy { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.kastel .kb-copy:last-child { border-bottom: 0; }
+.kastel .kb-copy-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.kastel .kb-copy-sub { font-size: 13px; flex-wrap: wrap; white-space: normal; }
+/* Nœuds kstore : second nœud d'un cluster (ajout), aperçu d'une fonction, plan du kstore, secret d'accès */
+.kastel .kst-step { display: grid; gap: 10px; padding: 12px 14px; border: 1px solid var(--line-soft); border-left: 3px solid var(--cyan); border-radius: var(--r); background: var(--surface-2); }
+.kastel .kst-step-title { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.kastel .kst-step-title .ico { color: var(--text-2); }
+.kastel .kst-preview { display: grid; gap: 12px; }
+.kastel .kst-preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 24px; align-items: start; }
+.kastel .kst-warnings li { margin: 4px 0; }
+.kastel .kst-plan { margin: 4px 0; padding-left: 22px; font-size: 13px; }
+.kastel .kst-plan li { margin: 3px 0; }
+.kastel .kst-secret { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kastel .kst-secret code { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+.kastel .kst-usage { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.kastel .kst-usage .bar { width: 90px; margin-right: 0; }
+.kastel .kst-hint { font-size: 12.5px; margin: 6px 0 0; }
+.kastel .kst-fns { margin-top: 12px; }
+.kastel .kst-pin { display: grid; gap: 8px; }
+.kastel .kst-pin-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.kastel .kst-toks { list-style: none; margin: 0; padding: 0; }
+.kastel .kst-tok { display: grid; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--line-soft); }
+.kastel .kst-tok:last-child { border-bottom: 0; }
+.kastel .kst-tok-host { display: flex; align-items: center; gap: 8px; }
+.kastel .kst-tok-host .ico { color: var(--text-2); }
+.kastel .kst-tok-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+.kastel .kst-fn-link { display: inline-flex; align-items: center; gap: 6px; }
+.kastel .kst-preview-grid > .detail-section { margin-top: 0; }
+
+/* ------------------------------------------------------------------ composants ksocle 0.5.0 (socle/socle.css, socle/aide.css)
+   Menu d'aide du logo : la barre du haut garde la palette sombre en thème clair ; le menu déroulant suit le thème
+   comme le menu utilisateur (aide.css le fait pour data-theme="clair", kastel pose data-theme="light"). */
+/* socle.css stylise .ad-aide (page Accès de ksocle) : le texte d'aide de la page Active Directory de kastel garde
+   son rendu d'avant. */
+.kastel .ad-aide { font-size: inherit; color: inherit; margin-top: 0; }
+/* ---------------------------------------------------------------- dans la coquille commune de ksocle */
+.page > .kastel { min-width: 0; }
+.kastel.tb-k { display: flex; align-items: center; gap: 10px; height: auto; background: none; min-width: 0; }
+.kastel .tb-machine, .kastel .tb-relire { color: #c1cdd4; }          /* barre du haut noire dans les deux thèmes */
+.kastel .tb-machine { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; max-width: 220px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .tb-relire { width: 34px; height: 34px; display: grid; place-items: center; background: none; border: 0; border-radius: var(--r);
+  cursor: pointer; }
+.kastel .tb-relire:hover { background: rgba(255, 255, 255, .12); color: #ffffff; }
+#k-fenetres { height: auto; background: none; }
+.kastel.k-etape { height: auto; background: none; }
+.marque .k-mot { font-size: 26px; color: var(--text); letter-spacing: .2px; }
+.marque img { width: 34px; height: 34px; vertical-align: middle; margin-right: 10px; }
+.marque-lg img { width: 52px; height: 52px; }
+.marque-lg .k-mot { font-size: 38px; }
+@media (max-width: 700px) { .kastel.tb-k { display: none; } }
+/* mêmes noms de classes dans ksocle : ce que ses règles ajouteraient aux composants de kastel */
+.kastel .ph-txt { display: block; }
+.kastel .detail { right: auto; bottom: auto; width: auto; z-index: auto; border-left: 0; }
+.kastel .detail-head { min-height: auto; background: none; }
+.kastel .kpi { box-shadow: none; flex-direction: row; }
+.kastel .seg { border: 0; border-radius: 0; overflow: visible; }
+.kastel .tbl-wrap { position: static; }
+.kastel .toast { position: static; max-width: none; }
+.kastel .vide { text-align: inherit; padding: 0; }
+.kastel.k-etape .btn-row { justify-content: flex-end; }
+/* menu entier (26 entrées et le pied) visible sans défilement dès 1366×768 */
+@media (min-width: 861px) and (max-height: 1080px) {
+  html[data-appli="kastel"] .sidenav { padding: 4px 0 6px; }
+  html[data-appli="kastel"] .nav-group { padding: 0 0 2px; }
+  html[data-appli="kastel"] .nav-group-title { padding: 3px 16px 0; line-height: 17px; }
+  html[data-appli="kastel"] .nav-item { height: 22px; font-size: 13px; }
+  html[data-appli="kastel"] .nav-item .ico { width: 16px; height: 16px; }
+  html[data-appli="kastel"] .nav-foot { padding: 3px 16px 0; line-height: 1.4; }
+}
+@media (min-width: 861px) and (min-height: 860px) and (max-height: 1080px) { html[data-appli="kastel"] .nav-item { height: 26px; } }

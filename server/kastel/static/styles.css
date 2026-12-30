@@ -1,0 +1,618 @@
+/* ==========================================================================
+   kastel — feuille de style reprise de la charte kstore (thème sombre sobre), complétée d'un thème clair
+   (contrastes WCAG AA) qui suit prefers-color-scheme ou le choix de l'utilisateur.
+   Charte d'origine — kstore : thème sombre sobre, valeurs fixées le 2026-11-15
+   et aligné sur le schéma HA validé (docs/ha-actif-passif.html).
+   Valeurs : barre du haut noire #000 (54 px), barre d'onglets #17242b (36 px, filet bas 1 px #485764,
+   onglet actif souligné 3 px #4aaed9), colonne latérale #17242b (filet droit 1 px #485764, entrée active #324f61
+   pleine largeur, sections séparées par un filet 1 px), page #17242b, cartes #21333b (rayon 3 px, arête et
+   filet d'en-tête 1 px #0e161b, ombre basse), titres #e9ecef en poids 300, boutons à plat #4aaed9 texte sombre en
+   capitales espacées, champs soulignés. Lisibilité : texte ≥ 12 px, contrastes WCAG AA (≥ 4,5:1) sur toutes les
+   surfaces, aucun gris foncé sur fond sombre.
+   La couleur de section (--acc) ne colore que les icônes ; toute
+   l'interaction (onglets, sélection, boutons, liens, focus) est cyan.
+   ========================================================================== */
+.kastel {
+  /* surfaces (relevées sur les captures) */
+  --topbar: #000000; --bg: #17242b; --nav: #17242b; --surface: #21333b; --surface-2: #1c2c34; --surface-3: #2a3f4b;
+  --hover: #2a3f4b; --sel: #324f61; --input: #17242b; --band: #273d4b;
+  /* filets */
+  --edge: #0e161b; --line: #485764; --line-soft: #34464f; --tab-base: #566572;
+  --border: var(--line); --border-soft: var(--line-soft);
+  /* texte */
+  --text: #e9ecef; --text-2: #c1cdd4; --text-3: #a6b5be;
+  /* interaction */
+  --cyan: #4aaed9; --cyan-hover: #6cbfe2; --cyan-press: #3b9ac4; --cyan-bg: rgba(74, 174, 217, .14);
+  --primary: var(--cyan); --primary-hover: var(--cyan-hover); --primary-text: #0e1a20; --link: #62b6dd; --focus: #7fcbf2;
+  /* états (lisibles ≥ 4,5:1 sur #21333b) */
+  --ok: #7cc142; --ok-bg: rgba(124, 193, 66, .12); --ok-border: #5d8f33;
+  --warn: #f0a03c; --warn-bg: rgba(240, 160, 60, .12); --warn-border: #a8702c;
+  --danger: #f77b65; --danger-bg: rgba(243, 94, 68, .12); --danger-border: #b0503f; --danger-fill: #c92100; --danger-fill-hover: #a91c00;
+  --info: #62b6dd; --info-bg: rgba(74, 174, 217, .12); --info-border: #3a7896;
+  --off: #a6b5be;
+  --r: 3px; --r-sm: 3px; --r-lg: 3px;
+  --header-h: 54px; --sub-h: 0px; --bars-h: calc(var(--header-h) + var(--sub-h)); --nav-w: 240px;
+  --font: 'Metropolis', 'Inter', 'Segoe UI', Roboto, 'Noto Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'Cascadia Mono', 'DejaVu Sans Mono', Consolas, monospace;
+  --shadow-card: 0 1px 0 var(--edge), 0 2px 3px rgba(0, 0, 0, .35);
+  --shadow: 0 2px 8px rgba(0, 0, 0, .5);
+  /* couleurs d'icônes par section (palette des icônes de catégorie, toutes ≥ 4,5:1 sur #21333b) */
+  --c-dashboard: #49afd9; --c-disks: #f0a03c; --c-volumes: #3cc4b0; --c-snapshots: #a58cf0; --c-shares: #7cc142;
+  --c-block: #ef7f62; --c-identity: #e5c24f; --c-network: #f06fb8; --c-system: #b5c3cc;
+  --acc: var(--c-dashboard);
+  /* variables ajoutées pour kastel (thèmes clair et sombre) */
+  --text-strong: #ffffff; --surface-head: #1b2a32; --track: #0e161b; --gauge-track: #0b6b98; --code-text: #dbe7ee;
+  --input-line: #8c9ba5; --input-line-hover: #c1cdd4; --input-box: #6f808b; --pre-bg: #0e161b; --pre-text: #d8e4ea;
+  --backdrop: rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+body[data-section="dashboard"] .kastel { --acc: var(--c-dashboard); --acc-rgb: 73, 175, 217; }
+body[data-section="disks"] .kastel { --acc: var(--c-disks); --acc-rgb: 240, 160, 60; }
+body[data-section="volumes"] .kastel { --acc: var(--c-volumes); --acc-rgb: 60, 196, 176; }
+body[data-section="snapshots"] .kastel { --acc: var(--c-snapshots); --acc-rgb: 165, 140, 240; }
+body[data-section="shares"] .kastel { --acc: var(--c-shares); --acc-rgb: 124, 193, 66; }
+body[data-section="block"] .kastel { --acc: var(--c-block); --acc-rgb: 239, 127, 98; }
+body[data-section="identity"] .kastel { --acc: var(--c-identity); --acc-rgb: 229, 194, 79; }
+body[data-section="network"] .kastel { --acc: var(--c-network); --acc-rgb: 240, 111, 184; }
+body[data-section="system"] .kastel { --acc: var(--c-system); --acc-rgb: 181, 195, 204; }
+.kastel { --acc-rgb: 73, 175, 217; }
+
+.kastel * { box-sizing: border-box; }
+.kastel [hidden] { display: none !important; }
+.kastel { margin: 0; padding: 0; height: 100%; }
+.kastel { font-family: var(--font); color: var(--text-2); font-size: 14px; line-height: 1.5; background: var(--bg);
+  -webkit-font-smoothing: antialiased; letter-spacing: .1px; }
+.kastel a { color: var(--link); text-decoration: none; }
+.kastel a:hover { text-decoration: underline; }
+.kastel h1, .kastel h2, .kastel h3, .kastel h4 { color: var(--text); margin: 0; font-weight: 400; }
+.kastel code, .kastel .mono { font-family: var(--mono); font-size: 12.5px; }
+.kastel code { background: var(--input); color: var(--code-text); padding: 1px 5px; border-radius: 2px; border: 1px solid var(--line-soft); }
+.kastel ::selection { background: rgba(74, 174, 217, .35); }
+.kastel :focus-visible { outline: 1px solid var(--focus); outline-offset: 1px; }
+.kastel *::-webkit-scrollbar { width: 10px; height: 10px; }
+.kastel *::-webkit-scrollbar-thumb { background: var(--line); border-radius: 0; border: 2px solid transparent; background-clip: padding-box; }
+.kastel *::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------------------------------------------------------------- icônes (traits fins) */
+.kastel .ico { width: 18px; height: 18px; flex: none; display: inline-block; vertical-align: -4px; fill: none; stroke: currentColor;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.kastel .ico-sm { width: 15px; height: 15px; vertical-align: -3px; }
+.kastel .ico-lg { width: 22px; height: 22px; }
+.kastel .ico-xl { width: 28px; height: 28px; }
+.kastel .spin-ico { animation: spin 1s linear infinite; }
+
+/* ---------------------------------------------------------------- squelette : barre noire, barre d'onglets, colonne, page */
+/* choix de la langue (2026-12-20) */
+/* menu utilisateur et « À propos de kstore » (2026-12-20) */
+
+/* barre d'onglets : les groupes de la navigation, onglet actif souligné cyan */
+
+/* ---------------------------------------------------------------- colonne latérale (sections) */
+/* menu compact : 21 entrées et 6 groupes tiennent sans défilement à 1366×768 (test_menu_tient_sans_defilement) */
+
+/* ---------------------------------------------------------------- contenu */
+.kastel .page { max-width: 1680px; margin: 0; padding: 18px 24px 110px; }
+
+/* en-tête de page : titre fin, chiffres clés en bandeau de carte */
+.kastel .ph { position: relative; display: flex; align-items: flex-end; gap: 8px 16px; padding: 0; margin-bottom: 18px; flex-wrap: wrap; }
+.kastel .ph-icon { display: none; }
+.kastel .ph-txt { min-width: 0; flex: 1 1 320px; }
+.kastel .crumbs { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text-3); flex-wrap: wrap; margin-bottom: 2px; }
+.kastel .crumbs a { color: var(--link); }
+.kastel .crumbs .ico { width: 12px; height: 12px; color: var(--text-3); vertical-align: -2px; }
+.kastel .crumbs .here { color: var(--text-2); }
+.kastel .ph h1 { font-size: 24px; font-weight: 300; line-height: 1.25; color: var(--text); letter-spacing: .2px; }
+.kastel .ph .sub { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+.kastel .ph-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.kastel .ph-stats { display: flex; flex-wrap: wrap; width: 100%; order: 5; margin-top: 8px; padding: 14px 18px 12px; gap: 10px 0;
+  background: var(--surface); border-radius: var(--r); box-shadow: var(--shadow-card); }
+.kastel .stat-chip { display: inline-flex; flex-direction: column; min-width: 150px; padding: 0 28px 0 0; margin-right: 0; }
+.kastel .stat-chip .s-lbl { font-size: 12px; color: var(--link); line-height: 1.3; }
+.kastel .stat-chip b { color: var(--text); font-size: 22px; font-weight: 300; line-height: 1.3; }
+
+/* ---------------------------------------------------------------- cartes (carte : #21333b, arête 1 px, en-tête capitales) */
+.kastel .card { background: var(--surface); border-radius: var(--r); min-width: 0; box-shadow: var(--shadow-card); }
+.kastel .card + .card, .kastel .section + .section, .kastel .card + .section, .kastel .section + .card { margin-top: 16px; }
+.kastel .grid > .card + .card, .kastel .grid > .section + .section, .kastel .dash > * + * { margin-top: 0; }
+.kastel .card-head { display: flex; align-items: center; gap: 9px; padding: 0 18px; min-height: 48px; border-bottom: 1px solid var(--edge); flex-wrap: wrap; }
+.kastel .card-head .ico { color: var(--acc); width: 20px; height: 20px; }
+.kastel .card-title { font-size: 14px; color: var(--text); font-weight: 400; flex: 1; min-width: 0; text-transform: uppercase; letter-spacing: .3px; }
+.kastel .card-title small { color: var(--text-3); font-weight: 400; font-size: 12px; margin-left: 6px; text-transform: none; letter-spacing: 0; }
+.kastel .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.kastel .card-body { padding: 16px 18px; }
+.kastel .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.kastel .grid + .grid, .kastel .grid + .card, .kastel .card + .grid { margin-top: 16px; }
+.kastel .muted { color: var(--text-3); font-size: 13px; }
+.kastel .txt { color: var(--text); }
+.kastel .big { font-size: 24px; color: var(--text); font-weight: 300; }
+.kastel .label-upper { text-transform: uppercase; letter-spacing: .6px; font-size: 12px; color: var(--text-2); font-weight: 400; margin: 16px 0 8px; }
+.kastel .label-upper:first-child { margin-top: 0; }
+.kastel .sep { height: 1px; background: var(--line-soft); margin: 14px 0; border: 0; }
+
+/* ---------------------------------------------------------------- boutons : capitales espacées, rayon 3 px */
+.kastel .btn { font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 1.1px; text-transform: uppercase; border-radius: var(--r-sm); padding: 0 14px;
+  height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 1px solid var(--cyan); background: transparent;
+  color: var(--cyan); cursor: pointer; white-space: nowrap; text-decoration: none; transition: background .1s, border-color .1s, color .1s; }
+.kastel .btn:hover:not(:disabled) { background: var(--cyan-bg); color: var(--cyan-hover); border-color: var(--cyan-hover); text-decoration: none; }
+.kastel .btn:active:not(:disabled) { background: rgba(74, 174, 217, .24); }
+.kastel .btn:disabled { opacity: .45; cursor: not-allowed; }
+.kastel .btn .ico { width: 16px; height: 16px; stroke-width: 1.8; }
+.kastel .btn-primary { background: var(--primary); border-color: var(--primary); color: var(--primary-text); }
+.kastel .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-text); }
+.kastel .btn-primary:active:not(:disabled) { background: var(--cyan-press); }
+.kastel .btn-ghost { background: transparent; border-color: transparent; color: var(--cyan); }
+.kastel .btn-ghost:hover:not(:disabled) { background: var(--cyan-bg); border-color: transparent; color: var(--cyan-hover); }
+.kastel .btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.kastel .btn-danger:hover:not(:disabled) { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+.kastel .btn-danger-fill { background: var(--danger-fill); border-color: var(--danger-fill); color: #fff; }
+.kastel .btn-danger-fill:hover:not(:disabled) { background: var(--danger-fill-hover); border-color: var(--danger-fill-hover); color: #fff; }
+.kastel .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; letter-spacing: .9px; }
+.kastel .btn-sm .ico { width: 14px; height: 14px; }
+.kastel .btn-big { height: 40px; padding: 0 20px; font-size: 13px; }
+.kastel .btn-icon { width: 36px; padding: 0; }
+.kastel .btn-icon.btn-sm { width: 28px; }
+.kastel .btn-link { background: none; border: 0; height: auto; padding: 0; color: var(--link); font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 13px; }
+.kastel .btn-link:hover:not(:disabled) { background: none; text-decoration: underline; }
+.kastel .btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ---------------------------------------------------------------- états : libellés (filet 1 px, texte coloré) */
+.kastel .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 0 9px 0 7px; border-radius: 12px;
+  border: 1px solid var(--line); color: var(--text-2); background: transparent; white-space: nowrap; line-height: 20px; }
+.kastel .pill .ico { width: 13px; height: 13px; }
+.kastel .pill-ok { color: var(--ok); border-color: var(--ok-border); background: var(--ok-bg); }
+.kastel .pill-warn { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); }
+.kastel .pill-danger { color: var(--danger); border-color: var(--danger-border); background: var(--danger-bg); }
+.kastel .pill-info { color: var(--info); border-color: var(--info-border); background: var(--info-bg); }
+.kastel .pill-off { color: var(--text-3); }
+.kastel .pill-acc { color: var(--acc); border-color: rgba(var(--acc-rgb), .5); background: rgba(var(--acc-rgb), .1); }
+.kastel .pill-pending { color: var(--warn); border-color: var(--warn-border); background: var(--warn-bg); border-style: dashed; }
+.kastel .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 0; flex: none; }
+.kastel .dot-ok { background: var(--ok); } .kastel .dot-warn { background: var(--warn); } .kastel .dot-ko { background: var(--danger); } .kastel .dot-off { background: var(--off); }
+.kastel .dot-info { background: var(--info); }
+.kastel .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 0 7px; border-radius: 2px; background: var(--surface-3);
+  color: var(--text-2); line-height: 20px; white-space: nowrap; }
+.kastel .badge-ok { background: var(--ok-bg); color: var(--ok); } .kastel .badge-warn { background: var(--warn-bg); color: var(--warn); }
+.kastel .badge-danger { background: var(--danger-bg); color: var(--danger); } .kastel .badge-info { background: var(--info-bg); color: var(--info); }
+.kastel .ok-txt { color: var(--ok); } .kastel .warn-txt { color: var(--warn); } .kastel .danger-txt { color: var(--danger); } .kastel .info-txt { color: var(--info); }
+
+/* barres et jauges (anneau fin) */
+.kastel .bar { display: inline-block; width: 110px; height: 6px; background: var(--track); border-radius: 0; overflow: hidden; vertical-align: middle; margin-right: 8px; }
+.kastel .bar-fill { display: block; height: 100%; border-radius: 0; transition: width .6s ease; }
+.kastel .bar-ok { background: var(--cyan); } .kastel .bar-warn { background: var(--warn); } .kastel .bar-danger { background: var(--danger); }
+.kastel .bar-acc { background: var(--acc); }
+.kastel .bar-lg { width: 100%; height: 10px; }
+.kastel .gauge { position: relative; width: 132px; height: 132px; flex: none; }
+.kastel .gauge svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.kastel .gauge .g-track { fill: none; stroke: var(--gauge-track); stroke-width: 9; }
+.kastel .gauge .g-val { fill: none; stroke-width: 9; stroke-linecap: butt; transition: stroke-dashoffset .9s ease; }
+.kastel .gauge .g-lbl { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.kastel .gauge .g-pct { font-size: 22px; color: var(--text); font-weight: 300; line-height: 1.1; }
+.kastel .gauge .g-sub { font-size: 12px; color: var(--text-2); }
+.kastel .gauge-sm { width: 76px; height: 76px; }
+.kastel .gauge-sm .g-track, .kastel .gauge-sm .g-val { stroke-width: 8; }
+.kastel .gauge-sm .g-pct { font-size: 15px; }
+
+/* ---------------------------------------------------------------- notes (alertes en ligne) */
+.kastel .note { display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-radius: var(--r-sm); font-size: 13px;
+  background: var(--info-bg); border: 1px solid var(--info-border); color: var(--text); margin: 10px 0; }
+.kastel .note > .ico { color: var(--info); margin-top: 1px; }
+.kastel .note-warn { background: var(--warn-bg); border-color: var(--warn-border); }
+.kastel .note-warn > .ico { color: var(--warn); }
+.kastel .note-ok { background: var(--ok-bg); border-color: var(--ok-border); }
+.kastel .note-ok > .ico { color: var(--ok); }
+.kastel .note-danger { background: var(--danger-bg); border-color: var(--danger-border); }
+.kastel .note-danger > .ico { color: var(--danger); }
+.kastel .note .note-body { flex: 1; min-width: 0; }
+
+/* ---------------------------------------------------------------- tableaux (grille de données) */
+.kastel .tbl-wrap { overflow-x: auto; }
+.kastel .tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.kastel .tbl th { text-align: left; font-size: 13px; color: var(--text); font-weight: 500; padding: 9px 12px; background: var(--surface-head);
+  border-bottom: 1px solid var(--edge); white-space: nowrap; }
+.kastel .tbl th + th { box-shadow: inset 1px 0 0 var(--line-soft); }
+.kastel .tbl td { padding: 9px 12px; border-bottom: 1px solid var(--line-soft); color: var(--text); vertical-align: middle; }
+.kastel .tbl tr:last-child td { border-bottom: 0; }
+.kastel .tbl tbody tr:hover td { background: var(--hover); }
+.kastel .tbl td.vide { color: var(--text-3); text-align: center; padding: 18px; }
+.kastel .tbl td.num { text-align: right; width: 36px; color: var(--text-3); }
+.kastel .tbl td.mono { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+.kastel .tbl-compact td, .kastel .tbl-compact th { padding: 6px 10px; }
+.kastel .card-body > .tbl-wrap:only-child, .kastel .card-body > .tbl:only-child { margin: -16px -18px; width: calc(100% + 36px); }
+.kastel .actions { white-space: nowrap; text-align: right; }
+
+/* ---------------------------------------------------------------- barre d'outils + liste d'objets + panneau de détail */
+.kastel .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.kastel .search { position: relative; flex: 0 1 320px; min-width: 200px; }
+.kastel .search .ico { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text-2); width: 16px; height: 16px; }
+.kastel .search .input { padding-left: 32px; background: var(--input); border: 1px solid var(--line-soft); border-bottom-color: var(--line); }
+.kastel .chips { display: flex; gap: 0; flex-wrap: wrap; border: 1px solid var(--cyan); border-radius: var(--r-sm); overflow: hidden; }
+.kastel .chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 0; border: 0;
+  background: transparent; color: var(--cyan); font: inherit; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; cursor: pointer; }
+.kastel .chip + .chip { border-left: 1px solid var(--cyan); }
+.kastel .chip:hover { background: var(--cyan-bg); color: var(--cyan-hover); }
+.kastel .chip .ico { width: 14px; height: 14px; }
+.kastel .chip.on { color: var(--primary-text); background: var(--cyan); }
+.kastel .chip .n { color: inherit; font-size: 12px; opacity: .9; }
+.kastel .chip.on .n { color: var(--primary-text); }
+.kastel .tb-spacer { flex: 1; }
+
+.kastel .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+.kastel .split.has-detail { grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); }
+.kastel .olist { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+/* colonnes communes à toutes les lignes du groupe (48 et 34 px : icône et chevron, marge de la ligne comprise) ; chacune a au moins la largeur de son titre et de son étiquette */
+.kastel .ogroup { background: var(--surface); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-card);
+  display: grid; grid-template-columns: 48px minmax(160px, 1.6fr) repeat(var(--cols, 3), minmax(auto, 1fr)) auto 34px; column-gap: 12px; }
+.kastel .ogroup > * { grid-column: 1 / -1; min-width: 0; }
+.kastel .ogroup-head { display: flex; align-items: center; gap: 9px; padding: 0 16px; min-height: 48px; border-bottom: 1px solid var(--edge); }
+.kastel .ogroup-head .ico { color: var(--acc); width: 20px; height: 20px; }
+.kastel .ogroup-head h3 { font-size: 14px; font-weight: 400; flex: 1; text-transform: uppercase; letter-spacing: .3px; }
+.kastel .ogroup-head .count { color: var(--text-2); font-weight: 400; font-size: 13px; margin-left: 4px; }
+.kastel .orow { display: grid; grid-template-columns: subgrid; align-items: center; padding: 8px 16px; border-bottom: 1px solid var(--line-soft); cursor: pointer; position: relative; }
+.kastel .orow:last-child { border-bottom: 0; }
+.kastel .orow:hover { background: var(--hover); }
+.kastel .orow.sel { background: var(--sel); }
+.kastel .orow.sel::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cyan); }
+.kastel .orow.deleted { opacity: .6; }
+.kastel .orow.deleted .o-name { text-decoration: line-through; }
+.kastel .orow > .chev { color: var(--text-2); width: 16px; height: 16px; }
+/* icône d'objet : trait coloré nu, sans pastille */
+.kastel .otile { width: 28px; height: 28px; border-radius: 0; display: flex; align-items: center; justify-content: center; flex: none;
+  background: transparent; color: var(--t, var(--acc)); border: 0; }
+.kastel .otile .ico { width: 20px; height: 20px; }
+.kastel .otile-lg { width: 40px; height: 40px; }
+.kastel .otile-lg .ico { width: 30px; height: 30px; stroke-width: 1.3; }
+.kastel .o-main { min-width: 0; }
+.kastel .o-name { color: var(--link); font-weight: 400; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .orow.sel .o-name { color: var(--text-strong); }
+.kastel .o-sub { color: var(--text-2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .o-col { font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.kastel .o-col .k { display: block; font-size: 12px; color: var(--text-3); line-height: 1.3; }
+.kastel .orow.sel .o-col .k, .kastel .orow.sel .o-sub { color: var(--text-2); }
+.kastel .o-col .v { display: block; width: 0; min-width: 100%; color: var(--text); overflow: hidden; text-overflow: ellipsis; }
+/* étiquette ou valeur courte (« 47 min. ago ») : jamais coupée */
+.kastel .o-col .v:has(.pill), .kastel .o-col .v.court { width: auto; }
+.kastel .o-end { display: flex; gap: 6px; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+
+.kastel .detail { position: sticky; top: calc(var(--bars-h) + 12px); background: var(--surface); border-radius: var(--r);
+  max-height: calc(100vh - var(--bars-h) - 24px); display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-card), var(--shadow);
+  border-top: 3px solid var(--cyan); animation: slidein .15s ease; }
+@keyframes slidein { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+.kastel .detail-head { display: flex; gap: 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--edge); }
+.kastel .detail-head .dh-txt { min-width: 0; flex: 1; }
+.kastel .detail-head h2 { font-size: 20px; font-weight: 300; overflow-wrap: anywhere; }
+.kastel .detail-head .dh-sub { font-size: 12.5px; color: var(--text-2); overflow-wrap: anywhere; margin-bottom: 4px; }
+.kastel .detail-body { padding: 14px 18px; overflow-y: auto; flex: 1; }
+.kastel .detail-foot { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 18px; border-top: 1px solid var(--edge); }
+.kastel .detail-section + .detail-section { margin-top: 18px; }
+.kastel .detail-section h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--text); font-weight: 400; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line-soft); }
+.kastel .detail-section h4 .ico { width: 15px; height: 15px; color: var(--acc); }
+.kastel .rel { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line-soft);
+  font-size: 13px; color: var(--text); }
+.kastel .rel + .rel { margin-top: 6px; }
+.kastel .rel .ico { color: var(--text-2); }
+.kastel .rel .r-main { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.kastel .rel .r-sub { font-size: 12px; color: var(--text-3); }
+.kastel a.rel { color: var(--link); }
+.kastel a.rel:hover { text-decoration: none; border-color: var(--line); background: var(--hover); }
+
+/* clé / valeur */
+.kastel .kv { display: grid; grid-template-columns: minmax(110px, max-content) 1fr; gap: 8px 16px; margin: 0; font-size: 13px; }
+.kastel .kv dt { color: var(--text-2); }
+.kastel .kv dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+
+/* états vides (illustration au trait cyan, titre fin) */
+.kastel .empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 20px 30px; gap: 8px; }
+.kastel .empty-ico { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: transparent; color: var(--cyan); border: 1px solid rgba(74, 174, 217, .55); margin-bottom: 6px; }
+.kastel .empty-ico .ico { width: 34px; height: 34px; stroke-width: 1.3; }
+.kastel .empty h3 { font-size: 20px; font-weight: 300; }
+.kastel .empty p { margin: 0; max-width: 560px; color: var(--text-2); font-size: 13px; }
+.kastel .empty .btn-row { margin-top: 8px; justify-content: center; }
+.kastel .empty-sm { padding: 18px 14px; }
+.kastel .empty-sm .empty-ico { width: 46px; height: 46px; }
+.kastel .empty-sm .empty-ico .ico { width: 22px; height: 22px; }
+.kastel .empty-sm h3 { font-size: 16px; }
+
+/* ---------------------------------------------------------------- formulaires (champs soulignés) */
+.kastel .form { display: flex; flex-direction: column; gap: 16px; }
+.kastel .form-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.kastel .form-row > * { flex: 1 1 200px; min-width: 0; }
+.kastel .field { display: flex; flex-direction: column; gap: 4px; }
+.kastel .field-label { font-size: 13px; color: var(--text); font-weight: 500; }
+.kastel .field-hint { font-size: 12px; color: var(--text-3); }
+.kastel .input { font: inherit; font-size: 14px; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--input-line); border-radius: 0;
+  padding: 0 6px; height: 32px; width: 100%; transition: border-color .1s, box-shadow .1s; }
+.kastel .input:hover:not(:disabled) { border-bottom-color: var(--input-line-hover); }
+.kastel .input:focus { outline: none; border-bottom-color: var(--cyan); box-shadow: inset 0 -1px 0 var(--cyan); background: rgba(74, 174, 217, .05); }
+.kastel .input:disabled { opacity: .6; border-bottom-style: dashed; }
+.kastel textarea.input { font-family: var(--mono); font-size: 12.5px; min-height: 110px; resize: vertical; padding: 8px 10px; height: auto;
+  border: 1px solid var(--input-box); border-radius: var(--r-sm); background: var(--input); }
+.kastel textarea.input:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan) inset; }
+.kastel select.input { padding-right: 26px; appearance: none; -webkit-appearance: none; cursor: pointer;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23c1cdd4' stroke-width='2.2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 6px center; }
+.kastel select.input option { background: var(--surface); color: var(--text); }
+.kastel input[type=file].input { padding: 6px; height: auto; border: 1px dashed var(--input-box); border-radius: var(--r-sm); }
+.kastel .check { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-size: 14px; cursor: pointer; margin-right: 16px; line-height: 1.4; }
+.kastel .check input { accent-color: var(--cyan); width: 16px; height: 16px; flex: none; }
+.kastel .check .hint { display: block; font-size: 12px; color: var(--text-3); }
+.kastel .radios { display: flex; flex-wrap: wrap; gap: 6px 0; }
+.kastel .checks { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow: auto; padding: 4px; background: var(--input);
+  border: 1px solid var(--line-soft); border-radius: var(--r-sm); }
+.kastel .checks .check { padding: 5px 6px; border-radius: 0; margin: 0; }
+.kastel .checks .check:hover { background: var(--hover); }
+.kastel .inline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+/* choix en cartes (cartes sélectionnables) */
+.kastel .choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.kastel .choice { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: var(--r); border: 1px solid var(--line-soft); background: var(--surface-2);
+  cursor: pointer; text-align: left; font: inherit; color: var(--text-2); position: relative; box-shadow: 0 1px 0 var(--edge); }
+.kastel .choice:hover { border-color: var(--line); background: var(--hover); }
+.kastel .choice.on { border-color: var(--cyan); background: rgba(74, 174, 217, .1); box-shadow: inset 0 0 0 1px var(--cyan); }
+.kastel .choice.on::after { content: ""; position: absolute; top: 8px; right: 8px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--cyan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e1a20' stroke-width='3.5'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") no-repeat center / 10px; }
+.kastel .choice:disabled { opacity: .45; cursor: not-allowed; }
+.kastel .choice .otile { width: 28px; height: 28px; }
+.kastel .choice b { display: block; color: var(--text); font-size: 14px; font-weight: 500; padding-right: 14px; }
+.kastel .choice span { display: block; font-size: 12.5px; color: var(--text-2); line-height: 1.4; }
+/* options avancées repliées */
+.kastel details.adv { border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); border-radius: 0; background: transparent; }
+.kastel details.adv > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; padding: 9px 2px; color: var(--cyan);
+  font-size: 12px; font-weight: 500; letter-spacing: .9px; text-transform: uppercase; user-select: none; }
+.kastel details.adv > summary::-webkit-details-marker { display: none; }
+.kastel details.adv > summary .ico { transition: transform .15s; width: 15px; height: 15px; }
+.kastel details.adv[open] > summary .ico.chev { transform: rotate(90deg); }
+.kastel details.adv > .adv-body { padding: 4px 2px 16px; display: flex; flex-direction: column; gap: 16px; }
+.kastel .liste-edit { display: flex; flex-direction: column; gap: 8px; }
+.kastel .liste-edit .ligne { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.kastel .liste-edit .ligne > .input { flex: 1 1 150px; width: auto; }
+
+/* ---------------------------------------------------------------- modales et assistants (titre fin, pas de cadre) */
+.kastel .modal-back { position: fixed; inset: 0; background: var(--backdrop); z-index: 100; display: flex; align-items: flex-start;
+  justify-content: center; padding: 6vh 16px; overflow-y: auto; animation: fade .15s ease; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.kastel .modal { background: var(--surface); border: 0; border-radius: var(--r); width: 100%; max-width: 640px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 0 0 1px var(--edge); animation: pop .15s ease; }
+@keyframes pop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.kastel .modal-wide { max-width: 1080px; }
+.kastel .modal-head { display: flex; gap: 10px; align-items: center; padding: 20px 24px 12px; }
+.kastel .modal-head .otile { width: 30px; height: 30px; }
+.kastel .modal-head .otile .ico { width: 24px; height: 24px; }
+.kastel .modal-head h2 { font-size: 22px; font-weight: 300; flex: 1; }
+.kastel .modal-x { background: none; border: 0; color: var(--text-2); cursor: pointer; padding: 4px; border-radius: 0; display: flex; }
+.kastel .modal-x:hover { color: var(--text-strong); background: var(--hover); }
+.kastel .modal-body { padding: 8px 24px 18px; max-height: 72vh; overflow: auto; }
+.kastel .modal-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 24px 20px; border-top: 0; background: transparent;
+  border-radius: 0 0 var(--r) var(--r); flex-wrap: wrap; }
+.kastel .modal-foot .left { margin-right: auto; }
+/* assistant : colonne des étapes sombre à gauche, étape courante surlignée */
+.kastel .wiz { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 380px; border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); }
+.kastel .wiz-steps { border-right: 1px solid var(--edge); padding: 14px 0; margin: 0; list-style: none; background: var(--bg); }
+.kastel .wiz-step { display: flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 0; font-size: 14px; color: var(--text-2); position: relative; }
+.kastel .wiz-step .n { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 500; flex: none; color: var(--text-2); }
+.kastel .wiz-step.cur { color: var(--text-strong); background: var(--sel); }
+.kastel .wiz-step.cur::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cyan); }
+.kastel .wiz-step.cur .n { border-color: var(--cyan); background: var(--cyan); color: var(--primary-text); }
+.kastel .wiz-step.done { color: var(--text); }
+.kastel .wiz-step.done .n { border-color: var(--ok-border); background: transparent; color: var(--ok); }
+.kastel .wiz-step.done .n .ico { width: 14px; height: 14px; }
+.kastel .wiz-main { padding: 20px 24px; min-width: 0; }
+.kastel .wiz-main h3 { font-size: 20px; font-weight: 300; margin-bottom: 4px; }
+.kastel .wiz-main .wiz-lead { color: var(--text-2); font-size: 13px; margin: 0 0 16px; }
+.kastel .summary { display: flex; flex-direction: column; gap: 0; border-top: 1px solid var(--line-soft); }
+.kastel .sum-row { display: grid; grid-template-columns: 180px 1fr; gap: 12px; padding: 8px 4px; border-radius: 0; background: transparent; font-size: 13px;
+  border-bottom: 1px solid var(--line-soft); }
+.kastel .sum-row dt { color: var(--text-2); margin: 0; } .kastel .sum-row dd { color: var(--text); margin: 0; overflow-wrap: anywhere; }
+.kastel .joblog, .kastel .pre { background: var(--pre-bg); color: var(--pre-text); font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm); padding: 10px 12px; white-space: pre-wrap; overflow: auto; }
+.kastel .joblog { height: 340px; margin: 10px 0; }
+.kastel .pre { max-height: 420px; margin: 0; }
+.kastel .jobstatus { color: var(--text); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.kastel .confirm-box { border: 1px solid var(--danger-border); border-radius: var(--r-sm); padding: 12px 14px; margin: 12px 0; background: var(--danger-bg); }
+/* plan */
+.kastel .plan-unit { border: 1px solid var(--line-soft); border-radius: var(--r-sm); overflow: hidden; }
+.kastel .plan-unit + .plan-unit { margin-top: 10px; }
+.kastel .plan-unit-head { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--surface-head); flex-wrap: wrap; border-bottom: 1px solid var(--edge); }
+.kastel .plan-unit-head b { color: var(--text); flex: 1; font-weight: 500; }
+.kastel .plan-step { display: grid; grid-template-columns: 26px minmax(110px, 160px) minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px; padding: 7px 12px;
+  border-top: 1px solid var(--line-soft); font-size: 13px; align-items: baseline; }
+.kastel .plan-unit-head + .plan-step { border-top: 0; }
+.kastel .plan-step .n { color: var(--text-3); text-align: right; }
+.kastel .plan-step .a { font-family: var(--mono); font-size: 12.5px; color: var(--info); }
+.kastel .plan-step .o { font-family: var(--mono); font-size: 12.5px; color: var(--text); overflow-wrap: anywhere; }
+.kastel .plan-step .ba { color: var(--text-2); overflow-wrap: anywhere; }
+.kastel .plan-step .ba .arrow { color: var(--cyan); margin: 0 4px; }
+.kastel .plan-change { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--text); padding: 4px 0; }
+
+/* ---------------------------------------------------------------- barre des changements en attente (bannière d'avertissement) */
+.kastel .pending-bar { position: fixed; left: calc(var(--nav-w) + 24px); right: 24px; bottom: 18px; z-index: 40; display: flex; align-items: center; gap: 14px;
+  padding: 10px 14px 10px 16px; border-radius: var(--r); background: #33291a; border: 1px solid var(--warn-border); border-left: 4px solid var(--warn);
+  box-shadow: var(--shadow); animation: rise .2s ease; flex-wrap: wrap; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.kastel .pending-bar.pulse { animation: pulse .6s ease; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(240, 160, 60, .55); } 100% { box-shadow: 0 0 0 12px rgba(240, 160, 60, 0); } }
+.kastel .pending-bar > .ico { color: var(--warn); width: 22px; height: 22px; }
+.kastel .pending-bar .pb-txt { flex: 1; min-width: 220px; }
+.kastel .pending-bar .pb-title { color: #fde3bd; font-weight: 500; font-size: 14px; }
+.kastel .pending-bar .pb-list { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.kastel .pending-bar .pb-item { font-size: 12.5px; color: #f6dcb4; background: rgba(0, 0, 0, .25); border-radius: 2px; padding: 1px 8px; display: inline-flex;
+  align-items: center; gap: 5px; }
+.kastel .pending-bar .pb-item .ico { width: 13px; height: 13px; }
+
+/* ---------------------------------------------------------------- toasts (notifications) */
+.kastel .toasts { position: fixed; right: 18px; top: calc(var(--bars-h) + 12px); z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: 460px; }
+.kastel .toast { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--edge); border-left: 4px solid var(--info);
+  color: var(--text); padding: 11px 14px; border-radius: var(--r); font-size: 13px; box-shadow: var(--shadow); transition: opacity .35s, transform .35s;
+  animation: slidein .2s ease; }
+.kastel .toast > .ico { color: var(--info); }
+.kastel .toast-ok { border-left-color: var(--ok); } .kastel .toast-ok > .ico { color: var(--ok); }
+.kastel .toast-error { border-left-color: var(--danger); } .kastel .toast-error > .ico { color: var(--danger); }
+.kastel .toast-warn { border-left-color: var(--warn); } .kastel .toast-warn > .ico { color: var(--warn); }
+.kastel .toast .t-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.kastel .toast .t-act { margin-top: 6px; }
+.kastel .toast.out { opacity: 0; transform: translateX(10px); }
+
+/* ---------------------------------------------------------------- chargement */
+.kastel .loading { padding: 50px; text-align: center; color: var(--text-2); display: flex; align-items: center; justify-content: center; gap: 10px; }
+.kastel .spin { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--line-soft); border-top-color: var(--cyan); border-radius: 50%;
+  animation: spin .9s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.kastel .skel { background: linear-gradient(90deg, var(--surface) 0%, var(--surface-3) 50%, var(--surface) 100%); background-size: 200% 100%; animation: shimmer 1.3s infinite; border-radius: 2px; }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ---------------------------------------------------------------- tableau de bord (page d'accueil) */
+.kastel .dash { display: grid; gap: 16px; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.kastel .dash > * { min-width: 0; }
+.kastel .w-12 { grid-column: span 12; } .kastel .w-8 { grid-column: span 8; } .kastel .w-7 { grid-column: span 7; } .kastel .w-6 { grid-column: span 6; }
+.kastel .w-5 { grid-column: span 5; } .kastel .w-4 { grid-column: span 4; } .kastel .w-3 { grid-column: span 3; }
+.kastel .tile { background: var(--surface); border-radius: var(--r); display: flex; flex-direction: column; min-width: 0; position: relative; overflow: hidden;
+  box-shadow: var(--shadow-card); }
+.kastel .tile-head { display: flex; align-items: center; gap: 9px; padding: 0 18px; min-height: 48px; border-bottom: 1px solid var(--edge); margin-bottom: 14px; }
+.kastel .tile-head .t-ico { display: flex; align-items: center; justify-content: center; color: var(--tc); }
+.kastel .tile-head .t-ico .ico { width: 20px; height: 20px; }
+.kastel .tile-head h3 { font-size: 14px; font-weight: 400; flex: 1; text-transform: uppercase; letter-spacing: .3px; }
+.kastel .tile-head a { font-size: 13px; display: inline-flex; align-items: center; gap: 3px; color: var(--link); }
+.kastel .tile-head a:hover { color: var(--cyan-hover); }
+.kastel .tile-body { padding: 0 18px 18px; flex: 1; }
+/* chiffres clés : bandeau unique (libellé cyan au-dessus, valeur fine) */
+.kastel .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; background: var(--surface); border-radius: var(--r);
+  box-shadow: var(--shadow-card); padding: 14px 0 12px; }
+.kastel .kpi { display: flex; gap: 10px; align-items: flex-start; padding: 2px 18px; border-radius: 0; background: transparent; border: 0;
+  border-left: 1px solid var(--line-soft); color: inherit; text-decoration: none; min-width: 0; }
+.kastel .kpi:first-child { border-left: 0; }
+.kastel a.kpi:hover { text-decoration: none; }
+.kastel a.kpi:hover .k-lbl { text-decoration: underline; }
+.kastel .kpi .otile { --t: var(--tc); --t-rgb: var(--tc-rgb); width: 22px; height: 22px; margin-top: 1px; }
+.kastel .kpi .otile .ico { width: 18px; height: 18px; }
+.kastel .kpi > div:last-child { display: flex; flex-direction: column-reverse; min-width: 0; }
+.kastel .kpi .k-val { font-size: 24px; color: var(--text); font-weight: 300; line-height: 1.25; }
+.kastel .kpi .k-lbl { font-size: 12px; color: var(--link); line-height: 1.35; }
+.kastel .cap-row { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.kastel .cap-vols { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 9px; }
+.kastel .cap-vol { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 3fr) minmax(120px, 1fr); gap: 10px; align-items: center; font-size: 13px; }
+.kastel .cap-vol .nm { color: var(--link); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .cap-vol .bar { width: 100%; margin: 0; }   /* barre sur 3/4 de la place, % et taille sur une ligne (2026-12-20) */
+.kastel .cap-vol .val { text-align: right; white-space: nowrap; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.kastel .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.kastel .svc { display: flex; gap: 10px; align-items: center; padding: 10px 4px; border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid var(--line-soft); min-width: 0; }
+.kastel .svc .otile { width: 28px; height: 28px; }
+.kastel .svc b { color: var(--link); font-size: 14px; font-weight: 400; }
+.kastel .svc .s-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.kastel .svc .s-sub { font-size: 12.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kastel .disk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 8px; }
+.kastel .disk { padding: 9px 10px; border-radius: var(--r-sm); background: var(--surface-2); border: 1px solid var(--line-soft); font-size: 12.5px; min-width: 0; }
+.kastel .disk .d-top { display: flex; align-items: center; gap: 6px; color: var(--link); font-weight: 400; font-size: 14px; white-space: nowrap; }
+.kastel .disk .d-top .muted { margin-left: auto; font-weight: 400; font-size: 12.5px; color: var(--text-2); }
+.kastel .disk .d-top .ico { color: var(--c-disks); width: 16px; height: 16px; }
+.kastel .disk .d-role { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .disk .d-smart { margin-top: 4px; }
+.kastel .alert-list { display: flex; flex-direction: column; gap: 6px; }
+.kastel .alert { display: flex; gap: 10px; align-items: center; padding: 8px 11px; border-radius: var(--r-sm); font-size: 13px; border: 1px solid; color: var(--text); text-decoration: none; }
+.kastel .alert:hover { text-decoration: none; filter: brightness(1.1); }
+.kastel .alert .ico { width: 17px; height: 17px; }
+.kastel .alert-danger { background: var(--danger-bg); border-color: var(--danger-border); } .kastel .alert-danger .ico { color: var(--danger); }
+.kastel .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); } .kastel .alert-warn .ico { color: var(--warn); }
+.kastel .alert-info { background: var(--info-bg); border-color: var(--info-border); } .kastel .alert-info .ico { color: var(--info); }
+.kastel .alert .a-go { margin-left: auto; color: var(--text-2); }
+.kastel .allgood { display: flex; gap: 12px; align-items: center; padding: 11px 14px; border-radius: var(--r-sm); background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--text); }
+.kastel .allgood .ico { color: var(--ok); width: 22px; height: 22px; }
+.kastel .checklist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 12px; }
+.kastel .check-item { display: flex; gap: 9px; align-items: center; font-size: 13px; color: var(--text); padding: 8px 2px; border-radius: 0; background: transparent;
+  border-bottom: 1px solid var(--line-soft); min-width: 0; }
+.kastel .check-item .ico { width: 16px; height: 16px; flex: none; }
+.kastel .check-item .ok { color: var(--ok); } .kastel .check-item .warn { color: var(--warn); } .kastel .check-item .danger { color: var(--danger); }
+.kastel .check-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .feed { display: flex; flex-direction: column; }
+.kastel .feed-item { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line-soft); font-size: 13px; }
+.kastel .feed-item:last-child { border-bottom: 0; }
+.kastel .feed-item .f-ico { width: 24px; height: 24px; border-radius: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: var(--text-2); }
+.kastel .feed-item .f-ico .ico { width: 16px; height: 16px; }
+.kastel .feed-item .f-main { min-width: 0; }
+.kastel .feed-item .f-op { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .feed-item .f-meta { color: var(--text-3); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .if-list { display: flex; flex-direction: column; gap: 0; }
+.kastel .if { display: grid; grid-template-columns: 22px minmax(70px, 110px) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; padding: 7px 2px;
+  border-radius: 0; background: transparent; border-bottom: 1px solid var(--line-soft); }
+.kastel .if .ico { color: var(--c-network); width: 17px; height: 17px; }
+.kastel .if .if-n { color: var(--link); font-weight: 400; }
+.kastel .if .if-a { color: var(--text-2); font-family: var(--mono); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kastel .if-list + .btn-row, .kastel .if-list ~ .btn-row { margin-top: 10px; }
+/* bandeau d'accueil (bande bleu-gris) */
+.kastel .hero { display: flex; gap: 18px; align-items: center; padding: 20px 24px; margin: -18px -24px 18px; flex-wrap: wrap; background: var(--band); border-radius: 0; }
+.kastel .hero img { width: 46px; height: 46px; border-radius: 3px; }
+.kastel .hero h1 { font-size: 24px; font-weight: 300; }
+.kastel .hero .h-sub { color: var(--text-2); font-size: 13px; }
+.kastel .hero .h-txt { flex: 1; min-width: 240px; }
+.kastel .hero .crumbs { margin-bottom: 2px; }
+.kastel .hero .crumbs .here { color: var(--text-2); }
+
+/* ---------------------------------------------------------------- connexion / premier démarrage */
+.kastel .btn-block { width: 100%; }
+.kastel .code-input { font-family: var(--mono); font-size: 20px; letter-spacing: 3px; height: 48px; text-align: center; text-transform: uppercase; }
+
+/* ---------------------------------------------------------------- adaptation */
+@media (max-width: 1180px) {
+  .kastel .split.has-detail { grid-template-columns: minmax(0, 1fr); }
+  .kastel .detail { position: relative; top: 0; max-height: none; }
+  .kastel .w-8, .kastel .w-7, .kastel .w-6, .kastel .w-5, .kastel .w-4 { grid-column: span 12; }
+  .kastel .w-3 { grid-column: span 6; }
+  .kastel .ogroup { grid-template-columns: 48px minmax(140px, 1.6fr) repeat(var(--cols, 3), minmax(auto, 1fr)) auto 34px; }
+}
+@media (max-width: 900px) {
+  .kastel .pending-bar { left: 12px; right: 12px; }
+  .kastel .ogroup { grid-template-columns: 48px minmax(0, 1fr) auto 34px; }
+  .kastel .orow .o-col { display: none; }
+  .kastel .wiz { grid-template-columns: 1fr; }
+  .kastel .wiz-steps { display: flex; gap: 4px; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--edge); padding: 6px; }
+  .kastel .wiz-step span.t { display: none; }
+  .kastel .page { padding: 14px 12px 120px; }
+  .kastel .hero { margin: -14px -12px 16px; }
+  .kastel .kv { grid-template-columns: 1fr; }
+  .kastel .sum-row { grid-template-columns: 1fr; }
+  .kastel .w-3 { grid-column: span 12; }
+  .kastel .svc-grid, .kastel .checklist { grid-template-columns: 1fr; }
+  .kastel .plan-step { grid-template-columns: 24px 1fr; }
+  .kastel .kpi { border-left: 0; }
+}
+/* libellés de chiffres clés : majuscule initiale */
+.kastel .stat-chip .s-lbl::first-letter, .kastel .kpi .k-lbl::first-letter { text-transform: uppercase; }
+.kastel .stat-chip .s-lbl:empty::before { content: "\a0"; }
+/* noms de machines et versions dans un libellé en capitales : gardés tels quels (noms en minuscules) */
+.kastel .nocase { text-transform: none; letter-spacing: .3px; }
+.kastel .kpis + .sep { height: 0; background: none; margin: 8px 0; }
+/* bouton natif du champ fichier, au style des boutons de l'interface */
+.kastel input[type=file]::file-selector-button { font: inherit; font-size: 12px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; height: 28px;
+  padding: 0 12px; margin-right: 10px; border: 1px solid var(--cyan); border-radius: var(--r-sm); background: transparent; color: var(--cyan); cursor: pointer; }
+.kastel input[type=file]::file-selector-button:hover { background: var(--cyan-bg); }
+/* assistant posé dans une carte (premier démarrage) : pleine largeur, sans marge */
+.kastel .card-body > .wiz { margin: -16px -18px; border-top: 0; border-bottom: 0; }
+
+/* Administration → Matériel : copie de l'écran 2 × 16 de la façade QNAP */
+.kastel .lcd { display: inline-block; font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 15px; line-height: 1.5;
+  white-space: pre; padding: 8px 12px; border: 1px solid #4a5a63; border-radius: 3px; background: #0f1b20; color: #8c9ba3;
+  margin-bottom: 12px; }
+.kastel .lcd.lcd-on { color: #9be7ff; border-color: #49afd9; }
+
+/* ---------------------------------------------------------------- thème clair.
+   Contrastes WCAG AA vérifiés sur les surfaces #ffffff et #f4f6f8 ; la barre du haut reste sombre. */
+:root[data-theme="clair"] .kastel {
+  --bg: #f4f6f8; --nav: #ffffff; --surface: #ffffff; --surface-2: #f7f9fa; --surface-3: #e8eef2;
+  --hover: #e8eef2; --sel: #d8e9f3; --input: #ffffff; --band: #eef3f6;
+  --edge: #cfd8dd; --line: #b3bfc6; --line-soft: #dde4e8; --tab-base: #9aa8b0;
+  --text: #1b2329; --text-2: #3d4a52; --text-3: #4f5d65; --text-strong: #000000;
+  --cyan: #0072a3; --cyan-hover: #005f88; --cyan-press: #004d6e; --cyan-bg: rgba(0, 114, 163, .10);
+  --primary-text: #ffffff; --link: #0068a0; --focus: #0079ad;
+  --ok: #2e7d0b; --ok-bg: rgba(60, 133, 0, .09); --ok-border: #8cc06a;
+  --warn: #a14400; --warn-bg: rgba(225, 120, 0, .10); --warn-border: #e3a35c;
+  --danger: #c21d00; --danger-bg: rgba(219, 33, 0, .08); --danger-border: #e8957f; --danger-fill: #c21d00; --danger-fill-hover: #a31800;
+  --info: #0068a0; --info-bg: rgba(0, 114, 163, .08); --info-border: #79b6d3; --off: #56636b;
+  --surface-head: #eef2f4; --track: #dde4e8; --gauge-track: #cfe3ef; --code-text: #22343e;
+  --input-line: #6f7e86; --input-line-hover: #2f3c43; --input-box: #8a979e; --pre-bg: #f4f6f8; --pre-text: #1b2329;
+  --backdrop: rgba(20, 30, 36, .45);
+  --shadow-card: 0 1px 0 var(--edge), 0 1px 3px rgba(0, 0, 0, .08); --shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  --c-dashboard: #0072a3; --c-disks: #b35c00; --c-volumes: #00796b; --c-snapshots: #6a4fc9; --c-shares: #3c7d0b;
+  --c-block: #c2410c; --c-identity: #8a6d00; --c-network: #b5267a; --c-system: #4f5d65;
+  color-scheme: light;
+}
+/* barre du haut, bandeau de l'assistant et panneau de marque de la connexion : toujours sombres (palette sombre
+   remise localement) */

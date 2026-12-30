@@ -1,0 +1,14 @@
+# Fichiers du socle que l'image de kastel remplace (un chemin par ligne). L'empreinte de chacun est inscrite au
+# manifeste : un socle qui les change demande une image de kastel reconstruite.
+/etc/issue
+/etc/nftables.conf
+# Ajouts sensibles, déclarés un par un (« + ») : règles udev et PAM livrées par les paquets Debian de kastel (lecteurs de
+# bande, client NFS, iSCSI, XFS, client SMB). Aucun fichier setuid ni règle sudo.
++/usr/lib/udev/rules.d/60-mt-st.rules
++/usr/lib/udev/rules.d/99-nfs.rules
++/usr/lib/udev/rules.d/70-iscsi-network-interface.rules
++/usr/lib/udev/rules.d/70-open-iscsi.rules
++/usr/lib/udev/rules.d/64-xfs.rules
+# générateur d'unités du client NFS (nfs-common) :
++/usr/lib/systemd/system-generators/rpc-pipefs-generator
++/etc/pam.d/samba

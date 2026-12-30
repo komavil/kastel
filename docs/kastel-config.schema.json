@@ -1,0 +1,2635 @@
+{
+  "$defs": {
+    "Admin": {
+      "additionalProperties": false,
+      "description": "Premier compte administrateur local (TOTP : secrets.totp.<username> ; sinon enrôlé à la première connexion\npar son identifiant et son mot de passe, QR code). password_hash absent : pris dans secrets.password_hashes, sinon le\nmot de passe déjà en place est gardé.",
+      "properties": {
+        "username": {
+          "default": "kastel-admin",
+          "pattern": "^[a-z][a-z0-9_-]{2,31}$",
+          "title": "Username",
+          "type": "string"
+        },
+        "password_hash": {
+          "anyOf": [
+            {
+              "pattern": "^scrypt\\$15\\$8\\$1\\$[A-Za-z0-9+/]{22}==\\$[A-Za-z0-9+/]{43}=$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Password Hash"
+        }
+      },
+      "title": "Admin",
+      "type": "object"
+    },
+    "Assignment": {
+      "additionalProperties": false,
+      "description": "Affectation d'un SLA. target : chemin « centre/dossier/sous-dossier » (folder), nom du centre de données\n(datacenter), « catégorie/étiquette » (tag), nom de la VM (vm), règle sur le nom des VM, jokers * et ? (name,\n0.6.2) ou chemin « centre/cluster/pool/sous-pool » d'un pool de ressources ou d'une vApp (pool ; « centre/cluster »\n: pool racine du cluster). ref : identifiant vCenter (moid ou id d'étiquette), utilisé si target ne se résout\npas ; écrit par l'export.",
+      "properties": {
+        "sla": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,62}$",
+          "title": "Sla",
+          "type": "string"
+        },
+        "vcenter": {
+          "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+          "title": "Vcenter",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "folder",
+            "datacenter",
+            "tag",
+            "vm",
+            "name",
+            "pool"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[^\\x00-\\x1f]{1,400}$",
+          "title": "Target",
+          "type": "string"
+        },
+        "ref": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9:_.-]{1,200}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref"
+        }
+      },
+      "required": [
+        "sla",
+        "vcenter",
+        "kind",
+        "target"
+      ],
+      "title": "Assignment",
+      "type": "object"
+    },
+    "EncryptedSecrets": {
+      "additionalProperties": false,
+      "properties": {
+        "kdf": {
+          "const": "scrypt-n15-r8-p1",
+          "default": "scrypt-n15-r8-p1",
+          "title": "Kdf",
+          "type": "string"
+        },
+        "cipher": {
+          "const": "AES-256-GCM",
+          "default": "AES-256-GCM",
+          "title": "Cipher",
+          "type": "string"
+        },
+        "salt": {
+          "maxLength": 24,
+          "minLength": 24,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "title": "Salt",
+          "type": "string"
+        },
+        "nonce": {
+          "maxLength": 16,
+          "minLength": 16,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "title": "Nonce",
+          "type": "string"
+        },
+        "ct": {
+          "maxLength": 2000000,
+          "minLength": 24,
+          "pattern": "^[A-Za-z0-9+/]+={0,2}$",
+          "title": "Ct",
+          "type": "string"
+        }
+      },
+      "required": [
+        "salt",
+        "nonce",
+        "ct"
+      ],
+      "title": "EncryptedSecrets",
+      "type": "object"
+    },
+    "Feedback": {
+      "additionalProperties": false,
+      "description": "Retours de compatibilité anonymes (retours.py) : consentement donné par l'administrateur dans le fichier\n(accepted) ou refus (refused) ; absent = demandé à la première ouverture de l'interface. url vide = adresse\npar défaut du projet.",
+      "properties": {
+        "consent": {
+          "enum": [
+            "accepted",
+            "refused"
+          ],
+          "title": "Consent",
+          "type": "string"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        }
+      },
+      "required": [
+        "consent"
+      ],
+      "title": "Feedback",
+      "type": "object"
+    },
+    "GuestCredential": {
+      "additionalProperties": false,
+      "description": "Identifiant invité propre à une ou plusieurs VM (comptes_invites.py), lié par le nom des VM dans l'inventaire.\nMot de passe : secrets.guest_credential_passwords.<name>.",
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.()-]{0,62}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "os": {
+          "enum": [
+            "windows",
+            "linux"
+          ],
+          "title": "Os",
+          "type": "string"
+        },
+        "username": {
+          "pattern": "^[A-Za-z0-9._@\\\\-]{1,104}$",
+          "title": "Username",
+          "type": "string"
+        },
+        "usages": {
+          "items": {
+            "enum": [
+              "scripts",
+              "vss",
+              "sql",
+              "reip",
+              "ad",
+              "ad-reprise"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "minItems": 1,
+          "title": "Usages",
+          "type": "array"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 200,
+          "title": "Description",
+          "type": "string"
+        },
+        "vms": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 500,
+          "title": "Vms",
+          "type": "array"
+        },
+        "vm_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 500,
+          "title": "Vm Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "os",
+        "username",
+        "usages"
+      ],
+      "title": "GuestCredential",
+      "type": "object"
+    },
+    "GuestProcessing": {
+      "additionalProperties": false,
+      "description": "Traitement invité (cohérence applicative) d'un SLA. Mots de passe des comptes invités :\nsecrets.guest_passwords.« <SLA>/windows » et « <SLA>/linux ».",
+      "properties": {
+        "app_consistency": {
+          "default": "preferred",
+          "enum": [
+            "required",
+            "preferred",
+            "disabled"
+          ],
+          "title": "App Consistency",
+          "type": "string"
+        },
+        "vss_type": {
+          "default": "copy",
+          "enum": [
+            "copy",
+            "full"
+          ],
+          "title": "Vss Type",
+          "type": "string"
+        },
+        "truncate_sql": {
+          "default": false,
+          "title": "Truncate Sql",
+          "type": "boolean"
+        },
+        "quiesce_timeout_min": {
+          "default": 15,
+          "maximum": 240,
+          "minimum": 5,
+          "title": "Quiesce Timeout Min",
+          "type": "integer"
+        },
+        "pre_script_windows": {
+          "default": "",
+          "maxLength": 65536,
+          "title": "Pre Script Windows",
+          "type": "string"
+        },
+        "post_script_windows": {
+          "default": "",
+          "maxLength": 65536,
+          "title": "Post Script Windows",
+          "type": "string"
+        },
+        "pre_script_linux": {
+          "default": "",
+          "maxLength": 65536,
+          "title": "Pre Script Linux",
+          "type": "string"
+        },
+        "post_script_linux": {
+          "default": "",
+          "maxLength": 65536,
+          "title": "Post Script Linux",
+          "type": "string"
+        },
+        "script_timeout_s": {
+          "default": 300,
+          "maximum": 3600,
+          "minimum": 10,
+          "title": "Script Timeout S",
+          "type": "integer"
+        },
+        "script_failure": {
+          "default": "fail",
+          "enum": [
+            "fail",
+            "alert"
+          ],
+          "title": "Script Failure",
+          "type": "string"
+        },
+        "guest_user_windows": {
+          "default": "",
+          "pattern": "^([A-Za-z0-9._@\\\\-]{1,104})?$",
+          "title": "Guest User Windows",
+          "type": "string"
+        },
+        "guest_user_linux": {
+          "default": "",
+          "pattern": "^([A-Za-z0-9._@\\\\-]{1,104})?$",
+          "title": "Guest User Linux",
+          "type": "string"
+        },
+        "guest_shared": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Guest Shared"
+        },
+        "sql_logs": {
+          "default": false,
+          "title": "Sql Logs",
+          "type": "boolean"
+        },
+        "sql_log_minutes": {
+          "default": 15,
+          "maximum": 60,
+          "minimum": 5,
+          "title": "Sql Log Minutes",
+          "type": "integer"
+        },
+        "sql_log_retention_days": {
+          "default": 14,
+          "maximum": 365,
+          "minimum": 1,
+          "title": "Sql Log Retention Days",
+          "type": "integer"
+        },
+        "sql_base_every_days": {
+          "default": 7,
+          "maximum": 31,
+          "minimum": 1,
+          "title": "Sql Base Every Days",
+          "type": "integer"
+        }
+      },
+      "title": "GuestProcessing",
+      "type": "object"
+    },
+    "KstoreFunction": {
+      "additionalProperties": false,
+      "description": "Fonction d'un nœud kstore (docs/utilisation.md, « Nœuds kstore »). repository : dépôt kastel de la fonction\n(dépôt de sauvegarde, coffre immuable, copie hors site), décrit dans « repositories ».",
+      "properties": {
+        "function": {
+          "enum": [
+            "depot",
+            "immuable",
+            "horssite",
+            "reprise",
+            "tampon"
+          ],
+          "title": "Function",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-z][a-z0-9-]{0,30}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "protocol": {
+          "default": "nfs",
+          "enum": [
+            "nfs",
+            "iscsi",
+            "smb"
+          ],
+          "title": "Protocol",
+          "type": "string"
+        },
+        "support": {
+          "pattern": "^(zpool|vg):[a-z][a-z0-9-]{0,30}$",
+          "title": "Support",
+          "type": "string"
+        },
+        "size_gib": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Size Gib"
+        },
+        "thin": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thin"
+        },
+        "retention_days": {
+          "anyOf": [
+            {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retention Days"
+        },
+        "clients": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Clients",
+          "type": "array"
+        },
+        "initiators": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 64,
+          "title": "Initiators",
+          "type": "array"
+        },
+        "iqn": {
+          "anyOf": [
+            {
+              "pattern": "^iqn\\.\\d{4}-\\d{2}\\.[a-z0-9.-]+(?::[A-Za-z0-9.:_-]{1,200})?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Iqn"
+        },
+        "alert_pct": {
+          "default": 85,
+          "maximum": 99,
+          "minimum": 50,
+          "title": "Alert Pct",
+          "type": "integer"
+        },
+        "repository": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository"
+        },
+        "smb_principals": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 16,
+          "title": "Smb Principals",
+          "type": "array"
+        },
+        "quota_mode": {
+          "anyOf": [
+            {
+              "enum": [
+                "refquota",
+                "quota"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quota Mode"
+        },
+        "reserve_gib": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reserve Gib"
+        }
+      },
+      "required": [
+        "function",
+        "name",
+        "support"
+      ],
+      "title": "KstoreFunction",
+      "type": "object"
+    },
+    "KstoreNode": {
+      "additionalProperties": false,
+      "description": "Nœud kstore piloté par kastel. Jeton d'API : secrets.kstore_tokens.<name> (rôle Administrateur, ou Lecture\npour un coffre immuable : token_role reader).",
+      "properties": {
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9.-]{0,62}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "host": {
+          "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+          "title": "Host",
+          "type": "string"
+        },
+        "port": {
+          "default": 443,
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "fingerprint": {
+          "pattern": "^([0-9A-F]{2}:){31}[0-9A-F]{2}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "peer_host": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peer Host"
+        },
+        "peer_fingerprint": {
+          "anyOf": [
+            {
+              "pattern": "^([0-9A-F]{2}:){31}[0-9A-F]{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peer Fingerprint"
+        },
+        "data_host": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Host"
+        },
+        "kastel_address": {
+          "title": "Kastel Address",
+          "type": "string"
+        },
+        "site": {
+          "pattern": "^[a-z0-9]{1,8}$",
+          "title": "Site",
+          "type": "string"
+        },
+        "token_role": {
+          "default": "admin",
+          "enum": [
+            "admin",
+            "reader"
+          ],
+          "title": "Token Role",
+          "type": "string"
+        },
+        "peer_token_role": {
+          "anyOf": [
+            {
+              "enum": [
+                "admin",
+                "reader"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Peer Token Role"
+        },
+        "functions": {
+          "items": {
+            "$ref": "#/$defs/KstoreFunction"
+          },
+          "maxItems": 64,
+          "title": "Functions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "host",
+        "fingerprint",
+        "kastel_address",
+        "site"
+      ],
+      "title": "KstoreNode",
+      "type": "object"
+    },
+    "LocalUser": {
+      "additionalProperties": false,
+      "properties": {
+        "username": {
+          "pattern": "^[a-z][a-z0-9_-]{2,31}$",
+          "title": "Username",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "admin",
+            "operator",
+            "reader"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "password_hash": {
+          "anyOf": [
+            {
+              "pattern": "^scrypt\\$15\\$8\\$1\\$[A-Za-z0-9+/]{22}==\\$[A-Za-z0-9+/]{43}=$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Password Hash"
+        },
+        "disabled": {
+          "default": false,
+          "title": "Disabled",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "username",
+        "role"
+      ],
+      "title": "LocalUser",
+      "type": "object"
+    },
+    "Management": {
+      "additionalProperties": false,
+      "description": "Carte 1 de l'appliance (management : vCenter, ESXi, dépôts, interface web).",
+      "properties": {
+        "mode": {
+          "default": "dhcp",
+          "enum": [
+            "dhcp",
+            "static"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "address": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "kastel-ipv4-iface"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Address"
+        },
+        "gateway": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "kastel-ip"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gateway"
+        },
+        "dns": {
+          "items": {
+            "type": "string",
+            "format": "kastel-ip"
+          },
+          "maxItems": 4,
+          "title": "Dns",
+          "type": "array"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "pattern": "^[a-z0-9]([a-z0-9-]{0,62}\\.)*[a-z0-9-]{1,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Domain"
+        }
+      },
+      "title": "Management",
+      "type": "object"
+    },
+    "Meta": {
+      "additionalProperties": false,
+      "properties": {
+        "created": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created"
+        },
+        "source_host": {
+          "anyOf": [
+            {
+              "maxLength": 253,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Host"
+        },
+        "kastel_version": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kastel Version"
+        },
+        "generator": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Generator"
+        },
+        "comment": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Comment"
+        }
+      },
+      "title": "Meta",
+      "type": "object"
+    },
+    "Network": {
+      "additionalProperties": false,
+      "properties": {
+        "management": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Management"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "test": {
+          "$ref": "#/$defs/TestNic"
+        }
+      },
+      "title": "Network",
+      "type": "object"
+    },
+    "Oidc": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "issuer": {
+          "default": "",
+          "pattern": "^(?:https://[A-Za-z0-9.:-]+(/[A-Za-z0-9._~%/-]*)?)?$",
+          "title": "Issuer",
+          "type": "string"
+        },
+        "client_id": {
+          "default": "kastel",
+          "pattern": "^[A-Za-z0-9._-]{1,64}$",
+          "title": "Client Id",
+          "type": "string"
+        },
+        "groups_claim": {
+          "default": "groups",
+          "pattern": "^[A-Za-z0-9._-]{1,64}$",
+          "title": "Groups Claim",
+          "type": "string"
+        },
+        "username_claim": {
+          "default": "preferred_username",
+          "pattern": "^[A-Za-z0-9._-]{1,64}$",
+          "title": "Username Claim",
+          "type": "string"
+        },
+        "scopes": {
+          "default": "openid profile email",
+          "pattern": "^[a-z0-9_ :.-]{1,200}$",
+          "title": "Scopes",
+          "type": "string"
+        },
+        "roles": {
+          "$ref": "#/$defs/OidcRoles"
+        },
+        "public_url": {
+          "default": "",
+          "pattern": "^(?:https://[A-Za-z0-9.:\\[\\]-]+)?$",
+          "title": "Public Url",
+          "type": "string"
+        }
+      },
+      "title": "Oidc",
+      "type": "object"
+    },
+    "OidcRoles": {
+      "additionalProperties": false,
+      "properties": {
+        "admin": {
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 _./-]{1,128}$"
+          },
+          "maxItems": 32,
+          "title": "Admin",
+          "type": "array"
+        },
+        "operator": {
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 _./-]{1,128}$"
+          },
+          "maxItems": 32,
+          "title": "Operator",
+          "type": "array"
+        },
+        "reader": {
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9 _./-]{1,128}$"
+          },
+          "maxItems": 32,
+          "title": "Reader",
+          "type": "array"
+        }
+      },
+      "title": "OidcRoles",
+      "type": "object"
+    },
+    "Options": {
+      "additionalProperties": false,
+      "properties": {
+        "tag_sync": {
+          "default": true,
+          "title": "Tag Sync",
+          "type": "boolean"
+        },
+        "feedback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Feedback"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "Options",
+      "type": "object"
+    },
+    "Plugin": {
+      "additionalProperties": false,
+      "description": "Plugin du vSphere Client servi par l'appliance : enregistré dans vCenter (enabled: true) ou retiré.",
+      "properties": {
+        "enabled": {
+          "default": false,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "vcenter": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vcenter"
+        },
+        "public_url": {
+          "anyOf": [
+            {
+              "pattern": "^https://[A-Za-z0-9.:\\[\\]-]+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Url"
+        }
+      },
+      "title": "Plugin",
+      "type": "object"
+    },
+    "Proxmox": {
+      "additionalProperties": false,
+      "description": "Cluster (ou nœud seul) Proxmox VE. Secret du jeton API : secrets.proxmox_tokens.<name>.",
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "host": {
+          "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+          "title": "Host",
+          "type": "string"
+        },
+        "port": {
+          "default": 8006,
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "token_id": {
+          "pattern": "^[A-Za-z0-9._-]{1,64}@[A-Za-z0-9._-]{1,32}![A-Za-z][A-Za-z0-9._-]{1,63}$",
+          "title": "Token Id",
+          "type": "string"
+        },
+        "fingerprint": {
+          "pattern": "^([0-9A-Fa-f]{2}:){31}[0-9A-Fa-f]{2}$",
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "ssh_user": {
+          "default": "root",
+          "pattern": "^[a-z_][a-z0-9_-]{0,31}$",
+          "title": "Ssh User",
+          "type": "string"
+        },
+        "ssh_port": {
+          "default": 22,
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Ssh Port",
+          "type": "integer"
+        },
+        "work_dir": {
+          "default": "/var/tmp/kastel",
+          "pattern": "^/[A-Za-z0-9._/-]{1,200}$",
+          "title": "Work Dir",
+          "type": "string"
+        },
+        "test_bridge": {
+          "default": "",
+          "pattern": "^([A-Za-z][A-Za-z0-9._-]{0,15})?$",
+          "title": "Test Bridge",
+          "type": "string"
+        },
+        "transfer_storage": {
+          "default": "local",
+          "pattern": "^[A-Za-z][A-Za-z0-9._-]{0,99}$",
+          "title": "Transfer Storage",
+          "type": "string"
+        },
+        "nodes": {
+          "items": {
+            "$ref": "#/$defs/ProxmoxNode"
+          },
+          "maxItems": 64,
+          "title": "Nodes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "host",
+        "token_id",
+        "fingerprint"
+      ],
+      "title": "Proxmox",
+      "type": "object"
+    },
+    "ProxmoxAssignment": {
+      "additionalProperties": false,
+      "description": "Affectation d'un SLA dans un cluster Proxmox VE : invité (target = vmid), étiquette ou pool.",
+      "properties": {
+        "sla": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,62}$",
+          "title": "Sla",
+          "type": "string"
+        },
+        "cluster": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 ._-]{0,63}$",
+          "title": "Cluster",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "guest",
+            "tag",
+            "pool"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,99}$",
+          "title": "Target",
+          "type": "string"
+        }
+      },
+      "required": [
+        "sla",
+        "cluster",
+        "kind",
+        "target"
+      ],
+      "title": "ProxmoxAssignment",
+      "type": "object"
+    },
+    "ProxmoxNode": {
+      "additionalProperties": false,
+      "description": "Nœud d'un cluster Proxmox VE : adresse SSH et clé d'hôte ed25519 épinglée (ligne known_hosts).",
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9]([A-Za-z0-9-]{0,62})$",
+          "title": "Name",
+          "type": "string"
+        },
+        "ip": {
+          "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+          "title": "Ip",
+          "type": "string"
+        },
+        "host_key": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9.:\\[\\]-]{1,253} ssh-ed25519 [A-Za-z0-9+/]{68}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host Key"
+        }
+      },
+      "required": [
+        "name",
+        "ip"
+      ],
+      "title": "ProxmoxNode",
+      "type": "object"
+    },
+    "Recovery": {
+      "additionalProperties": false,
+      "properties": {
+        "levels": {
+          "additionalProperties": {
+            "$ref": "#/$defs/RecoveryLevel"
+          },
+          "propertyNames": {
+            "enum": [
+              "bronze",
+              "silver",
+              "gold",
+              "platinum"
+            ]
+          },
+          "title": "Levels",
+          "type": "object"
+        },
+        "blackout_windows": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RecoveryWindow"
+              },
+              "maxItems": 50,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blackout Windows"
+        },
+        "vms": {
+          "items": {
+            "$ref": "#/$defs/RecoveryVm"
+          },
+          "maxItems": 10000,
+          "title": "Vms",
+          "type": "array"
+        },
+        "plans": {
+          "items": {
+            "$ref": "#/$defs/RecoveryPlan"
+          },
+          "maxItems": 500,
+          "title": "Plans",
+          "type": "array"
+        },
+        "alert_without_level": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alert Without Level"
+        }
+      },
+      "title": "Recovery",
+      "type": "object"
+    },
+    "RecoveryException": {
+      "additionalProperties": false,
+      "description": "Exception datée : la VM suit un niveau inférieur jusqu'à until (date ISO 8601).",
+      "properties": {
+        "level": {
+          "enum": [
+            "bronze",
+            "silver",
+            "gold",
+            "platinum"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "reason": {
+          "maxLength": 200,
+          "minLength": 3,
+          "pattern": "^[^\\x00-\\x1f]+$",
+          "title": "Reason",
+          "type": "string"
+        },
+        "until": {
+          "maxLength": 40,
+          "title": "Until",
+          "type": "string"
+        }
+      },
+      "required": [
+        "level",
+        "reason",
+        "until"
+      ],
+      "title": "RecoveryException",
+      "type": "object"
+    },
+    "RecoveryIp": {
+      "additionalProperties": false,
+      "properties": {
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "prefix": {
+          "maximum": 128,
+          "minimum": 0,
+          "title": "Prefix",
+          "type": "integer"
+        },
+        "gateway": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Gateway"
+        },
+        "dns": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Dns",
+          "type": "array"
+        }
+      },
+      "required": [
+        "address",
+        "prefix"
+      ],
+      "title": "RecoveryIp",
+      "type": "object"
+    },
+    "RecoveryLevel": {
+      "additionalProperties": false,
+      "description": "Valeurs d'un niveau de service (absentes : valeurs livrées). repository / offsite_repository : dépôts.",
+      "properties": {
+        "frequency_hours": {
+          "anyOf": [
+            {
+              "maximum": 744,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frequency Hours"
+        },
+        "retention_days": {
+          "anyOf": [
+            {
+              "maximum": 3650,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retention Days"
+        },
+        "keep_monthly": {
+          "anyOf": [
+            {
+              "maximum": 120,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Keep Monthly"
+        },
+        "keep_yearly": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Keep Yearly"
+        },
+        "app_consistency": {
+          "anyOf": [
+            {
+              "enum": [
+                "required",
+                "preferred",
+                "disabled"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "App Consistency"
+        },
+        "vss_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "copy",
+                "full"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vss Type"
+        },
+        "truncate_sql": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Truncate Sql"
+        },
+        "sql_logs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sql Logs"
+        },
+        "sql_log_minutes": {
+          "anyOf": [
+            {
+              "maximum": 60,
+              "minimum": 5,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sql Log Minutes"
+        },
+        "sql_log_retention_days": {
+          "anyOf": [
+            {
+              "maximum": 365,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sql Log Retention Days"
+        },
+        "offsite_every_days": {
+          "anyOf": [
+            {
+              "maximum": 31,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsite Every Days"
+        },
+        "offsite_keep_days": {
+          "anyOf": [
+            {
+              "maximum": 3650,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsite Keep Days"
+        },
+        "offsite_target": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.()-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsite Target"
+        },
+        "offsite_immutable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsite Immutable"
+        },
+        "rpo_hours": {
+          "anyOf": [
+            {
+              "maximum": 744,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rpo Hours"
+        },
+        "rto_hours": {
+          "anyOf": [
+            {
+              "maximum": 744,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rto Hours"
+        },
+        "verify_every_days": {
+          "anyOf": [
+            {
+              "maximum": 365,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verify Every Days"
+        },
+        "plan_test_days": {
+          "anyOf": [
+            {
+              "maximum": 365,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plan Test Days"
+        },
+        "pca": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pca"
+        },
+        "pca_rpo_minutes": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 5,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pca Rpo Minutes"
+        },
+        "pca_rto_minutes": {
+          "anyOf": [
+            {
+              "maximum": 1440,
+              "minimum": 5,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pca Rto Minutes"
+        },
+        "tape_library": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.()-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tape Library"
+        },
+        "tape_weekly_keep": {
+          "anyOf": [
+            {
+              "maximum": 520,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tape Weekly Keep"
+        },
+        "tape_monthly_keep": {
+          "anyOf": [
+            {
+              "maximum": 240,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tape Monthly Keep"
+        },
+        "tape_yearly_keep": {
+          "anyOf": [
+            {
+              "maximum": 30,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tape Yearly Keep"
+        },
+        "tape_weekday": {
+          "anyOf": [
+            {
+              "maximum": 6,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tape Weekday"
+        },
+        "tape_worm": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tape Worm"
+        },
+        "repository": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Repository"
+        },
+        "offsite_repository": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsite Repository"
+        }
+      },
+      "title": "RecoveryLevel",
+      "type": "object"
+    },
+    "RecoveryPlan": {
+      "additionalProperties": false,
+      "description": "Plan de reprise : groupes (order), délais, dépendances (VM d'un groupe précédent), changement d'adresse.",
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.()-]{0,62}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "maxLength": 500,
+          "title": "Description",
+          "type": "string"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/RecoveryStep"
+          },
+          "maxItems": 200,
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecoveryTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "test_every_days": {
+          "default": 0,
+          "maximum": 365,
+          "minimum": 0,
+          "title": "Test Every Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "steps"
+      ],
+      "title": "RecoveryPlan",
+      "type": "object"
+    },
+    "RecoveryStep": {
+      "additionalProperties": false,
+      "properties": {
+        "vm": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Vm",
+          "type": "string"
+        },
+        "order": {
+          "default": 1,
+          "maximum": 99,
+          "minimum": 1,
+          "title": "Order",
+          "type": "integer"
+        },
+        "delay_s": {
+          "default": 0,
+          "maximum": 3600,
+          "minimum": 0,
+          "title": "Delay S",
+          "type": "integer"
+        },
+        "depends_on": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 200,
+          "title": "Depends On",
+          "type": "array"
+        },
+        "ip": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecoveryIp"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "vm"
+      ],
+      "title": "RecoveryStep",
+      "type": "object"
+    },
+    "RecoveryTarget": {
+      "additionalProperties": false,
+      "description": "Cible du PCA (site B) ou d'un plan de reprise. suffix : ajouté au nom des VM reprises (défaut « -pra »).",
+      "properties": {
+        "vcenter": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vcenter"
+        },
+        "host": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9 ._()/:-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Host"
+        },
+        "datastore": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9 ._()/:-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Datastore"
+        },
+        "network": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9 ._()/:-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Network"
+        },
+        "suffix": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9._()-]{0,20}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suffix"
+        }
+      },
+      "title": "RecoveryTarget",
+      "type": "object"
+    },
+    "RecoveryVm": {
+      "additionalProperties": false,
+      "description": "VM désignée par son nom (et son vCenter si le nom ne suffit pas) : PCA et exception.",
+      "properties": {
+        "vm": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Vm",
+          "type": "string"
+        },
+        "vcenter": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vcenter"
+        },
+        "pca": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pca"
+        },
+        "pca_target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecoveryTarget"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "exception": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecoveryException"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "vm"
+      ],
+      "title": "RecoveryVm",
+      "type": "object"
+    },
+    "RecoveryWindow": {
+      "additionalProperties": false,
+      "description": "Fenêtre d'interdiction : aucune sauvegarde ni test n'y démarre. days : 0 (lundi) à 6 (dimanche) ; levels vide :\ntous les niveaux.",
+      "properties": {
+        "name": {
+          "maxLength": 60,
+          "minLength": 1,
+          "pattern": "^[^\\x00-\\x1f]+$",
+          "title": "Name",
+          "type": "string"
+        },
+        "days": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 7,
+          "minItems": 1,
+          "title": "Days",
+          "type": "array"
+        },
+        "start": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "End",
+          "type": "string"
+        },
+        "levels": {
+          "items": {
+            "enum": [
+              "bronze",
+              "silver",
+              "gold",
+              "platinum"
+            ],
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Levels",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "days",
+        "start",
+        "end"
+      ],
+      "title": "RecoveryWindow",
+      "type": "object"
+    },
+    "Repository": {
+      "additionalProperties": false,
+      "description": "Dépôt NFS (kstore ou autre serveur NFS). Phrase de passe : secrets.repository_passphrases.<name> ; absente,\nkastel en génère une à la création (à exporter aussitôt : sans elle, le dépôt est illisible).",
+      "properties": {
+        "name": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "server": {
+          "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+          "title": "Server",
+          "type": "string"
+        },
+        "export": {
+          "pattern": "^/[A-Za-z0-9._/-]{0,250}$",
+          "title": "Export",
+          "type": "string"
+        },
+        "options": {
+          "default": "",
+          "pattern": "^[a-z0-9=,._-]{0,200}$",
+          "title": "Options",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "server",
+        "export"
+      ],
+      "title": "Repository",
+      "type": "object"
+    },
+    "Sla": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.-]{0,62}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "repository": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+          "title": "Repository",
+          "type": "string"
+        },
+        "frequency_hours": {
+          "default": 24,
+          "maximum": 744,
+          "minimum": 1,
+          "title": "Frequency Hours",
+          "type": "integer"
+        },
+        "retention_points": {
+          "default": 14,
+          "maximum": 10000,
+          "minimum": 1,
+          "title": "Retention Points",
+          "type": "integer"
+        },
+        "retention_days": {
+          "default": 0,
+          "maximum": 3650,
+          "minimum": 0,
+          "title": "Retention Days",
+          "type": "integer"
+        },
+        "window_start": {
+          "anyOf": [
+            {
+              "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Window Start"
+        },
+        "verify_every_days": {
+          "default": 1,
+          "maximum": 365,
+          "minimum": 0,
+          "title": "Verify Every Days",
+          "type": "integer"
+        },
+        "test_network": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9 _.()-]{1,80}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Test Network"
+        },
+        "quiesce": {
+          "default": true,
+          "title": "Quiesce",
+          "type": "boolean"
+        },
+        "index_files": {
+          "default": true,
+          "title": "Index Files",
+          "type": "boolean"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "guest_processing": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GuestProcessing"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "recovery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SlaRecovery"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "name",
+        "repository"
+      ],
+      "title": "Sla",
+      "type": "object"
+    },
+    "SlaRecovery": {
+      "additionalProperties": false,
+      "description": "Objectifs de reprise d'un SLA (module Reprise, 0.6.2). level : SLA qui porte un niveau de service (créé par\nkastel). rpo_hours / rto_hours 0 : RPO = fréquence, RTO non visé. offsite_repository : dépôt hors site.",
+      "properties": {
+        "level": {
+          "default": "",
+          "enum": [
+            "",
+            "bronze",
+            "silver",
+            "gold",
+            "platinum"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "keep_monthly": {
+          "default": 0,
+          "maximum": 120,
+          "minimum": 0,
+          "title": "Keep Monthly",
+          "type": "integer"
+        },
+        "keep_yearly": {
+          "default": 0,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Keep Yearly",
+          "type": "integer"
+        },
+        "rpo_hours": {
+          "default": 0,
+          "maximum": 744,
+          "minimum": 0,
+          "title": "Rpo Hours",
+          "type": "integer"
+        },
+        "rto_hours": {
+          "default": 0,
+          "maximum": 744,
+          "minimum": 0,
+          "title": "Rto Hours",
+          "type": "integer"
+        },
+        "offsite_repository": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsite Repository"
+        },
+        "offsite_every_days": {
+          "default": 0,
+          "maximum": 31,
+          "minimum": 0,
+          "title": "Offsite Every Days",
+          "type": "integer"
+        },
+        "offsite_keep_days": {
+          "default": 30,
+          "maximum": 3650,
+          "minimum": 1,
+          "title": "Offsite Keep Days",
+          "type": "integer"
+        },
+        "offsite_target": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.()-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Offsite Target"
+        },
+        "offsite_immutable": {
+          "default": false,
+          "title": "Offsite Immutable",
+          "type": "boolean"
+        },
+        "plan_test_days": {
+          "default": 0,
+          "maximum": 365,
+          "minimum": 0,
+          "title": "Plan Test Days",
+          "type": "integer"
+        },
+        "tape_library": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9 _.()-]{0,62}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tape Library"
+        },
+        "tape_weekly_keep": {
+          "default": 0,
+          "maximum": 520,
+          "minimum": 0,
+          "title": "Tape Weekly Keep",
+          "type": "integer"
+        },
+        "tape_monthly_keep": {
+          "default": 0,
+          "maximum": 240,
+          "minimum": 0,
+          "title": "Tape Monthly Keep",
+          "type": "integer"
+        },
+        "tape_yearly_keep": {
+          "default": 0,
+          "maximum": 30,
+          "minimum": 0,
+          "title": "Tape Yearly Keep",
+          "type": "integer"
+        },
+        "tape_weekday": {
+          "default": 0,
+          "maximum": 6,
+          "minimum": 0,
+          "title": "Tape Weekday",
+          "type": "integer"
+        },
+        "tape_worm": {
+          "default": false,
+          "title": "Tape Worm",
+          "type": "boolean"
+        },
+        "pca": {
+          "default": false,
+          "title": "Pca",
+          "type": "boolean"
+        },
+        "pca_rpo_minutes": {
+          "default": 15,
+          "maximum": 1440,
+          "minimum": 5,
+          "title": "Pca Rpo Minutes",
+          "type": "integer"
+        },
+        "pca_rto_minutes": {
+          "default": 15,
+          "maximum": 1440,
+          "minimum": 5,
+          "title": "Pca Rto Minutes",
+          "type": "integer"
+        }
+      },
+      "title": "SlaRecovery",
+      "type": "object"
+    },
+    "Syslog": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+          "title": "Host",
+          "type": "string"
+        },
+        "port": {
+          "default": 514,
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "protocol": {
+          "default": "udp",
+          "enum": [
+            "udp",
+            "tcp",
+            "tls"
+          ],
+          "title": "Protocol",
+          "type": "string"
+        },
+        "ca_pem": {
+          "anyOf": [
+            {
+              "maxLength": 65536,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ca Pem"
+        }
+      },
+      "required": [
+        "host"
+      ],
+      "title": "Syslog",
+      "type": "object"
+    },
+    "System": {
+      "additionalProperties": false,
+      "properties": {
+        "hostname": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hostname"
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z]+(?:/[A-Za-z0-9_+-]+){0,2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timezone"
+        },
+        "ntp": {
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]([a-z0-9.:-]{0,250})$"
+          },
+          "maxItems": 8,
+          "title": "Ntp",
+          "type": "array"
+        },
+        "syslog": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Syslog"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "title": "System",
+      "type": "object"
+    },
+    "TestNic": {
+      "additionalProperties": false,
+      "description": "Carte 2 de l'appliance, branchée sur le groupe de ports isolé des tests de restaurabilité (jamais d'adresse\nfixe : kastel y prend, le temps d'un test, l'adresse de la passerelle d'origine de la VM testée).",
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        }
+      },
+      "title": "TestNic",
+      "type": "object"
+    },
+    "Vcenter": {
+      "additionalProperties": false,
+      "description": "Mot de passe : secrets.vcenter_passwords.<host>.",
+      "properties": {
+        "host": {
+          "pattern": "^[A-Za-z0-9.:-]{1,253}$",
+          "title": "Host",
+          "type": "string"
+        },
+        "username": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Username",
+          "type": "string"
+        },
+        "thumbprint": {
+          "pattern": "^([0-9A-Fa-f]{2}:){31}[0-9A-Fa-f]{2}$",
+          "title": "Thumbprint",
+          "type": "string"
+        },
+        "scope": {
+          "items": {
+            "type": "string",
+            "pattern": "^[^/\\x00-\\x1f]{1,80}$"
+          },
+          "maxItems": 100,
+          "title": "Scope",
+          "type": "array"
+        }
+      },
+      "required": [
+        "host",
+        "username",
+        "thumbprint"
+      ],
+      "title": "Vcenter",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Fichier de configuration kastel (version 1). Règles de champ : motifs et « format » kastel-* ; règles de cohérence (doublons, références entre sections) : server/kastel/configfile.py.",
+  "properties": {
+    "format": {
+      "const": "kastel-config",
+      "title": "Format",
+      "type": "string"
+    },
+    "version": {
+      "const": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "meta": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Meta"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "system": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/System"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "network": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Network"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "admin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Admin"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "users": {
+      "items": {
+        "$ref": "#/$defs/LocalUser"
+      },
+      "maxItems": 200,
+      "title": "Users",
+      "type": "array"
+    },
+    "oidc": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Oidc"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "vcenters": {
+      "items": {
+        "$ref": "#/$defs/Vcenter"
+      },
+      "maxItems": 32,
+      "title": "Vcenters",
+      "type": "array"
+    },
+    "repositories": {
+      "items": {
+        "$ref": "#/$defs/Repository"
+      },
+      "maxItems": 64,
+      "title": "Repositories",
+      "type": "array"
+    },
+    "slas": {
+      "items": {
+        "$ref": "#/$defs/Sla"
+      },
+      "maxItems": 500,
+      "title": "Slas",
+      "type": "array"
+    },
+    "assignments": {
+      "items": {
+        "$ref": "#/$defs/Assignment"
+      },
+      "maxItems": 10000,
+      "title": "Assignments",
+      "type": "array"
+    },
+    "guest_credentials": {
+      "items": {
+        "$ref": "#/$defs/GuestCredential"
+      },
+      "maxItems": 2000,
+      "title": "Guest Credentials",
+      "type": "array"
+    },
+    "proxmox": {
+      "items": {
+        "$ref": "#/$defs/Proxmox"
+      },
+      "maxItems": 32,
+      "title": "Proxmox",
+      "type": "array"
+    },
+    "proxmox_assignments": {
+      "items": {
+        "$ref": "#/$defs/ProxmoxAssignment"
+      },
+      "maxItems": 10000,
+      "title": "Proxmox Assignments",
+      "type": "array"
+    },
+    "kstore_nodes": {
+      "items": {
+        "$ref": "#/$defs/KstoreNode"
+      },
+      "maxItems": 64,
+      "title": "Kstore Nodes",
+      "type": "array"
+    },
+    "recovery": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Recovery"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "plugin": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Plugin"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "options": {
+      "$ref": "#/$defs/Options"
+    },
+    "secrets": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EncryptedSecrets"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "format",
+    "version"
+  ],
+  "title": "kastel-config",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/komavil/kastel/blob/main/docs/kastel-config.schema.json"
+}

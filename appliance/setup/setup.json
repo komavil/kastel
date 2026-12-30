@@ -1,0 +1,9 @@
+{
+ "appli": "kastel",
+ "label": "KASTEL",
+ "logo": [
+  "../../server/kastel/static/logo-clair.svg",
+  "../../server/kastel/static/logo.svg",
+  "../../server/kastel/static/logo.svg"
+ ]
+}

@@ -1,0 +1,16 @@
+.local/
+__pycache__/
+*.pyc
+engine/target/
+plugin/node_modules/
+plugin/.angular/
+dist/
+# clé privée de signature : jamais dans le dépôt
+*-secret.asc
+/server/kastel/static/plugin/
+# agent Hyper-V construit (construire-etape.sh), servi par l appliance
+server/kastel/agent/
+agent-hyperv/target/
+# worktrees des agents (Claude Code)
+/.claude/
+/build/

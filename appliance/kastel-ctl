@@ -1,0 +1,4 @@
+#!/bin/sh
+# kastel-ctl : console de l'appliance kastel (root). -P : pas le dossier courant ; -s : pas le site Python de l'utilisateur ; PYTHONPATH
+# limité à la déclaration de l'appli et à ksocle : le moteur ne charge pas le code de kastel.
+PYTHONPATH=/usr/lib/kastel-socle:/usr/lib/kastel/kastel/_vendor exec /usr/bin/python3 -B -P -s -m ksocle.appliance kastel_socle "$@"

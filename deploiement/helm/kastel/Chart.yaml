@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+apiVersion: v2
+name: kastel
+# Licence : AGPL-3.0-or-later (LICENSE du dépôt)
+description: kastel backup and recovery controller (web interface, API, vSphere Client plugin) on Kubernetes
+type: application
+# version du chart (indépendante) ; appVersion = version de l'image ghcr.io/komavil/kastel par défaut
+version: 0.1.0
+appVersion: "0.0.1-alpha"
+home: https://github.com/komavil/kastel
+sources:
+  - https://github.com/komavil/kastel
+keywords:
+  - backup
+  - vsphere
+  - proxmox
+  - hyper-v

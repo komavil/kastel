@@ -1,0 +1,29 @@
+# --- gitleaks 8.30.1, passe du 2026-12-28 (historique complet + arbre de travail)
+# faux positif : jeton et mot de passe factices des tests (« faux-jeton » refusé, mot de passe de test de changement de mot de passe), aucun secret
+# Historique (commit:fichier:règle:ligne) :
+28d0a9bdd624ffe8db38f5dbcb824b3318b459c6:server/tests/test_hyperv.py:generic-api-key:89
+ab67e49cbee22012396c79b6ff0a2e73254b7c7e:server/tests/test_administration.py:generic-api-key:196
+ab67e49cbee22012396c79b6ff0a2e73254b7c7e:server/tests/test_administration.py:generic-api-key:201
+# Arbre de travail (fichier:règle:ligne), sous les deux formes : « gitleaks dir . » depuis l'appli et « gitleaks dir kastel » depuis projets/ :
+server/tests/test_administration.py:generic-api-key:196
+server/tests/test_administration.py:generic-api-key:201
+server/tests/test_hyperv.py:generic-api-key:88
+kastel/server/tests/test_administration.py:generic-api-key:196
+kastel/server/tests/test_administration.py:generic-api-key:201
+kastel/server/tests/test_hyperv.py:generic-api-key:88
+
+# faux positif : clé privée factice (contenu « ZZZZ » / « YYYY ») du test du socle commun recopié dans l'appli, qui vérifie que
+# les différences de configuration masquent les secrets ; aucun secret (même entrée que socle-immuable/.gitleaksignore)
+76b73c51fe3d46220d95ed94d15ae2fe8d4ad3f9:appliance/socle-immuable/tests/test_config_arret_demarrage.py:private-key:300
+appliance/socle-immuable/tests/test_config_arret_demarrage.py:private-key:300
+
+# faux positif : état scellé d'exemple écrit par tests/…/ancienne-administration/fabriquer.py (comptes et jetons « exemple »), aucun secret
+1435f4495060c1f8c73a60439f4507c47407e35d:server/tests/donnees/ancienne-administration/scellee/acces:generic-api-key:1
+377f519f6be0ff9eaab1cb79db493f21bd3935e6:server/tests/donnees/ancienne-administration/scellee/acces:generic-api-key:1
+server/tests/donnees/ancienne-administration/scellee/acces:generic-api-key:1
+
+# faux positif : mots de passe factices des tests (« nouveau-exemple-56 », « motdepasse-long-1 »… ; variable de test), aucun secret
+377f519f6be0ff9eaab1cb79db493f21bd3935e6:server/tests/test_acces_scelles.py:generic-api-key:276
+377f519f6be0ff9eaab1cb79db493f21bd3935e6:server/tests/test_acces_scelles.py:generic-api-key:399
+server/tests/test_acces_scelles.py:generic-api-key:251
+server/tests/test_acces_scelles.py:generic-api-key:374

@@ -1,0 +1,19 @@
+# Contexte de l'image Docker : sources seulement (jamais de secrets, de livrables ni de fichiers du lab)
+.git
+.local
+.claude
+dist
+build
+**/__pycache__
+**/*.pyc
+engine/target
+agent-hyperv/target
+server/kastel/agent
+plugin/node_modules
+plugin/.angular
+server/kastel/static/plugin
+server/tests
+tests
+docs
+appliance
+*.log

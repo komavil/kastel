@@ -1,0 +1,1984 @@
+ACL POSIX : version inconnue	POSIX ACL: unknown version
+ACL POSIX : étiquette {} inconnue	POSIX ACL: unknown tag {}
+API REST {} : {} {}	REST API {}: {} {}
+ERREUR : {}	ERROR: {}
+GUID du vCenter absent	vCenter GUID missing
+OIDC activé : issuer requis	OIDC enabled: issuer required
+OVF refusé : {}	OVF rejected: {}
+SLA inconnu	unknown SLA
+SLA {} : dépôt {} inconnu	SLA {}: unknown repository {}
+SLA {} affecté à {} {}	SLA {} assigned to {} {}
+TOTP de {} invalide	invalid TOTP for {}
+URL publique : https://nom[:port]	public URL: https://name[:port]
+UUID de l'appliance illisible (/sys/class/dmi/id/product_uuid)	appliance UUID unreadable (/sys/class/dmi/id/product_uuid)
+VM attendue	VM expected
+VM cible attendue	target VM expected
+VM cible inconnue	unknown target VM
+VM d'origine absente de ce vCenter : choisir une VM cible	source VM not in this vCenter: choose a target VM
+VM d'origine présente : cartes réseau de la VM restaurée déconnectées au démarrage	source VM present: network adapters of the restored VM disconnected at power-on
+VM de l'appliance introuvable dans vCenter (UUID BIOS)	appliance VM not found in vCenter (BIOS UUID)
+VM de test démarrée après {} s de restauration	test VM powered on after {} s of restore
+VM de test non supprimée : {}	test VM not deleted: {}
+VM de test {} arrêtée et supprimée	test VM {} powered off and deleted
+VM inconnue	unknown VM
+VM inconnue de kastel (hors périmètre ou inventaire à actualiser)	VM unknown to kastel (out of scope or inventory to refresh)
+VM inconnue de kastel (inventaire)	VM unknown to kastel (inventory)
+VM sans SLA : affecter un SLA d'abord	VM without SLA: assign an SLA first
+VM {} ({}) sur {}, SLA {}, dépôt {}	VM {} ({}) on {}, SLA {}, repository {}
+VM {} introuvable dans vCenter	VM {} not found in vCenter
+VMware Tools en marche (battement vert) après {} s	VMware Tools running (green heartbeat) after {} s
+VMware Tools ne rapporte aucune adresse IP : réseau de l'invité non démarré	VMware Tools reports no IP address: guest network not started
+VMware Tools ne répond pas après 15 min (démarrage de l'OS à vérifier)	VMware Tools not responding after 15 min (check the OS boot)
+VMware Tools ne tourne pas dans {}	VMware Tools not running in {}
+activation du CBT	enabling CBT
+adresse IP attendue	IP address expected
+adresse IPv4 avec préfixe attendue (ex. 192.0.2.30/24)	IPv4 address with prefix expected (e.g. 192.0.2.30/24)
+adresse de l'appliance invalide	invalid appliance address
+adresse de test {} refusée : {}	test address {} refused: {}
+adresse invalide	invalid address
+affectation : vm, folder ou tag	assignment: vm, folder or tag
+affectation de {} : SLA {} inconnu	assignment of {}: unknown SLA {}
+affectation de {} : vCenter {} inconnu	assignment of {}: unknown vCenter {}
+affectation de {} en double	duplicate assignment of {}
+alloués	allocated
+archive illisible : {}	unreadable archive: {}
+archive incomplète (SHA256SUMS ou kastel/VERSION absent)	incomplete archive (SHA256SUMS or kastel/VERSION missing)
+arrêt de la VM de test	powering off the test VM
+arrêt de la VM de test orpheline	powering off the orphan test VM
+aucun SLA affecté à la VM	no SLA assigned to the VM
+aucun groupe de volumes dans les métadonnées	no volume group in the metadata
+aucun vCenter enregistré	no vCenter registered
+aucun vCenter enregistré dans kastel	no vCenter registered in kastel
+avertissement OVF : {}	OVF warning: {}
+bail NFC : délai d'initialisation dépassé	NFC lease: initialisation timed out
+bail NFC : {}	NFC lease: {}
+carte de test {} : {} (passerelle d'origine de la VM)	test adapter {}: {} (VM's original gateway)
+ce fichier contient des secrets chiffrés : phrase de passe requise	this file contains encrypted secrets: passphrase required
+centre de données {} invalide	invalid datacenter {}
+centre(s) de données inconnu(s) : {}	unknown datacenter(s): {}
+certificat de {} différent de l'empreinte épinglée : connexion refusée	certificate of {} differs from the pinned fingerprint: connection refused
+certificat de {} inattendu ({}, épinglé {}) : connexion refusée	unexpected certificate from {} ({}, pinned {}): connection refused
+chemin hors du volume	path outside the volume
+chemin interdit dans l'archive : {}	forbidden path in the archive: {}
+clone-ticket refusé par vCenter ({}) : {}	clone ticket refused by vCenter ({}): {}
+clé en double : {}	duplicate key: {}
+clé en double : {} (ligne {})	duplicate key: {} (line {})
+clé locale {} invalide	invalid local key {}
+commande invitée {} : délai dépassé	guest command {}: timed out
+compte {} créé ({})	account {} created ({})
+compte {} modifié	account {} modified
+compte {} à la fois dans admin et users	account {} in both admin and users
+contrôleur SCSI de lecture	read SCSI controller
+contrôleur SCSI de lecture absent	read SCSI controller missing
+datastore {} absent de l'hôte {}	datastore {} not on host {}
+datastore {} absent de {}	datastore {} not on {}
+descripteur OVF du point illisible	point OVF descriptor unreadable
+destination : chemin absolu Linux (/…) ou Windows (C:\…)	destination: absolute Linux (/…) or Windows (C:\…) path
+disque du descripteur sans correspondance dans le point : {}	descriptor disk with no match in the point: {}
+disque rattaché introuvable dans la configuration de l'appliance	attached disk not found in the appliance configuration
+document YAML/JSON (dictionnaire) attendu	YAML/JSON document (mapping) expected
+dossier introuvable	folder not found
+dossier sans VM (dossier d'hôtes, de réseaux ou de datastores)	folder without VMs (host, network or datastore folder)
+droit insuffisant (requis : {})	insufficient right (required: {})
+droit kastel insuffisant (requis : {})	insufficient kastel right (required: {})
+début de fenêtre : HH:MM	window start: HH:MM
+démarrage de la VM restaurée	powering on the restored VM
+dépôt cible inconnu	unknown target repository
+dépôt inconnu	unknown repository
+dépôt {} : options {}	repository {}: options {}
+dépôt {} : serveur ou export différent de l'existant (renommer le dépôt)	repository {}: server or export differs from the existing one (rename the repository)
+dépôt {} {}	repository {} {}
+détachement de {}	detaching {}
+détachement impossible : {}	detach failed: {}
+emplacement d'origine inconnu pour ce volume : indiquer le dossier de destination	original location unknown for this volume: enter the destination folder
+empreinte de {} incorrecte	wrong checksum for {}
+envoi vers l'invité refusé ({})	upload to the guest refused ({})
+erreur dans l'invité : {}	error in the guest: {}
+extraction dans l'invité en échec (code {})	extraction in the guest failed (code {})
+fichier de configuration kastel non reconnu (format: kastel-config attendu)	kastel configuration file not recognised (format: kastel-config expected)
+fichier illisible (ni YAML, ni JSON, ni base64)	unreadable file (neither YAML, JSON nor base64)
+fichier illisible : {}	unreadable file: {}
+fichier introuvable	file not found
+fichier trop gros	file too large
+fichier trop gros (4 Mio au plus)	file too large (4 MiB at most)
+fichiers restaurés dans {} sous {} (mode {})	files restored in {} under {} (mode {})
+format zip ou tar	zip or tar format
+fuseau : {}	time zone: {}
+groupe {} invalide	invalid group {}
+hôte {} introuvable	host {} not found
+hôte {} introuvable ou non visible	host {} not found or not visible
+hôte {} non connecté	host {} not connected
+identifiant d'objet vSphere invalide	invalid vSphere object identifier
+identifiants de l'invité absents (session relancée après un redémarrage : la refaire)	guest credentials missing (session resumed after a restart: run it again)
+identifiants de l'invité refusés	guest credentials refused
+identifiants refusés par {}	credentials refused by {}
+index des fichiers du point…	indexing the point's files…
+index des fichiers impossible : {}	file indexing failed: {}
+interface absente	interface missing
+interface du plugin non construite	plug-in interface not built
+jeton {}	token {}
+l'appliance n'a pas de seconde carte (réseau de test isolé)	the appliance has no second adapter (isolated test network)
+la VM a des snapshots existants : en v0.1 kastel lit les disques sans VDDK et exige une VM sans snapshot (supprimer ou consolider les snapshots)	the VM has existing snapshots: in v0.1 kastel reads disks without VDDK and requires a VM without snapshots (delete or consolidate the snapshots)
+le dossier exporté n'est ni vide ni un dépôt kastel	the exported folder is neither empty nor a kastel repository
+le dépôt {} existe déjà	repository {} already exists
+le groupe de ports distribué {} a des uplinks actifs ou de secours : test refusé (réseau non isolé)	distributed port group {} has active or standby uplinks: test refused (network not isolated)
+le groupe de ports {} a un uplink : test refusé (réseau non isolé)	port group {} has an uplink: test refused (network not isolated)
+lecture depuis l'invité refusée ({})	read from the guest refused ({})
+lien expiré	link expired
+liste des fichiers différente de SHA256SUMS	file list differs from SHA256SUMS
+mode : garder, ecraser ou ignorer	mode: garder (keep), ecraser (overwrite) or ignorer (skip)
+mode dhcp : ni address ni gateway	dhcp mode: neither address nor gateway
+mode static : address requise	static mode: address required
+montage de {} impossible : {}	mounting {} failed: {}
+montage du point : délai dépassé	point mount: timed out
+montage du point refusé par le moteur : {}	point mount refused by the engine: {}
+mot de passe du vCenter {} absent	password of vCenter {} missing
+mot de passe du vCenter {} invalide	password of vCenter {} invalid
+moteur : délai dépassé ({})	engine: timed out ({})
+motif de recherche vide	empty search pattern
+métadonnées LVM : « {} » sans valeur	LVM metadata: "{}" without value
+métadonnées LVM illisibles près de « {} »	LVM metadata unreadable near "{}"
+nettoyage du dépôt {} : {}	repository {} clean-up: {}
+nom : lettres, chiffres, espace, . _ - (63 caractères)	name: letters, digits, space, . _ - (63 characters)
+nom : minuscules, chiffres, tirets (63 caractères)	name: lowercase, digits, hyphens (63 characters)
+nom attendu : kastel-<version>.kastel	expected name: kastel-<version>.kastel
+nom d'hôte : {}	host name: {}
+nom de VM invalide (80 caractères : lettres, chiffres, espace . _ - ( ))	invalid VM name (80 characters: letters, digits, space . _ - ( ))
+non authentifié	not authenticated
+objet d'un autre vCenter que celui de la session	object from a vCenter other than the session's
+objet {} introuvable dans vCenter	object {} not found in vCenter
+options de montage invalides	invalid mount options
+phrase de passe : 12 caractères minimum	passphrase: 12 characters minimum
+phrase de passe du dépôt {} : 12 caractères minimum	passphrase of repository {}: 12 characters minimum
+phrase de passe du dépôt {} absente	passphrase of repository {} missing
+phrase de passe incorrecte ou secrets altérés	wrong passphrase or tampered secrets
+ping de {} : réponse en {} ms	ping of {}: reply in {} ms
+ping de {} sans réponse sur le réseau isolé	ping of {} without reply on the isolated network
+place insuffisante sur {}	not enough space on {}
+plugin : vCenter {} inconnu	plug-in: unknown vCenter {}
+plugin : vcenter requis pour l'enregistrement	plug-in: vcenter required for registration
+plugin enregistré dans {}	plug-in registered in {}
+plugin retiré de vCenter	plug-in removed from vCenter
+plus de place sur le contrôleur de lecture de l'appliance	no room left on the appliance's read controller
+plusieurs VM nommées {}	several VMs named {}
+point inconnu	unknown point
+point inconnu ou supprimé	unknown or deleted point
+point {} enregistré dans le dépôt ({})	point {} saved in the repository ({})
+port invalide	invalid port
+privilèges vCenter manquants sur {} : {}	missing vCenter privileges on {}: {}
+rattachement de {}	attaching {}
+restauration de {} (point {}) vers « {} » sur {} / {}, réseau {}	restoring {} (point {}) to "{}" on {} / {}, network {}
+référence d'objet invalide	invalid object reference
+réglages de la VM restaurée	restored VM settings
+réseau de management : {}	management network: {}
+réseau de test invalide	invalid test network
+réseau « {} » absent de l'hôte {}	network "{}" not on host {}
+rétention : point {} retiré	retention: point {} removed
+secrets : {}	secrets: {}
+serveur NTP {} invalide	invalid NTP server {}
+serveur ou export NFS invalide	invalid NFS server or export
+service redémarré pendant la session	service restarted during the session
+session REST refusée ({})	REST session refused ({})
+session annulée	session cancelled
+session de navigation inconnue ou fermée	unknown or closed browsing session
+session inconnue	unknown session
+session vSphere Client absente	vSphere Client session missing
+sessions en cours : mise à jour refusée (le service redémarre)	sessions running: update refused (the service restarts)
+snapshot	snapshot
+snapshot avec quiescence refusé ({}) : nouvel essai sans quiescence (cohérence brute)	quiesced snapshot refused ({}): retrying without quiescing (crash consistency)
+snapshot d'activation du CBT	CBT enabling snapshot
+snapshot non supprimé : {}	snapshot not deleted: {}
+snapshot résiduel {} supprimé	leftover snapshot {} deleted
+snapshot supprimé	snapshot deleted
+snapshot supprimé (fin en erreur)	snapshot deleted (ended in error)
+snapshot {}{} créé (cohérence {})	snapshot {}{} created ({} consistency)
+suivi des blocs modifiés (CBT) activé	changed block tracking (CBT) enabled
+suppression de la VM de test	deleting the test VM
+suppression de la VM de test orpheline	deleting the orphan test VM
+suppression du snapshot	deleting the snapshot
+suppression du snapshot d'activation	deleting the enabling snapshot
+suppression refusée : {} n'est pas une VM de test kastel	deletion refused: {} is not a kastel test VM
+synchronisation des étiquettes {}	tag synchronisation {}
+type de fichier interdit dans l'archive : {}	forbidden file type in the archive: {}
+type de session inconnu : {}	unknown session type: {}
+un SLA de ce nom existe	an SLA with this name exists
+un SLA s'affecte à un dossier de VM	an SLA is assigned to a VM folder
+un SLA s'affecte à une VM, un dossier de VM ou un centre de données	an SLA is assigned to a VM, a VM folder or a datacenter
+une VM « {} » existe déjà	a VM "{}" already exists
+vCenter déjà enregistré	vCenter already registered
+vCenter inconnu	unknown vCenter
+vCenter {} : centre(s) de données inconnu(s) : {}	vCenter {}: unknown datacenter(s): {}
+vCenter {} : mot de passe absent des secrets	vCenter {}: password missing from the secrets
+vCenter {} : {}	vCenter {}: {}
+vCenter {} ajouté	vCenter {} added
+vCenter {} injoignable : {}	vCenter {} unreachable: {}
+vCenter {} mis à jour	vCenter {} updated
+vCenter {} non enregistré dans kastel	vCenter {} not registered in kastel
+version du contenu ({}) différente du nom du fichier	content version ({}) differs from the file name
+version {} du format non prise en charge (1 attendu)	format version {} not supported (1 expected)
+volume logique {} : segment « {} » non pris en charge en v0.1	logical volume {}: segment "{}" not supported in v0.1
+volume logique {} : volume physique {} absent du point	logical volume {}: physical volume {} missing from the point
+volume non navigable	volume not browsable
+volume physique LVM sans métadonnées lisibles	LVM physical volume without readable metadata
+volume {} ({}) indexé	volume {} ({}) indexed
+volume {} ({}) non indexé{}	volume {} ({}) not indexed{}
+{} (déjà appliqué : {})	{} (already applied: {})
+{} : CBT invalide depuis le point parent ({}) : lecture complète	{}: CBT invalid since the parent point ({}): full read
+{} : UUID de disque absent	{}: disk UUID missing
+{} : disque indépendant ({}), non sauvegardé	{}: independent disk ({}), not backed up
+{} : délai dépassé	{}: timed out
+{} : entier attendu	{}: integer expected
+{} : entre {} et {}	{}: between {} and {}
+{} : le datastore {} n'est pas visible de l'hôte de l'appliance ({}) ; déployer l'appliance sur un hôte qui le voit	{}: datastore {} is not visible from the appliance host ({}); deploy the appliance on a host that sees it
+{} : lus {} Mio, nouveaux blocs {}, repris {}, nuls {}, stockés {} Mio en {} s	{}: read {} MiB, new blocks {}, reused {}, zero {}, stored {} MiB in {} s
+{} : type de disque non pris en charge ({} ; RDM et disques indépendants exclus)	{}: disk type not supported ({}; RDM and independent disks excluded)
+{} : un disque de même UUID est déjà rattaché à l'appliance ({})	{}: a disk with the same UUID is already attached to the appliance ({})
+{} : zones allouées illisibles ({})	{}: allocated areas unreadable ({})
+{} : {} Gio, {} Mio {}	{}: {} GiB, {} MiB {}
+{} démarrée	{} powered on
+{} détaché de l'appliance	{} detached from the appliance
+{} entrées indexées	{} entries indexed
+{} envoyé ({} Mio en flux VMDK, {} s)	{} uploaded ({} MiB as stream VMDK, {} s)
+{} fichiers ({} Kio) envoyés dans {} par VMware Tools	{} files ({} KiB) sent to {} through VMware Tools
+{} fichiers ({} Kio, {} ACL NTFS) envoyés dans {} par VMware Tools	{} files ({} KiB, {} NTFS ACLs) sent to {} through VMware Tools
+{} injoignable : {}	{} unreachable: {}
+{} n'a aucun privilège kastel (Kastel.View, Kastel.Operate ou Kastel.Admin)	{} has no kastel privilege (Kastel.View, Kastel.Operate or Kastel.Admin)
+{} rattaché mais non vu par Linux ({})	{} attached but not seen by Linux ({})
+{} rattaché à l'appliance en lecture ({})	{} attached to the appliance for reading ({})
+{} {} en double	duplicate {} {}
+{} {} introuvable dans le vCenter {}	{} {} not found in vCenter {}
+{}:{} injoignable : {}	{}:{} unreachable: {}
+{}:{} ne présente pas le certificat de cette appliance ({})	{}:{} does not present this appliance's certificate ({})
+étiquette LVM d'un type inconnu	LVM label of an unknown type
+étiquette {} ambiguë : préciser « catégorie/étiquette »	ambiguous tag {}: specify "category/tag"
+créé (phrase de passe générée : exporter la configuration avec une phrase de passe pour la conserver)	created (generated passphrase: export the configuration with a passphrase to keep it)
+modifiés depuis le point {}	changed since point {}
+tour du planificateur en erreur : {}	scheduler run failed: {}
+en attente	pending
+en cours	running
+réussie	succeeded
+échec	failed
+annulée	cancelled
+vérifié	verified
+non vérifié	not verified
+test en cours	test running
+échec du test	test failed
+applicative	application
+brute	crash
+arrêt	shutdown
+complet	full
+incrémental	incremental
+montage	mounting
+prêt	ready
+protégée	protected
+non protégée	unprotected
+RPO dépassé	RPO exceeded
+étiquette {}	tag {}
+dossier {}	folder {}
+nettoyage au démarrage impossible : {}	start-up clean-up failed: {}
+CBT réinitialisé sur {} : lecture complète	CBT reset on {}: full read
+index des fichiers du point {} impossible : {}	file indexing of point {} failed: {}
+quiescence VMware Tools impossible : {}	VMware Tools quiescing failed: {}
+{} en échec : {}	{} failed: {}
+inventaire impossible : {}	inventory failed: {}
+RPO dépassé : dernier point il y a {} h (SLA {} : {} h)	RPO exceeded: last point {} h ago (SLA {}: {} h)
+RPO prouvé dépassé : aucun point vérifié récent	proven RPO exceeded: no recent verified point
+vcenter	vCenter
+index	file index
+fichiers	file restore
+depot	repository
+nettoyage	clean-up
+rpo	RPO
+rpo-prouve	proven RPO
+test	test
+garder	keep
+ecraser	overwrite
+ignorer	skip if identical
+texte de la licence absent	license text missing
+adresse du code source : URL https attendue	source code address: https URL expected
+Saisir le code à 6 chiffres de l'application d'authentification.	Enter the 6-digit code from the authenticator app.
+Code incorrect : vérifier l'heure du téléphone, puis réessayer.	Incorrect code: check the phone's clock, then try again.
+Trop d'échecs : réessayer dans 5 minutes.	Too many failed attempts: try again in 5 minutes.
+Le compte administrateur existe déjà.	The administrator account already exists.
+Session d'enrôlement expirée : recommencer.	Enrolment session expired: start again.
+Identifiant : 3 à 32 caractères, minuscule en tête, puis minuscules, chiffres, « _ » ou « - ».	User name: 3 to 32 characters, lowercase letter first, then lowercase letters, digits, "_" or "-".
+Mot de passe : 12 caractères minimum.	Password: at least 12 characters.
+serveur invalide : {} (ldaps://dc01.exemple.lan:636)	invalid server: {} (ldaps://dc01.example.lan:636)
+fuseau horaire inconnu : {}	unknown time zone: {}
+serveur NTP invalide : {}	invalid NTP server: {}
+mode : dhcp ou static	mode: dhcp or static
+préfixe manquant (ex. 192.0.2.20/24)	missing prefix (e.g. 192.0.2.20/24)
+adresse invalide : {}	invalid address: {}
+domaine invalide	invalid domain
+certificat ou clé illisible (PEM attendu, clé sans phrase de passe) : {}	unreadable certificate or key (PEM expected, key without passphrase): {}
+la clé privée ne correspond pas au certificat	the private key does not match the certificate
+certificat expiré	certificate expired
+action : reboot ou poweroff	action: reboot or poweroff
+sessions en cours : arrêt refusé	sessions running: shutdown refused
+releases injoignables : {}	releases unreachable: {}
+VSS : partages SMB d'un serveur Windows seulement	VSS: SMB shares of a Windows server only
+aucun SLA affecté au partage	no SLA assigned to the share
+aucun snapshot du NAS visible dans le partage (.zfs/snapshot, #snapshot, @Recently-Snapshot, .snapshot)	no NAS snapshot visible in the share (.zfs/snapshot, #snapshot, @Recently-Snapshot, .snapshot)
+avertissement : {}	warning: {}
+chemin invalide	invalid path
+chemins inclus	included paths
+chemins invalides	invalid paths
+cible : origine ou autre	target: origine or autre
+cliché VSS créé et exposé : {}	VSS shadow copy created and exposed: {}
+cliché VSS indisponible ({}) : autre méthode	VSS shadow copy unavailable ({}): another method
+cliché VSS non supprimé : {}	VSS shadow copy not deleted: {}
+cliché VSS refusé (FSRVP) : {}	VSS shadow copy refused (FSRVP): {}
+cliché VSS supprimé	VSS shadow copy deleted
+cohérence : auto, vss, nas ou direct	consistency: auto, vss, nas or direct
+compte	account
+domaine	domain
+empreintes conformes	checksums match
+export NFS : chemin absolu (ex. /mnt/tank/donnees)	NFS export: absolute path (e.g. /mnt/tank/data)
+garder l’existant	keep existing
+illisible : {}	unreadable: {}
+lecture directe du partage vivant : un fichier modifié pendant sa lecture sera signalé	direct read of the live share: a file changed while being read will be reported
+motifs exclus	excluded patterns
+nom : lettres, chiffres, espace . _ - (64 au plus)	name: letters, digits, space . _ - (64 at most)
+options de montage : identifiants et rw interdits ici	mount options: credentials and rw not allowed here
+options de montage : liste « clé=valeur » séparée par des virgules	mount options: comma-separated "key=value" list
+partage	share
+partage SMB : compte obligatoire (membre de « Opérateurs de sauvegarde » de préférence)	SMB share: account required (preferably a member of "Backup Operators")
+partage SMB : nom du partage, sous-dossier facultatif (ex. Donnees ou Donnees/Compta)	SMB share: share name, optional subfolder (e.g. Data or Data/Finance)
+partage inconnu	unknown share
+partage {} ({}, {} {}), SLA {}, dépôt {}	share {} ({}, {} {}), SLA {}, repository {}
+point d'un partage de fichiers : restauration par /api/v1/shares/points/{id}/…	file share point: restore through /api/v1/shares/points/{id}/…
+point de partage inconnu	unknown share point
+point {} de {} → {}{} ({}, {})	point {} of {} → {}{} ({}, {})
+point {} enregistré ({}, {})	point {} saved ({}, {})
+protocole : nfs ou smb	protocol: nfs or smb
+rpcclient absent de l'appliance	rpcclient missing on the appliance
+serveur : nom DNS ou adresse IP	server: DNS name or IP address
+session en cours sur ce partage	session running on this share
+snapshot du NAS plus ancien que la fréquence du SLA : {}	NAS snapshot older than the SLA frequency: {}
+snapshot du NAS utilisé : {}	NAS snapshot used: {}
+un partage porte déjà ce nom	a share already has this name
+version {} : {}	{} version: {}
+vérification en échec	verification failed
+{} entrées indexées pour la recherche	{} entries indexed for search
+{} erreur(s)	{} error(s)
+{} fichier(s) modifié(s) pendant la lecture (cohérence {}) : {}	{} file(s) changed while being read (consistency {}): {}
+{} fichier(s) modifié(s) pendant la lecture : {}	{} file(s) changed while being read: {}
+{} fichier(s), {} dossier(s), {} Mio, {} existant(s) gardé(s), en {} s	{} file(s), {} folder(s), {} MiB, {} existing kept, in {} s
+{} fichiers et {} blocs relus et contrôlés : {}	{} files and {} chunks read back and checked: {}
+{} fichiers, {} dossiers, {} Mio ; relus {}, repris {}, nouveaux blocs {}, stockés {} Mio en {} s	{} files, {} folders, {} MiB; read {}, reused {}, new chunks {}, stored {} MiB in {} s
+{} invalide	invalid {}
+{} invalides	invalid {}
+{} élément(s) illisible(s) : {}	{} unreadable item(s): {}
+écraser	overwrite
+lecture directe	direct read
+snapshot du NAS	NAS snapshot
+cliché VSS (FSRVP)	VSS shadow copy (FSRVP)
+auto	auto
+vss	vss
+partage-restauration	partage-restauration
+partage-verification	partage-verification
+{} élément(s)	{} item(s)
+systeme	system
+apt-get install : {}	apt-get install: {}
+paquets toujours absents après l'installation : {}	packages still missing after installation: {}
+échec : {}	failed: {}
+installation des paquets non lancée : {}	package installation not started: {}
+paquets de la version {} non installés : {}	packages of version {} not installed: {}
+sauvegarde-appli	application backup
+appbackup	application backup
+fichier de sauvegarde inconnu	unknown backup file
+fichier de sauvegarde à choisir	backup file to choose
+phrase de passe : {} caractères minimum	passphrase: {} characters minimum
+cette sauvegarde vient de {}, pas de {}	this backup comes from {}, not from {}
+sauvegarde de la version {}, plus récente que la version installée {} : mettre l'appliance à jour d'abord	backup made by version {}, newer than the installed version {}: update the appliance first
+paramètres scrypt hors norme (N = 2^18 ou 2^15, r = 8, p = 1)	scrypt parameters outside the standard (N = 2^18 or 2^15, r = 8, p = 1)
+fichier de sauvegarde incomplet (tronqué)	incomplete (truncated) backup file
+secrets illisibles avec la clé locale, non sauvegardés : {}	secrets unreadable with the local key, not backed up: {}
+destination : smb, nfs, sftp ou repo	destination: smb, nfs, sftp or repo
+heure : HH:MM (24 h)	time: HH:MM (24 h)
+rétention : 1 à 365 fichiers	retention: 1 to 365 files
+destination injoignable ou refusée : {}	destination unreachable or refused: {}
+phrase de passe de la sauvegarde de l'application non définie	application backup passphrase not set
+collecte de l'état : base (API de sauvegarde SQLite), secrets, certificats, clés	collecting the state: database (SQLite backup API), secrets, certificates, keys
+fichier {} : {} octets, {} éléments, {} secrets	file {}: {} bytes, {} items, {} secrets
+une sauvegarde de l'application est déjà en cours	an application backup is already running
+aucune destination réglée	no destination set
+{} session(s) en cours : attendre leur fin ou les annuler	{} session(s) running: wait for them to end or cancel them
+ce fichier n'est pas une sauvegarde .kbak	this file is not a .kbak backup
+en-tête de sauvegarde illisible	unreadable backup header
+sauvegarde planifiée : choisir une destination	scheduled backup: choose a destination
+sauvegarde planifiée : phrase de passe à définir	scheduled backup: passphrase to be set
+destination : fichier d'essai écrit mais absent de la liste	destination: test file written but missing from the listing
+sauvegarde de l'application non lancée : {}	application backup not started: {}
+sauvegarde de l'application en échec : {}	application backup failed: {}
+fichier déposé expiré : le déposer à nouveau	uploaded file expired: upload it again
+sauvegarde incomplète : base ou secrets absents	incomplete backup: database or secrets missing
+authentification SFTP : password ou key	SFTP authentication: password or key
+clé SSH de l'appliance absente : la générer d'abord	appliance SSH key missing: generate it first
+envoi vers {}	sending to {}
+fichier trop volumineux	file too large
+compression zstd en échec	zstd compression failed
+clé brute du dépôt {} non exportée : {}	raw key of repository {} not exported: {}
+rétention ({} fichiers) : {} ancien(s) fichier(s) supprimé(s)	retention ({} files): {} old file(s) deleted
+phrase de passe incorrecte, ou fichier altéré	wrong passphrase, or the file was altered
+nom de fichier de sauvegarde invalide	invalid backup file name
+contrôle d'intégrité en échec : {}	integrity check failed: {}
+élément inattendu {}	unexpected item {}
+dépôt {} non monté : clé brute non exportée (phrase de passe sauvegardée)	repository {} not mounted: raw key not exported (passphrase backed up)
+serveur de la destination invalide	invalid destination server
+dossier de la destination invalide	invalid destination folder
+nom du partage SMB invalide	invalid SMB share name
+version SMB : 2.0, 2.1, 3.0 ou 3.1.1	SMB version: 2.0, 2.1, 3.0 or 3.1.1
+compte SMB invalide	invalid SMB account
+export NFS invalide	invalid NFS export
+compte SFTP invalide	invalid SFTP account
+port SFTP invalide	invalid SFTP port
+jeton de fichier invalide	invalid file token
+{} : lancé par VMware Tools (délai {} s)	{}: started through VMware Tools (timeout {} s)
+{} : sortie : {}	{}: output: {}
+{} : réussi en {} s (code 0)	{}: succeeded in {} s (code 0)
+{} (alerte, la sauvegarde continue)	{} (alert, the backup goes on)
+required	required
+preferred	preferred
+disabled	disabled
+cohérence applicative exigée : {}	application consistency required: {}
+cohérence applicative exigée : snapshot avec quiescence refusé ({})	application consistency required: quiesced snapshot refused ({})
+manifeste VSS {} illisible : {}	VSS manifest {} unreadable: {}
+snapshot {} créé : {}	snapshot {} created: {}
+snapshot supprimé (cohérence insuffisante)	snapshot removed (insufficient consistency)
+VMware Tools antérieur à 10.1.0 : quiescence sans réglage VSS (type copie par défaut)	VMware Tools older than 10.1.0: quiescing without VSS settings (copy type by default)
+état des writers VSS illisible : {}	VSS writer state unreadable: {}
+état des writers VSS illisible (code {})	VSS writer state unreadable (code {})
+troncature des journaux SQL Server…	truncating SQL Server logs…
+SQL {}/{} ({}) : {}, journal utilisé {} % → {} %	SQL {}/{} ({}): {}, log used {} % → {} %
+journal tronqué	log truncated
+non tronqué{}	not truncated{}
+cohérence applicative : required, preferred ou disabled	application consistency: required, preferred or disabled
+type VSS : copy ou full	VSS type: copy or full
+échec d'un script : fail ou alert	script failure: fail or alert
+troncature des journaux SQL : sauvegarde VSS complète (full) et cohérence applicative requises	SQL log truncation: full VSS backup and application consistency required
+{} : texte de 64 Kio au plus	{}: text of 64 KiB at most
+error	error
+info	info
+warning	warning
+truncate_sql : vss_type full et cohérence applicative requis	truncate_sql: vss_type full and application consistency required
+linux	linux
+windows	windows
+mot de passe invité {} invalide (clé « SLA/windows » ou « SLA/linux »)	invalid guest password {} (key "SLA/windows" or "SLA/linux")
+mot de passe invité : 500 caractères au plus	guest password: 500 characters at most
+chemin de datastore invalide : {}	invalid datastore path: {}
+lecture de {} refusée ({})	reading {} refused ({})
+{} : fichier trop gros	{}: file too large
+VMware Tools ne fonctionne pas dans la VM : quiescence impossible	VMware Tools is not running in the VM: quiescing impossible
+VMware Tools à jour	VMware Tools up to date
+VMware Tools géré par le système invité (open-vm-tools)	VMware Tools managed by the guest OS (open-vm-tools)
+VMware Tools à mettre à jour (version plus ancienne que celle de l'hôte)	VMware Tools to be upgraded (older than the host version)
+VMware Tools : état {} (trop ancien, non pris en charge ou absent)	VMware Tools: state {} (too old, unsupported or missing)
+disk.EnableUUID = TRUE	disk.EnableUUID = TRUE
+disk.EnableUUID absent ou FALSE : VSS limité au système de fichiers (paramètre à poser VM éteinte)	disk.EnableUUID missing or FALSE: VSS limited to the file system (set the parameter with the VM powered off)
+writers VSS en erreur avant le snapshot : {}	VSS writers in error before the snapshot: {}
+{} writers VSS stables	{} VSS writers stable
+état des writers VSS non contrôlé (aucun compte invité Windows)	VSS writer state not checked (no Windows guest account)
+quiescence refusée : {}	quiescing refused: {}
+manifeste VSS illisible : {}	VSS manifest unreadable: {}
+aucun manifeste VSS dans le snapshot	no VSS manifest in the snapshot
+writers VSS en échec pendant le snapshot : {}	VSS writers failed during the snapshot: {}
+cohérence {} au lieu d'applicative ({})	{} consistency instead of application ({})
+{} : aucun compte invité {} dans le SLA	{}: no {} guest account in the SLA
+{} : délai de {} s dépassé	{}: {} s timeout exceeded
+{} : code retour {}	{}: exit code {}
+{} : compte invité refusé par la VM	{}: guest account refused by the VM
+writer SQL Server absent du snapshot : journaux non tronqués	SQL Server writer missing from the snapshot: logs not truncated
+sauvegarde VSS {} : journaux non tronqués	VSS {} backup: logs not truncated
+aucun compte invité Windows : journaux SQL non tronqués	no Windows guest account: SQL logs not truncated
+troncature des journaux SQL en échec : {}	SQL log truncation failed: {}
+aucune instance SQL Server dans la VM	no SQL Server instance in the VM
+sortie illisible : {}	unreadable output: {}
+script pré	pre script
+script post	post script
+troncature SQL	SQL truncation
+identifiants de l'invité requis	guest credentials required
+agent Hyper-V inconnu	unknown Hyper-V agent
+l'agent annonce un autre nom d'hôte : {}	the agent reports another host name: {}
+commutateur {} absent de l'hôte {}	switch {} missing from host {}
+le commutateur {} n'est pas privé : test refusé (réseau non isolé)	switch {} is not private: test refused (network not isolated)
+inventaire illisible	unreadable inventory
+résolution des SLA impossible : {}	SLA resolution failed: {}
+type d'affectation : hv-vm, hv-host ou hv-cluster	assignment type: hv-vm, hv-host or hv-cluster
+VM : identifiant Hyper-V (VMId) attendu	VM: Hyper-V identifier (VMId) expected
+agent de {} hors ligne (dernière présence : {})	agent of {} offline (last seen: {})
+jamais	never
+{} : pas de réponse de l'agent de {} en {} s	{}: no answer from the agent of {} within {} s
+{} sur {} : {}	{} on {}: {}
+flux inattendu	unexpected stream
+VM Hyper-V inconnue de kastel (inventaire)	Hyper-V VM unknown to kastel (inventory)
+VM {} sur l'hôte Hyper-V {}, SLA {}, dépôt {}	VM {} on Hyper-V host {}, SLA {}, repository {}
+point de contrôle cohérent avec les applications refusé ({}) : cohérence brute	application-consistent checkpoint refused ({}): crash consistency
+point de contrôle de récupération {} créé (cohérence {})	recovery checkpoint {} created ({} consistency)
+la VM n'a aucun disque virtuel sauvegardable (VHDX)	the VM has no virtual disk that can be backed up (VHDX)
+{} : RCT inutilisable depuis le point parent ({}) : lecture complète	{}: RCT unusable since the parent point ({}): full read
+suivi RCT perdu sur {} : lecture complète	RCT tracking lost on {}: full read
+{} ({}) : {} Gio, {}	{} ({}): {} GiB, {}
+point de contrôle converti en point de référence RCT {}	checkpoint converted into RCT reference point {}
+{} ancien(s) point(s) de référence RCT supprimé(s)	{} old RCT reference point(s) removed
+anciens points de référence non supprimés : {}	old reference points not removed: {}
+point de contrôle de récupération supprimé (fin en erreur)	recovery checkpoint removed (ended in error)
+point de contrôle de récupération non supprimé : {}	recovery checkpoint not removed: {}
+point de contrôle {} laissé sur {} : {}	checkpoint {} left on {}: {}
+agent : {} Mio lus sur l'hôte en {} s ({} blocs nuls non transmis)	agent: {} MiB read on the host in {} s ({} zero blocks not sent)
+point Hyper-V inconnu	unknown Hyper-V point
+hôte Hyper-V {} inconnu (agent non enrôlé)	unknown Hyper-V host {} (agent not enrolled)
+hôte d'origine du point sans agent : choisir l'hôte cible	the point's source host has no agent: choose the target host
+cartes réseau déconnectées	network adapters disconnected
+cartes réseau sur {}	network adapters on {}
+dans {}	in {}
+restauration de {} (point {}) vers « {} » sur {}{}, {}	restoring {} (point {}) to "{}" on {}{}, {}
+disque {} écrit : {} Mio ({})	disk {} written: {} MiB ({})
+carte {} : commutateur {} absent de {}, carte non connectée	adapter {}: switch {} missing from {}, adapter not connected
+, rôle de cluster {}	, cluster role {}
+VM « {} » créée ({}), état {}{}	VM "{}" created ({}), state {}{}
+disque inconnu dans ce point	disk unknown in this point
+VM d'origine présente : cartes réseau de la VM restaurée non connectées (pas de conflit d'adresse)	source VM present: network adapters of the restored VM not connected (no address conflict)
+aucune pulsation des services d'intégration après {} min (état {}, pulsation {}) : démarrage de l'OS à vérifier	no integration services heartbeat after {} min (state {}, heartbeat {}): check the OS boot
+, adresses {}	, addresses {}
+services d'intégration : pulsation {} après {} s (système démarré){}	integration services: heartbeat {} after {} s (system started){}
+VM de test {} arrêtée et supprimée (disques et dossier compris)	test VM {} stopped and deleted (disks and folder included)
+VM de test Hyper-V non supprimée sur {} : {}	Hyper-V test VM not deleted on {}: {}
+contrôleur de disque inconnu : {}	unknown disk controller: {}
+{} fichiers ({} Kio, {} ACL NTFS) envoyés à l'agent de {}, copiés dans {} par PowerShell Direct	{} files ({} KiB, {} NTFS ACLs) sent to the agent of {}, copied into {} by PowerShell Direct
+{} fichiers ({} Kio) envoyés à l'agent de {}, copiés dans {} par le service invité Hyper-V	{} files ({} KiB) sent to the agent of {}, copied into {} by the Hyper-V guest service
+existant gardé, copie sous {}	existing file kept, copy saved as {}
+archive absente	archive missing
+agent Hyper-V absent de l'appliance (paquet construit sans l'agent Windows)	Hyper-V agent missing from the appliance (package built without the Windows agent)
+le moteur a arrêté la lecture : {}	the engine stopped reading: {}
+moteur : {}	engine: {}
+hyperv	hyperv
+hv-host	hv-host
+hv-cluster	hv-cluster
+hv-vm	hv-vm
+hv-sauvegarde	hv-sauvegarde
+hv-restauration	hv-restauration
+hv-test	hv-test
+app	app
+crash	crash
+backup	backup
+restore	restore
+point de conteneur : fichiers par /api/v1/shares/points/{id}/ls (sans montage)	container point: files through /api/v1/shares/points/{id}/ls (no mount)
+proxmox	proxmox
+guest	guest
+cluster Proxmox VE {} ajouté	Proxmox VE cluster {} added
+cluster Proxmox VE {} modifié	Proxmox VE cluster {} modified
+cluster Proxmox VE {} : secret du jeton absent (secrets.proxmox_tokens)	Proxmox VE cluster {}: token secret missing (secrets.proxmox_tokens)
+cluster Proxmox VE {} : {} nœud(s)	Proxmox VE cluster {}: {} node(s)
+affectation Proxmox VE de {} : SLA {} inconnu	Proxmox VE assignment of {}: unknown SLA {}
+affectation de {} : cluster Proxmox VE {} inconnu	assignment of {}: unknown Proxmox VE cluster {}
+affectation Proxmox VE : invité {} (numéro vmid attendu)	Proxmox VE assignment: guest {} (vmid number expected)
+cible Proxmox VE : une VM QEMU (fichiers d'un conteneur : depuis un point de conteneur)	Proxmox VE target: a QEMU VM (container files: from a container point)
+pve-vm	pve-vm
+pve-ct	pve-ct
+pve-sauvegarde	pve-backup
+pve-restauration	pve-restore
+pve-test	pve-test
+pve-fichiers	pve-files
+dégel impossible : {}	thaw impossible: {}
+dégel par l'agent QEMU impossible : {} (vérifier la VM)	thaw by the QEMU agent impossible: {} (check the VM)
+archive vzdump (mode {}) lue en flux par SSH, {} Mio utilisés	vzdump archive (mode {}) streamed over SSH, {} MiB used
+{} fichiers, {} dossiers, {} Mio lus, {} blocs nouveaux sur {} ({} Mio stockés) en {} s	{} files, {} folders, {} MiB read, {} new chunks out of {} ({} MiB stored) in {} s
+création de la VM	VM creation
+VM {} créée par l'API (configuration, {} disque(s) alloué(s))	VM {} created through the API (configuration, {} disk(s) allocated)
+archive du point envoyée vers {}	point archive sent to {}
+{} Kio écrits dans l'invité par l'agent QEMU ({} morceau(x))	{} KiB written into the guest by the QEMU agent ({} part(s))
+fichiers restaurés dans {} sous {} (mode {}) par l'agent QEMU	files restored into {} under {} (mode {}) by the QEMU agent
+{} élément(s) restauré(s) dans {} sous {} (mode {}) {}	{} item(s) restored into {} under {} (mode {}) {}
+disque inconnu : {}	unknown disk: {}
+cluster Proxmox VE inconnu	unknown Proxmox VE cluster
+nom : 1 à 64 caractères (lettres, chiffres, espace . _ -)	name: 1 to 64 characters (letters, digits, space . _ -)
+identifiant du jeton : utilisateur@domaine!nom (ex. kastel@pve!kastel)	token ID: user@realm!name (e.g. kastel@pve!kastel)
+empreinte SHA-256 du certificat attendue (lire l'empreinte d'abord)	SHA-256 certificate fingerprint expected (read the fingerprint first)
+secret du jeton : UUID affiché par Proxmox VE à la création du jeton	token secret: UUID shown by Proxmox VE when the token is created
+un cluster de ce nom ou de cette adresse existe déjà	a cluster with this name or address already exists
+clé SSH de {}:{} illisible ({})	SSH key of {}:{} unreadable ({})
+nœud inconnu (actualiser les nœuds)	unknown node (refresh the nodes)
+adresse du nœud requise	node address required
+nœud inconnu	unknown node
+clé SSH de {} changée entre la lecture et la confirmation ({})	SSH key of {} changed between reading and confirmation ({})
+invité Proxmox VE inconnu de kastel (inventaire)	Proxmox VE guest unknown to kastel (inventory)
+invité {} introuvable dans Proxmox VE	guest {} not found in Proxmox VE
+aucun SLA affecté à l'invité	no SLA assigned to the guest
+systèmes de fichiers gelés par l'agent QEMU ({})	file systems frozen by the QEMU agent ({})
+VM verrouillée par Proxmox VE ({}) : sauvegarde refusée	VM locked by Proxmox VE ({}): backup refused
+aucun disque à sauvegarder	no disk to back up
+conteneur verrouillé par Proxmox VE ({}) : sauvegarde refusée	container locked by Proxmox VE ({}): backup refused
+vzdump en échec (code {}) : {}	vzdump failed (code {}): {}
+invité inconnu	unknown guest
+point d'un autre type que Proxmox VE	point of a type other than Proxmox VE
+nom de VM Proxmox : lettres, chiffres, « . » et « - » (nom DNS), 63 caractères	Proxmox VM name: letters, digits, "." and "-" (DNS name), 63 characters
+nom d'hôte du conteneur : lettres, chiffres, « . » et « - », 63 caractères	container host name: letters, digits, "." and "-", 63 characters
+restauration de {} (point {}) vers « {} » ({}) sur {} / {}, pont {}	restore of {} (point {}) to "{}" ({}) on {} / {}, bridge {}
+stockage de transfert {} : chemin de fichier attendu	transfer storage {}: file path expected
+création du conteneur (restore=1)	container creation (restore=1)
+conteneur {} recréé par l'API depuis l'archive	container {} recreated through the API from the archive
+suppression	deletion
+invité {} arrêté et supprimé	guest {} stopped and deleted
+invité de test démarré après {} s de restauration	test guest started after {} s of restore
+assemblage du fichier dans l'invité en échec (code {})	file assembly in the guest failed (code {})
+cible : VM QEMU (conteneur : restaurer depuis un point de conteneur)	target: QEMU VM (container: restore from a container point)
+point de conteneur attendu	container point expected
+destination : chemin absolu du conteneur	destination: absolute path in the container
+conteneur cible inconnu	unknown target container
+secret du jeton de {} absent	token secret of {} missing
+nœud {} : accès SSH non configuré (Infrastructure › Proxmox VE › Nœuds)	node {}: SSH access not configured (Infrastructure › Proxmox VE › Nodes)
+{} : {} en échec ({}) : {}	{}: {} failed ({}): {}
+{} {} ({}) sur le nœud {} de {}, SLA {}, dépôt {}	{} {} ({}) on node {} of {}, SLA {}, repository {}
+conteneur	container
+agent QEMU injoignable ({}) : cohérence brute	QEMU agent unreachable ({}): crash consistency
+gel par l'agent QEMU refusé ({}) : cohérence brute	freeze refused by the QEMU agent ({}): crash consistency
+gel par l'agent QEMU impossible : {}	freeze by the QEMU agent impossible: {}
+systèmes de fichiers dégelés	file systems thawed
+point figé {} : {} disque(s), image temporaire sous {} (cohérence {})	frozen point {}: {} disk(s), temporary image under {} (consistency {})
+VM éteinte : {} volume(s) ouverts en lecture seule par qemu-nbd sur {}	VM powered off: {} volume(s) opened read-only by qemu-nbd on {}
+{} ({}) : {} Mio, {} Mio {}	{} ({}): {} MiB, {} MiB {}
+image figée non retirée de QEMU : {}	frozen image not removed from QEMU: {}
+vzdump : {}	vzdump: {}
+nœud {} absent ou hors ligne	node {} missing or offline
+stockage {} absent du nœud {} ou sans contenu « {} »	storage {} missing from node {} or without "{}" content
+un invité « {} » existe déjà	a guest "{}" already exists
+restauration interrompue : VM {} incomplète supprimée	restore interrupted: incomplete VM {} deleted
+moteur : archive du point en échec ({})	engine: point archive failed ({})
+envoi de l'archive en échec ({})	archive upload failed ({})
+démarrage du conteneur restauré	start of the restored container
+{} démarré	{} started
+suppression refusée : {} n'est pas un invité restauré par kastel	deletion refused: {} is not a guest restored by kastel
+invité {} non supprimé : {}	guest {} not deleted: {}
+invité Proxmox VE {} non supprimé : {}	Proxmox VE guest {} not deleted: {}
+commande dans l'invité trop longue	guest command too long
+conteneur {} arrêté : le démarrer d'abord	container {} stopped: start it first
+archive des fichiers non transmise : {}	file archive not transferred: {}
+{} : commande trop longue ({})	{}: command too long ({})
+relais SSH vers {} refusé : {}	SSH relay to {} refused: {}
+réponse QMP illisible : {}	unreadable QMP answer: {}
+réponse du stockage illisible : {}	unreadable storage answer: {}
+disques sans nœud QEMU : {}	disks without a QEMU node: {}
+agent QEMU non activé dans la VM (option agent) : cohérence brute	QEMU agent not enabled in the VM (agent option): crash consistency
+agent QEMU non activé : point en cohérence brute	QEMU agent not enabled: crash-consistent point
+{} : lecture des zones allouées ({})	{}: reading allocated areas ({})
+nettoyage QMP : {}	QMP cleanup: {}
+bitmaps : {}	bitmaps: {}
+nettoyage du nœud : {}	node cleanup: {}
+déverrouillage de la VM impossible : {}	VM unlock impossible: {}
+VM {} restée verrouillée (qm unlock {}) : {}	VM {} left locked (qm unlock {}): {}
+invité d'origine présent : cartes réseau de l'invité restauré coupées (link_down)	original guest present: restored guest NICs disconnected (link_down)
+{} absent de la VM créée	{} missing from the created VM
+{} écrit dans {} ({} Mio de données, {} Mio de zéros, {} s)	{} written to {} ({} MiB of data, {} MiB of zeros, {} s)
+pont {} relié à {} : test refusé (réseau non isolé)	bridge {} linked to {}: test refused (network not isolated)
+agent QEMU joignable après {} s	QEMU agent reachable after {} s
+adresses rapportées par l'agent : {}	addresses reported by the agent: {}
+commande exécutée dans le conteneur : {}	command run in the container: {}
+agent QEMU injoignable dans {} : {}	QEMU agent unreachable in {}: {}
+gel de {} s autour de la transaction QMP	{} s freeze around the QMP transaction
+VM sans agent QEMU : démarrage du système non vérifiable	VM without QEMU agent: system boot cannot be checked
+l'agent QEMU ne rapporte aucune adresse : réseau de l'invité non démarré	the QEMU agent reports no address: guest network not started
+l'agent QEMU ne répond pas après 15 min (démarrage de l'OS à vérifier)	the QEMU agent does not answer after 15 min (check the OS boot)
+empreinte SHA256 de la clé d'hôte attendue (lire la clé d'abord)	SHA256 host key fingerprint expected (read the key first)
+invité : numéro (vmid) attendu	guest: number (vmid) expected
+affectation : vm, folder ou tag (Proxmox VE : pve-guest, pve-tag, pve-pool)	assignment: vm, folder or tag (Proxmox VE: pve-guest, pve-tag, pve-pool)
+suspension	suspend
+pool {}	pool {}
+agent QEMU	QEMU agent
+sans agent	no agent
+point de contrôle converti en point de référence RCT {} ; identifiant RCT inconnu pour {} (lecture complète au point suivant)	checkpoint converted into RCT reference point {}; RCT identifier unknown for {} (full read at the next point)
+; identifiant RCT inconnu pour {} (lecture complète au point suivant)	; RCT identifier unknown for {} (full read at the next point)
+SQL {}/{} ({}) : {}, journal actif {} Mo → {} Mo, journal utilisé {} % → {} %	SQL {}/{} ({}): {}, active log {} MB → {} MB, log used {} % → {} %
+, journal actif {} Mo → {} Mo	, active log {} MB → {} MB
+pas de réponse en {} s	no answer within {} s
+système immuable : mise à jour par image (page Système immuable), pas par fichier .kastel	immutable system: update by image (Immutable system page), not by .kastel file
+source : « envoi » ou adresse https://…	source: "envoi" (uploaded files) or an https://… address
+une mise à jour est déjà en cours	an update is already running
+mise à jour non lancée : {}	update not started: {}
+fichier inattendu : {}	unexpected file: {}
+fichier trop grand	file too large
+version x.y.z attendue	version x.y.z expected
+minutes : nombre entier	minutes: integer expected
+disque : /dev/sdX, /dev/vdX ou /dev/nvmeXnY	disk: /dev/sdX, /dev/vdX or /dev/nvmeXnY
+système immuable non actif sur cette machine	immutable system not active on this machine
+confirmation : saisir le nom de la machine	confirmation: type the machine name
+sessions en cours : redémarrage refusé (attendre la fin des sessions)	sessions running: restart refused (wait for the sessions to end)
+socle immuable absent de cette machine	immutable base absent from this machine
+chargeur {}	boot loader {}
+table inattendue : {}	unexpected table: {}
+relue bloc par bloc en {} s	re-read block by block in {} s
+ÉCART : {}	DEVIATION: {}
+{} conforme aux empreintes signées	{} matches the signed hashes
+{} DIFFÉRENTE des empreintes signées	{} DIFFERENT from the signed hashes
+options {}	options {}
+{} trouvé(s) : {}	{} found: {}
+empreintes publiées injoignables : {}	published hashes unreachable: {}
+signature valide (clé {})	valid signature (key {})
+signature invalide : {}	invalid signature: {}
+retour à la version {}	return to version {}
+avant bascule vers {}	before switching to {}
+{} session(s) en cours : plus tard	{} session(s) running: later
+version {} illisible : {}	version {} unreadable: {}
+version {} : signature invalide (fichier modifié hors de l'interface) — refusée	version {}: invalid signature (file modified outside the interface) — refused
+durée de 5 à {} min	duration from 5 to {} min
+intégrité : intervalle de 15 à 1440 min	integrity: interval from 15 to 1440 min
+maintenance : durée maximale de 15 à 1440 min	maintenance: maximum duration from 15 to 1440 min
+disque de la machine attendu (pas la clé)	machine disk expected (not the key)
+partition de configuration absente	configuration partition missing
+aucune configuration signée	no signed configuration
+compte de maintenance non déclaré (SOCLE_COMPTE_MAINTENANCE)	maintenance account not declared (SOCLE_COMPTE_MAINTENANCE)
+aucune entrée de démarrage {}	no boot entry {}
+configuration non enregistrée	configuration not saved
+chemin refusé : lien symbolique dans le chemin	path refused: symbolic link in the path
+contrôle d'intégrité déjà en cours	integrity check already running
+disque de données presque plein : envoi arrêté	data disk almost full: upload stopped
+sauvegarde invalide : base abîmée	invalid backup: damaged database
+sauvegarde invalide : base illisible ({})	invalid backup: unreadable database ({})
+sauvegarde invalide : tables absentes ({})	invalid backup: missing tables ({})
+sauvegarde invalide : secrets illisibles ({})	invalid backup: unreadable secrets ({})
+sauvegarde invalide : secrets mal formés	invalid backup: malformed secrets
+fonction {} : iSCSI seulement pour une cible de reprise, avec iqn et initiators	function {}: iSCSI only for a recovery target, with iqn and initiators
+coffre immuable {} : retention_days requis	immutable vault {}: retention_days required
+fonction {} : repository requis (dépôt kastel de la fonction)	function {}: repository required (the function's kastel repository)
+nœud {} : un coffre immuable est la seule fonction de son nœud	node {}: an immutable vault is the only function on its node
+nœud {} : coffre immuable avec un jeton Administrateur (token_role reader attendu)	node {}: immutable vault with an Administrator token (token_role reader expected)
+nœud {} : peer_host et peer_fingerprint vont ensemble	node {}: peer_host and peer_fingerprint go together
+client {} : adresse ou réseau CIDR attendu	client {}: address or CIDR network expected
+fonction kstore {} : dépôt {} inconnu	kstore function {}: unknown repository {}
+en préparation	being prepared
+injoignable	unreachable
+plus de numéro libre pour kastel-{}-{}	no free number left for kastel-{}-{}
+plus d'UID libre sur le nœud	no free UID left on the node
+droits d'administration retirés : jeton {} supprimé sur {}, jeton Lecture {} gardé (contrôle de conformité)	administration rights removed: token {} deleted on {}, Read token {} kept (compliance check)
+support invalide (zpool:<nom> ou vg:<nom>)	invalid backing store (zpool:<name> or vg:<name>)
+aucun nœud actif joignable : {}	no reachable active node: {}
+nœud kstore inconnu	unknown kstore node
+fonction inconnue	unknown function
+kstore {} trop ancien : mettre kstore à jour	kstore {} too old: update kstore
+kstore {} en mauvaise santé : moteur {}	kstore {} unhealthy: engine {}
+{} est déjà un nœud kstore de kastel	{} is already a kastel kstore node
+nom du nœud : minuscules, chiffres, points, tirets	node name: lowercase letters, digits, dots, hyphens
+site : 1 à 8 minuscules ou chiffres (ex. 01a)	site: 1 to 8 lowercase letters or digits (e.g. 01a)
+le nœud {} existe déjà	node {} already exists
+retirer d'abord les fonctions du nœud	remove the node's functions first
+coffre immuable : kastel n'a plus de droits d'administration sur ce nœud	immutable vault: kastel no longer has administration rights on this node
+coffre immuable : un nœud qui porte déjà une fonction ne peut pas devenir coffre (une seule fonction sur un coffre immuable)	immutable vault: a node that already carries a function cannot become a vault (a single function on an immutable vault)
+ce nœud est un coffre immuable : aucune autre fonction possible	this node is an immutable vault: no other function is possible
+protocole {} impossible pour la fonction {}	protocol {} not possible for the function {}
+support absent du nœud : créer d'abord un pool ZFS ou un groupe LVM sur le kstore	backing store missing on the node: first create a ZFS pool or an LVM group on the kstore
+coffre immuable : pool ZFS ou groupe LVM à pool fin requis (snapshots)	immutable vault: ZFS pool or LVM group with a thin pool required (snapshots)
+taille : 1 à 1 000 000 Gio	size: 1 to 1,000,000 GiB
+taille requise (volume LVM ou volume bloc iSCSI)	size required (LVM volume or iSCSI block volume)
+nom : minuscule en tête, puis minuscules, chiffres et tirets (31 caractères)	name: a lowercase letter first, then lowercase letters, digits and hyphens (31 characters)
+le nom {} est déjà utilisé sur le nœud ou dans kastel	the name {} is already used on the node or in kastel
+seuil d'alerte : 50 à 99 %	alert threshold: 50 to 99%
+clients supplémentaires : seulement pour une cible de reprise (hyperviseurs)	additional clients: only for a recovery target (hypervisors)
+phrase de passe du dépôt : 12 caractères minimum	repository passphrase: 12 characters minimum
+coffre immuable : kastel n'a plus de droits d'administration ; corriger l'écart sur le kstore lui-même (mode maintenance)	immutable vault: kastel no longer has administration rights; fix the drift on the kstore itself (maintenance mode)
+le jeton créé n'est pas en lecture seule : arrêt avant de supprimer le jeton admin	the created token is not read-only: stopping before deleting the admin token
+nœud {} ({}) : fonction {}, nom {}	node {} ({}): function {}, name {}
+kstore {}, jeton {}, système immuable {}	kstore {}, token {}, immutable system {}
+{} point(s) de restauration dans le dépôt {} : les supprimer ou les laisser expirer (rétention des SLA) avant de changer la fonction	{} restore point(s) in repository {}: delete them or let them expire (SLA retention) before changing the function
+pas de secret CHAP pour cette fonction	no CHAP secret for this function
+mise à jour roulante : seulement pour un cluster haute disponibilité	rolling update: only for a high-availability cluster
+adresse de l'appliance {} invalide (adresse IP attendue)	invalid appliance address {} (IP address expected)
+certificat de {}:{} inattendu ({}) : connexion refusée	unexpected certificate for {}:{} ({}): connection refused
+réponse de {} trop grande	response from {} too large
+kstore {} : {} {} refusé ({}) : {}	kstore {}: {} {} refused ({}): {}
+le plan de kstore demande une confirmation ({}) : kastel n'applique jamais une action destructive	the kstore plan requires a confirmation ({}): kastel never applies a destructive action
+kstore : rien à changer	kstore: nothing to change
+kstore : {}	kstore: {}
+application refusée par {} : {}{}	apply refused by {}: {}{}
+(retour arrière fait)	(rolled back)
+coffre immuable : kastel n'a plus de droits d'administration sur ce nœud ; son jeton Lecture reste le seul	immutable vault: kastel no longer has administration rights on this node; its Read token remains the only one
+rôle Administrateur requis	Administrator role required
+rétention : 1 à 1000 jours	retention: 1 to 1000 days
+client : réseau entier refusé, donner les hyperviseurs	client: whole network refused, give the hypervisors
+cible iSCSI : au moins un initiateur (IQN des hyperviseurs)	iSCSI target: at least one initiator (hypervisor IQNs)
+la cible {} existe déjà sur le nœud	the target {} already exists on the node
+secret CHAP chap-{} posé sur le nœud	CHAP secret chap-{} set on the node
+coffre immuable : rétention en cours jusqu'au {} ; aucun changement de fonction avant	immutable vault: retention runs until {}; no function change before then
+bascule suivie : nœud actif {} (avant {})	failover followed: active node {} (before {})
+nœud kstore {} : jeton absent (secrets.kstore_tokens)	kstore node {}: token missing (secrets.kstore_tokens)
+coffre immuable : le kstore doit démarrer en système immuable (accès d'administration fermé hors mode maintenance)	immutable vault: the kstore must boot in immutable system mode (administration access closed outside maintenance mode)
+coffre immuable : horloge du kstore non synchronisée (NTP) ; la rétention en dépend	immutable vault: kstore clock not synchronised (NTP); retention depends on it
+initiateur {} : IQN attendu	initiator {}: IQN expected
+phrase de passe du dépôt absente	repository passphrase missing
+contrôle impossible : {}	check impossible: {}
+kstore	kstore
+kstore-fonction	kstore node setup
+reprise	recovery
+reprise-test	recovery plan test
+ignorée	skipped
+règle {}	rule {}
+exception {}	exception {}
+Aucun niveau de service	No service level
+VM non protégée	Unprotected VM
+RPO tenu	RPO met
+aucun point	no point
+dernier point il y a {} min	last point {} min ago
+RPO prouvé	Proven RPO
+aucun point vérifié	no verified point
+point vérifié il y a {} min	point verified {} min ago
+Test de restaurabilité	Restorability test
+aucun test planifié	no scheduled test
+jamais testé	never tested
+échec du dernier test	last test failed
+dernier test réussi	last test passed
+Copie hors site	Off-site copy
+non prévue par le niveau	not planned by the level
+non prévue	not planned
+aucun dépôt hors site	no off-site repository
+aucune copie dans le dépôt hors site	no copy in the off-site repository
+copie récente	recent copy
+copie en retard	copy overdue
+Copie immuable	Immutable copy
+coffre immuable kstore	kstore immutable vault
+dépôt hors site non immuable	off-site repository not immutable
+non exigée par le niveau	not required by the level
+RTO tenu	RTO met
+aucun RTO visé	no target RTO
+dernier test du plan en échec	last plan test failed
+RTO non mesuré	RTO not measured
+{} min mesurées (plan {})	{} min measured (plan {})
+{} min mesurées (test de restaurabilité)	{} min measured (restorability test)
+plan de reprise jamais testé	recovery plan never tested
+PCA	BC
+aucune cible : PRA seul	no target: DR only
+réplique non active (moteur de réplique à venir)	replica not active (replication engine to come)
+réplique à jour	replica up to date
+3 copies des données	3 copies of the data
+{} sur 3	{} of 3
+copie hors site à ajouter	off-site copy to add
+aucune sauvegarde	no backup
+2 supports différents	2 different media
+dépôt hors site sur un autre serveur	off-site repository on another server
+1 copie hors site	1 off-site copy
+dépôt hors site (site distant)	off-site repository (remote site)
+1 copie immuable ou hors ligne	1 immutable or offline copy
+coffre immuable kstore ou bande	kstore immutable vault or tape
+0 erreur au test de restauration	0 errors in the restore test
+test de restaurabilité réussi	successful restorability test
+dépendance en échec	dependency failed
+aucun point de restauration	no restore point
+cible : vCenter {} inconnu	target: unknown vCenter {}
+reprise : {}	recovery: {}
+niveau {} modifié	level {} changed
+fenêtres d'interdiction : {}	blackout windows: {}
+reprise : VM {} absente de l'inventaire, passée	recovery: VM {} not in the inventory, skipped
+reprise : VM {} modifiée	recovery: VM {} changed
+plan {} : VM absentes de l'inventaire ({}), passé	plan {}: VMs not in the inventory ({}), skipped
+plan {} créé	plan {} created
+plan {} : {} dépend de {}, absente ou démarrée après elle	plan {}: {} depends on {}, missing or started after it
+reprise : exception de {} échue, passée	recovery: exception of {} expired, skipped
+plan {} modifié	plan {} changed
+niveau {} : dépôt {} inconnu	level {}: unknown repository {}
+niveau : bronze, silver, gold ou platinum	level: bronze, silver, gold or platinum
+RPO visé : au moins la fréquence des sauvegardes	target RPO: at least the backup frequency
+troncature SQL : VSS complète et cohérence applicative requises	SQL truncation: full VSS and application consistency required
+copie hors site immuable : fréquence de copie requise	immutable off-site copy: copy frequency required
+le dépôt hors site doit être un autre dépôt	the off-site repository must be another repository
+ajouter d'abord un dépôt	add a repository first
+cible : vCenter inconnu	target: unknown vCenter
+exception : niveau bronze, silver, gold ou platinum	exception: level bronze, silver, gold or platinum
+exception : la VM n'a pas de niveau	exception: the VM has no level
+exception : niveau inférieur à celui de la VM requis	exception: a level lower than the VM's is required
+exception : motif de 3 à 200 caractères	exception: reason of 3 to 200 characters
+exception : date de fin dans l'année à venir	exception: end date within the coming year
+fenêtres d'interdiction : liste de 50 au plus	blackout windows: list of 50 at most
+nom du plan : lettres, chiffres, espace, . _ - ( ) (63 caractères)	plan name: letters, digits, space, . _ - ( ) (63 characters)
+description : 500 caractères au plus	description: 500 characters at most
+plan : de 1 à 200 VM	plan: 1 to 200 VMs
+un plan de ce nom existe	a plan with this name exists
+plan inconnu	unknown plan
+plan en cours de test ou de reprise	plan being tested or recovered
+groupe {} : {} VM	group {}: {} VMs
+plan {} : {} avec des VM en échec	plan {}: {} with failed VMs
+plan déjà en cours	plan already running
+un SLA nommé {} existe déjà sans niveau : le renommer d'abord	an SLA named {} already exists without a level: rename it first
+suffixe du nom : 20 caractères (lettres, chiffres, . _ - ( ))	name suffix: 20 characters (letters, digits, . _ - ( ))
+exception : date de fin requise	exception: end date required
+exception de niveau échue : niveau d'origine rétabli	level exception expired: original level restored
+fenêtre d'interdiction : nom de 1 à 60 caractères	blackout window: name of 1 to 60 characters
+fenêtre {} : jours de 0 (lundi) à 6 (dimanche)	window {}: days from 0 (Monday) to 6 (Sunday)
+fenêtre {} : début et fin HH:MM différents	window {}: different HH:MM start and end
+plan : VM inconnue	plan: unknown VM
+VM sans niveau de service : voir Reprise	VMs without a service level: see Recovery
+changement d'adresse : passerelle hors du réseau	address change: gateway outside the network
+dépendance hors du plan	dependency outside the plan
+une VM ne dépend que de VM démarrées avant elle (ordre inférieur)	a VM depends only on VMs started before it (lower order)
+{} : adresse à appliquer {}/{} (runbook)	{}: address to apply {}/{} (runbook)
+{} : attente de {} s	{}: waiting {} s
+droit insuffisant (requis : administrateur) : premier usage du niveau	insufficient rights (required: administrator): first use of the level
+confirmation : retaper le nom exact du plan	confirmation: type the exact plan name again
+affectation : vm, folder, tag ou name (Proxmox VE : pve-guest, pve-tag, pve-pool)	assignment: vm, folder, tag or name (Proxmox VE: pve-guest, pve-tag, pve-pool)
+chemins des dossiers non relevés : {}	folder paths not read: {}
+langue : fr ou en	language: fr or en
+schéma de l'infrastructure indisponible : {}	backup infrastructure diagram unavailable: {}
+confirmation : saisir le nom exact de la machine	confirmation: type the exact machine name
+le PCA se choisit VM par VM	the BCP is chosen VM by VM
+centre de données, cluster ou dossier de VM attendu	datacenter, cluster or VM folder expected
+mise à jour depuis le plugin désactivée : l'activer dans kastel (Réglages, plugin du vSphere Client)	updates from the plug-in are disabled: enable them in kastel (Settings, vSphere Client plug-in)
+baisse de niveau : {} → {}, les points au-delà de la nouvelle rétention seront oubliés ; confirmation requise	lower service level: {} → {}, restore points beyond the new retention will be forgotten; confirmation required
+niveau abaissé depuis le plugin du vSphere Client : {} → {} par {}	service level lowered from the vSphere Client plug-in: {} → {} by {}
+calculs en cours, réessayer dans un instant	calculation in progress, try again in a moment
+{} : pas de réponse en 60 s	{}: no answer within 60 s
+, verrouillés jusqu'au {}	, locked until {}
+ATTENTION : {} non verrouillée dans vCenter (dérogation de l'administrateur)	WARNING: {} not locked in vCenter (administrator override)
+DRS de la réplique rétabli	Replica DRS restored
+DRS désactivé pour la réplique de test	DRS disabled for the test replica
+PCA {} : réplique non verrouillée dans vCenter (privilège Global.Disable) ; le basculement sera refusé sans dérogation	BC {}: replica not locked in vCenter (Global.Disable privilege); failover will be refused without an override
+PCA {} : {} ({} → {})	BC {}: {} ({} → {})
+PCA {} : {} sans verrou de démarrage (dérogation) : ne pas la démarrer à la main	BC {}: {} without a power-on lock (override): do not start it by hand
+Proxmox VE {}, {} {} : {}	Proxmox VE {}, {} {}: {}
+réponse compressée refusée ({})	compressed response refused ({})
+réponse compressée refusée	compressed response refused
+réponse trop grande	response too large
+S3 GET {} : réponse plus grosse que l'objet copié	S3 GET {}: response larger than the copied object
+S3 GET {} : {} {}	S3 GET {}: {} {}
+S3 PUT {} : {} {}	S3 PUT {}: {} {}
+SFTP {} : pas de réponse	SFTP {}: no response
+SFTP {} : {}	SFTP {}: {}
+SLA de la VM introuvable : compte invité inconnu	VM SLA not found: guest account unknown
+VMware Tools absents après le démarrage : adresse d'origine non rétablie	VMware Tools missing after start: original address not restored
+adressage : path ou virtual	addressing: path or virtual
+adresse MAC invalide : {}	invalid MAC address: {}
+adresse d'origine rétablie	original address restored
+adresse invalide pour le script	invalid address for the script
+adresse refusée : {}	address refused: {}
+adresses d'origine : {}	original addresses: {}
+affectation : vm, folder, tag, name ou pool (Proxmox VE : pve-guest, pve-tag, pve-pool)	assignment: vm, folder, tag, name or pool (Proxmox VE: pve-guest, pve-tag, pve-pool)
+agent du mandataire : {}	proxy agent: {}
+amorçage de la réplique {} depuis le point {}	seeding replica {} from point {}
+amorçage impossible	seeding impossible
+arrêt du suivi des blocs	stopping block tracking
+arrêt propre de la réplique	clean shutdown of the replica
+arrêt propre de la source	clean shutdown of the source
+aucun fichier de configuration statique modifié (carte en DHCP ?) : adresse inchangée	no static configuration file changed (adapter on DHCP?): address unchanged
+aucun point de sauvegarde : la réplique s'amorce depuis le dernier point (sauvegarder d'abord)	no backup point: the replica is seeded from the latest point (back up first)
+aucun point à copier	no point to copy
+aucune empreinte épinglée pour {} : connexion refusée	no pinned fingerprint for {}: connection refused
+aucune réplique	no replica
+aucune réplique demandée pour cette VM	no replica requested for this VM
+aucune réplique pour cette VM	no replica for this VM
+authentification : key ou password	authentication: key or password
+autorité de certification : certificat PEM attendu	certificate authority: PEM certificate expected
+autorité de certification illisible	unreadable certificate authority
+basculee	failed over
+cartes connectées au démarrage	adapters connected at power-on
+cartes déconnectées au démarrage	adapters disconnected at power-on
+cartes remises	adapters put back
+cartes sur le réseau isolé	adapters on the isolated network
+catalogue : chemin inattendu {}	catalogue: unexpected path {}
+catalogue de la copie absent	copy catalogue missing
+catalogue de la copie absent ou incomplet : rapatriement impossible	copy catalogue missing or incomplete: bringing back impossible
+certificat de l'hôte {} absent de vCenter : transfert refusé	certificate of host {} missing from vCenter: transfer refused
+changement d'adresse : {}	address change: {}
+changement d'adresse : {} non vue(s) par les VMware Tools	address change: {} not seen by VMware Tools
+changement d'adresse en échec (code {}) : {}	address change failed (code {}): {}
+changement d'adresse en échec ({})	address change failed ({})
+changement d'adresse impossible : {}	address change impossible: {}
+changement d'adresse inconnu	unknown address change
+changement d'adresse non confirmé par vCenter ({}) ; vérifier la VM	address change not confirmed by vCenter ({}); check the VM
+chemin refusé	path refused
+chemin refusé (lien symbolique)	path refused (symbolic link)
+cible du PCA : hôte et datastore du site B requis	BC target: site B host and datastore required
+cluster	cluster
+clé d'hôte : « type base64 » relevée puis confirmée (épinglage obligatoire)	host key: "type base64" read then confirmed (pinning required)
+clé secrète requise	secret key required
+compte invité du SLA absent	SLA guest account missing
+confirmation : retaper le nom exact de la VM	confirmation: retype the exact VM name
+copie déjà en cours vers cette destination	copy already running to this destination
+copie en cours vers cette destination	copy running to this destination
+copie hors site {} : {} fichier(s) altéré(s) ou absent(s) ; renvoi à la prochaine copie	off-site copy {}: {} file(s) altered or missing; sent again at the next copy
+copie inconnue ou incomplète	unknown or incomplete copy
+copie ou vérification déjà en cours vers cette destination	copy or check already running to this destination
+copie ou vérification en cours vers cette destination	copy or check running to this destination
+copie {} : {}/{} fichiers relus, {}	copy {}: {}/{} files read back, {}
+depot-externe	external-repository
+destination hors site inconnue	unknown off-site destination
+destination utilisée par le niveau {}	destination used by the {} level
+disk.EnableUUID=TRUE absent de la configuration de l'appliance : Linux ne verrait pas l'identifiant des disques rattachés (paramètre posé par l'OVA)	disk.EnableUUID=TRUE missing from the appliance configuration: Linux would not see the identifier of attached disks (parameter set by the OVA)
+disque {} → {} absent (configuration de la VM changée ?)	disk {} → {} missing (VM configuration changed?)
+disques de la réplique différents de ceux du point	replica disks differ from those of the point
+démarrage de la {} interdit dans l'état {}	starting the {} forbidden in state {}
+démarrage de {}	starting {}
+démarrage refusé : la VM {} est allumée	start refused: VM {} is powered on
+dérogation au verrou : basculement ou retour arrière seulement	lock override: failover or failback only
+fichier inattendu dans la liste du moteur : {}	unexpected file in the engine list: {}
+horssite	horssite
+horssite-rapatrier	horssite-rapatrier
+horssite-verif	horssite-verif
+inventoriee	inventoried
+la destination hors site doit être un autre dépôt que le dépôt du niveau	the off-site destination must be another repository than the level's repository
+le groupe de ports distribué {} a des uplinks : test refusé (réseau non isolé)	distributed port group {} has uplinks: test refused (network not isolated)
+le groupe de ports {} a un uplink ou son vSwitch est introuvable : test refusé (réseau non isolé)	port group {} has an uplink or its vSwitch cannot be found: test refused (network not isolated)
+lecture	read
+liste des fichiers du point incomplète (manifeste absent)	point file list incomplete (manifest missing)
+local	local
+mandataire	proxy
+mandataire : adresses de la VM {} illisibles ({})	proxy: addresses of VM {} unreadable ({})
+mandataire : clé d'hôte « type base64 » relevée puis confirmée (épinglage obligatoire)	proxy: host key "type base64" read then confirmed (pinning required)
+mandataire : identifiant vCenter de sa VM (vm-N) attendu	proxy: vCenter identifier of its VM (vm-N) expected
+mandataire : port de 1 à 65535	proxy: port from 1 to 65535
+mandataire : port entier	proxy: integer port
+mandataire : {} n'est pas une adresse de la VM {} (VMware Tools : {})	proxy: {} is not an address of VM {} (VMware Tools: {})
+mandataire : {} ne se résout pas	proxy: {} does not resolve
+mandataire du site B non configuré	site B proxy not set up
+mandataire utilisé par des répliques en service ({}) : non modifiable (retirer ou terminer ces répliques d'abord)	proxy used by replicas in service ({}): cannot be changed (remove or finish these replicas first)
+mandataire {} : disk.EnableUUID=TRUE absent de sa configuration	proxy {}: disk.EnableUUID=TRUE missing from its configuration
+migree	failover confirmed
+mise hors tension de {}	powering off {}
+mode : local ou mandataire	mode: local or proxy
+mode de verrou changé : {} → {} par {}	lock mode changed: {} → {} by {}
+mot de passe : 256 caractères au plus	password: 256 characters at most
+mot de passe requis	password required
+méthode : invite ou personnalisation	method: guest or customisation
+nom d'hôte invalide pour la personnalisation	invalid host name for customisation
+opération déjà en cours sur cette réplique	operation already running on this replica
+opération en cours sur la réplique	operation running on the replica
+opération inconnue	unknown operation
+paramètre REST non pris en charge : {}	REST parameter not supported: {}
+passe {} refusée : la VM {} est allumée	{} pass refused: VM {} is powered on
+pca	pca
+personnalisation refusée pour Windows (Sysprep change l'identité de la machine) : opérations invitées	customisation refused for Windows (Sysprep changes the machine identity): guest operations
+point d'accès S3 : https://hôte[:port] (TLS obligatoire)	S3 endpoint: https://host[:port] (TLS required)
+point d'accès ou seau : non modifiables quand des copies existent (nouvelle destination)	endpoint or bucket: cannot change once copies exist (new destination)
+point {} retiré entre-temps : ignoré	point {} removed in the meantime: skipped
+port : de 1 à 65535	port: from 1 to 65535
+port : entier	port: integer
+première passe	first pass
+préfixe ou dossier : non modifiables quand des copies existent (nouvelle destination)	prefix or folder: cannot change once copies exist (new destination)
+reip-retour	reip-retour
+reprise du suivi des blocs	block tracking resumed
+retour	return
+retour de l'adresse en échec	address restore failed
+retour à l'instantané de test	reverting to the test snapshot
+rien à annuler : changement non appliqué ou déjà annulé	nothing to undo: change not applied or already undone
+règles d'adressage : liste de 200 au plus	addressing rules: list of 200 at most
+règles {} et {} : réseaux source qui se chevauchent	rules {} and {}: overlapping source networks
+réplique	replica
+réplique PCA : VM vSphere seulement dans cette version	BC replica: vSphere VMs only in this version
+réplique allumée : test refusé	replica powered on: test refused
+réplique dans un autre vCenter : non pris en charge dans cette version (même vCenter, site B)	replica in another vCenter: not supported in this version (same vCenter, site B)
+réplique déjà allumée : basculement refusé	replica already powered on: failover refused
+réplique démarrée : production sur le site B	replica started: production on site B
+réplique démarrée sur le réseau isolé {} (production intacte)	replica started on the isolated network {} (production untouched)
+réplique en état {} : cible et mode non modifiables	replica in state {}: target and mode cannot change
+réplique en état {} : terminer le test ou le basculement d'abord	replica in state {}: finish the test or the failover first
+réseau de test isolé non défini dans la cible du PCA	isolated test network not set in the BC target
+source	source
+source allumée : retour arrière refusé	source powered on: failback refused
+source redémarrée : production revenue sur le site A	source restarted: production back on site A
+suivi des blocs réinitialisé	block tracking reset
+synchro	synchronised
+type : depot, s3 ou sftp	type: depot, s3 or sftp
+une destination de ce nom existe	a destination with this name exists
+vapp	vApp
+verbe de l'agent inconnu	unknown agent verb
+verrouillage : COMPLIANCE, GOVERNANCE ou aucun	locking: COMPLIANCE, GOVERNANCE or none
+{} : absent du catalogue	{}: missing from the catalogue
+{} : arrêt propre non terminé en {} s, mise hors tension	{}: clean shutdown not finished in {} s, powering off
+{} : changement d'adresse {}	{}: address change {}
+{} : clé secrète absente	{}: secret key missing
+{} : copie complète ({})	{}: full copy ({})
+{} : de {} à {}	{}: from {} to {}
+{} : destination hors site {} inconnue (la créer d'abord dans kastel)	{}: off-site destination {} unknown (create it in kastel first)
+{} : disque d'une appliance kastel (étiquettes {}) : écriture refusée	{}: disk of a kastel appliance (labels {}): write refused
+{} : empreinte différente, rapatriement arrêté	{}: different fingerprint, bringing back stopped
+{} : empreintes différentes après copie	{}: different fingerprints after copy
+{} : entier	{}: integer
+{} : fichier plus gros que l'objet copié	{}: file larger than the copied object
+{} : instantané {} laissé par une passe interrompue supprimé	{}: snapshot {} left by an interrupted pass deleted
+{} : instantanés présents, écriture refusée (chaîne de disques)	{}: snapshots present, write refused (disk chain)
+{} : réponse trop grosse	{}: response too large
+{} : segment NSX, isolement non vérifiable par kastel ; le déclarer isolé dans la cible du PCA (administrateur) ou choisir un groupe de ports sans uplink	{}: NSX segment, isolation cannot be checked by kastel; declare it isolated in the BC target (administrator) or choose a port group without uplink
+{} : suivi des blocs modifiés remis à zéro	{}: changed block tracking reset
+{} : suivi des blocs réinitialisé seulement VM éteinte	{}: block tracking reset only with the VM powered off
+{} : tailles différentes ({} et {} octets ; disque agrandi : réplique à recréer)	{}: different sizes ({} and {} bytes; disk enlarged: replica to recreate)
+{} : {} Mio copiés ({} zones)	{}: {} MiB copied ({} areas)
+{} : {} fichiers, {} Mio envoyés ({} déjà présents){}	{}: {} files, {} MiB sent ({} already present){}
+{} : étiquettes illisibles ({}) : écriture refusée	{}: unreadable labels ({}): write refused
+{} impossible dans l'état {}	{} impossible in state {}
+{} modifié : ressaisir le secret de la destination	{} changed: type the destination secret again
+{} rattaché au mandataire {} en {}	{} attached to proxy {} as {}
+{} rattaché à l'appliance en {} ({})	{} attached to the appliance as {} ({})
+{} écart(s)	{} mismatch(es)
+écriture	write
+élagage : {} copies échues, {} fichiers retirés	pruning: {} expired copies, {} files removed
+élagage : {} non supprimé ({})	pruning: {} not deleted ({})
+instantané {} de {}	snapshot {} of {}
+troncature des journaux SQL et sauvegarde des journaux par kastel : l'une ou l'autre (la troncature casse la chaîne des journaux)	SQL log truncation and log backup by kastel: one or the other (truncation breaks the log chain)
+usages : au moins un parmi scripts, vss, sql, reip	uses: at least one of scripts, vss, sql, reip
+description : 200 caractères au plus, sans caractère de contrôle	description: 200 characters at most, no control character
+mot de passe : {} caractères au plus	password: {} characters at most
+identifiant invité inconnu	unknown guest credential
+un identifiant de ce nom existe	a credential with this name exists
+VM {} inconnue de l'inventaire	VM {} not in the inventory
+{} : VM Proxmox VE ou Hyper-V, sans opération invitée par compte	{}: Proxmox VE or Hyper-V VM, no guest operation by account
+{} : système {}, identifiant {}	{}: system {}, credential {}
+VM : liste de {} au plus	VMs: list of {} at most
+un identifiant sert {} VM au plus	a credential serves {} VMs at most
+aucun identifiant lié à cette VM pour ce système	no credential linked to this VM for this system
+usage inconnu : {}	unknown use: {}
+VM non liée à cet identifiant : test refusé (le compte n'est envoyé qu'à ses VM)	VM not linked to this credential: test refused (the account is only sent to its VMs)
+VM inconnue ou mot de passe absent	unknown VM or missing password
+nom : lettres, chiffres, espace, . _ - ( ) (63 caractères)	name: letters, digits, space, . _ - ( ) (63 characters)
+système : windows ou linux	system: windows or linux
+système : délier d'abord les VM pour changer de système	system: unlink the VMs first to change the system
+compte : lettres, chiffres et . _ @ \ - (104 caractères)	account: letters, digits and . _ @ \ - (104 characters)
+en double dans l'inventaire	duplicated in the inventory
+identifiant invité {} : VM {} {}	guest credential {}: VM {} {}
+inconnue de l'inventaire	not in the inventory
+identifiant invité {} modifié	guest credential {} changed
+identifiant invité {} : mot de passe absent des secrets (secrets.guest_credential_passwords)	guest credential {}: password missing from the secrets (secrets.guest_credential_passwords)
+identifiant invité {} créé	guest credential {} created
+identifiant invité {} : {}	guest credential {}: {}
+truncate_sql et sql_logs : l'un ou l'autre (la troncature casse la chaîne des journaux)	truncate_sql and sql_logs: one or the other (truncation breaks the log chain)
+nom de VM invalide : {}	invalid VM name: {}
+VM {} : deux identifiants invités {}	VM {}: two {} guest credentials
+machine virtuelle attendue	virtual machine expected
+système de l'identifiant différent	the credential's system differs
+aucun identifiant invité lié à cette VM pour ce système	no guest credential linked to this VM for this system
+troncature SQL et journaux SQL sauvegardés par kastel : l'une ou l'autre	SQL truncation and SQL logs backed up by kastel: one or the other
+remplacer une base : administrateur requis	replacing a database: administrator required
+morceau {} altéré dans le dépôt	chunk {} altered in the repository
+restauration SQL : {}	SQL restore: {}
+LSN invalide : {}	invalid LSN: {}
+fuseau horaire SQL inconnu	unknown SQL time zone
+inventaire SQL illisible : {}	unreadable SQL inventory: {}
+aucune base complète kastel avant cette heure	no kastel full backup before this time
+heure non couverte par les journaux : dernière heure restaurable avant elle {}	time not covered by the logs: last restorable time before it {}
+sortie du script illisible : {}	unreadable script output: {}
+{} : dossier de travail inattendu	{}: unexpected working folder
+type de sauvegarde inattendu	unexpected backup type
+morceau de sauvegarde inattendu	unexpected backup chunk
+fichier de sauvegarde vide	empty backup file
+sauvegarde des journaux SQL désactivée dans le SLA de la VM	SQL log backup disabled in the VM's SLA
+{} : taille ou empreinte différente de celle de l'invité	{}: size or hash differs from the guest's
+SQL {} : {}	SQL {}: {}
+SQL {}/{} : {} : refusé	SQL {}/{}: {}: refused
+{}/{} : {} ; sauvegarde des journaux par kastel refusée pour cette base	{}/{}: {}; log backup by kastel refused for this database
+{}/{} : {} ; nouvelle base	{}/{}: {}; new full backup
+SQL : {} sauvegarde(s) : {}	SQL: {} backup(s): {}
+SQL {} : {} : nouvelle base au prochain tour	SQL {}: {}: new full backup at the next pass
+nettoyage du dossier de travail SQL impossible : {}	cannot clean the SQL working folder: {}
+chaîne SQL {} non supprimée du dépôt : {}	SQL chain {} not deleted from the repository: {}
+rétention SQL : {} chaîne(s) supprimée(s)	SQL retention: {} chain(s) deleted
+VM non Windows : SQL Server pris en charge sous Windows seulement	non-Windows VM: SQL Server supported on Windows only
+VM éteinte ou VMware Tools arrêtés	VM powered off or VMware Tools stopped
+journaux SQL non sauvegardés : {}	SQL logs not backed up: {}
+heure : époque UTC en secondes	time: UTC epoch in seconds
+aucune sauvegarde kastel de cette base	no kastel backup of this database
+remplacement : seulement la base d'origine, sur sa VM et son instance	replacement: only the original database, on its VM and instance
+remplacement : recopier le nom exact de la base pour confirmer	replacement: type the exact database name to confirm
+nouveau nom : lettres, chiffres, espace, _ . - (100 caractères)	new name: letters, digits, space, _ . - (100 characters)
+nouveau nom identique à la base d'origine : choisir « remplacer »	new name identical to the original database: choose “replace”
+une restauration SQL est déjà en cours sur cette VM	an SQL restore is already running on this VM
+dernière sauvegarde du journal avant remplacement…	last log backup before replacement…
+sauvegarde du plan supprimée entre-temps (rétention) : relancer la restauration	a backup of the plan was deleted meanwhile (retention): start the restore again
+préparation : {}	preparation: {}
+la base {} existe déjà sur l'instance cible	the database {} already exists on the target instance
+dossiers de données de l'instance illisibles	unreadable data folders of the instance
+mode de récupération {} : aucun journal à sauvegarder	recovery model {}: no log to back up
+base {}	database {}
+base en lecture seule	read-only database
+groupe de disponibilité : cette réplique n'est pas la réplique de sauvegarde préférée	availability group: this replica is not the preferred backup replica
+journaux sauvegardés par un autre outil : {}	logs backed up by another tool: {}
+chaîne des journaux jamais démarrée (aucune sauvegarde complète) : base complète ordinaire	log chain never started (no full backup): ordinary full backup
+première base de la chaîne kastel	first full backup of the kastel chain
+chaîne rompue (journal sauvegardé ailleurs, vers NUL ou mode de récupération changé)	broken chain (log backed up elsewhere, to NUL, or recovery model changed)
+base de plus de {} j	full backup older than {} d
+journal sans base dans la chaîne	log without a full backup in the chain
+dernière sauvegarde du journal avant restauration	last log backup before restore
+compte accepté par la VM	account accepted by the VM
+compte refusé par la VM	account refused by the VM
+compte accepté mais droits insuffisants dans la VM	account accepted but insufficient rights in the VM
+VM éteinte ou VMware Tools arrêtés : test impossible	VM powered off or VMware Tools stopped: test impossible
+test impossible : {}	test impossible: {}
+{} : compte accepté par la VM	{}: account accepted by the VM
+{} : compte refusé par la VM	{}: account refused by the VM
+{} : compte accepté mais droits insuffisants dans la VM	{}: account accepted but insufficient rights in the VM
+{} : VM éteinte ou VMware Tools arrêtés : test impossible	{}: VM powered off or VMware Tools stopped: test impossible
+restauration de {}/{} dans {}/{} ({} journal(aux), arrêt à {} heure du serveur SQL)	restore of {}/{} into {}/{} ({} log(s), stop at {} SQL server time)
+restauration de {}/{} dans {}/{} ({} journal(aux))	restore of {}/{} into {}/{} ({} log(s))
+ONLINE	ONLINE
+journal	log
+close	closed
+sql	sql
+rompue	broken
+, arrêt à {} heure du serveur SQL)	, stop at {} SQL server time)
+restauration de {}/{} dans {}/{} ({} journal(aux){}	restore of {}/{} into {}/{} ({} log(s){}
+vm_refs : une référence par VM de vms, dans le même ordre	vm_refs: one reference per VM of vms, in the same order
+identifiant utilisé par des VM d'un autre vCenter : à lier depuis kastel	credential used by VMs of another vCenter: link it from kastel
+restaurer dans une autre VM : administrateur requis	restoring into another VM: administrator required
+cible	target
+remplacement : aucune chaîne kastel active pour cette base (le dernier journal ne pourrait pas être gardé) ; restaurer dans une nouvelle base, ou sauvegarder les journaux d'abord	replacement: no active kastel chain for this database (the last log could not be kept); restore into a new database, or back up the logs first
+dernier journal (WITH NORECOVERY) avant remplacement…	last log (WITH NORECOVERY) before replacement…
+dernier journal : {}	last log: {}
+réouverture : {} (la base est peut-être restée en ligne)	reopening: {} (the database may have stayed online)
+réouverture impossible : {} ; RESTORE DATABASE … WITH RECOVERY à faire	reopening impossible: {}; RESTORE DATABASE … WITH RECOVERY to be run
+sortie du script illisible ({} caractères) : {}	unreadable script output ({} characters): {}
+sortie du script illisible	unreadable script output
+restauration SQL	SQL restore
+nettoyage du dossier de travail SQL : {}	cleaning the SQL working folder: {}
+fichiers de sauvegarde SQL laissés dans la VM (nettoyage refusé)	SQL backup files left in the VM (cleanup refused)
+fichiers de sauvegarde SQL laissés dans la VM : {}	SQL backup files left in the VM: {}
+restauration SQL en cours	SQL restore in progress
+retours de compatibilité {}	compatibility feedback {}
+adresse de réception invalide (300 caractères au plus, sans espace)	invalid receiving address (300 characters at most, no spaces)
+adresse de réception invalide : https://hôte/chemin attendu	invalid receiving address: https://host/path expected
+adresse de réception : pas d'identifiant dans l'adresse	receiving address: no user name in the address
+adresse de réception : pas de fragment (#…)	receiving address: no fragment (#…)
+adresse de réception : pas de paramètres (?…) ; un jeton n'a rien à faire dans l'adresse	receiving address: no parameters (?…); a token does not belong in the address
+adresse de réception : https:// obligatoire (http:// seulement pour 127.0.0.1)	receiving address: https:// required (http:// only for 127.0.0.1)
+adresse de réception : nom d'hôte numérique refusé (écrire l'adresse IP en entier)	receiving address: numeric host name refused (write the full IP address)
+adresse de réception : adresse IP refusée (lien-local, multicast, réservée)	receiving address: IP address refused (link-local, multicast, reserved)
+consentement : accepted ou refused	consent: accepted or refused
+retours de compatibilité : {}	compatibility feedback: {}
+versions vCenter / ESXi non relevées : {}	vCenter / ESXi versions not read: {}
+kastel	kastel
+application	application
+filesystem	filesystem
+busy	busy
+not-accepted	not-accepted
+nothing	nothing
+no-url	no-url
+retours	feedback
+confirmation : recopier le nom de la forêt	confirmation: type the forest name
+forêt inconnue	unknown forest
+périmé	expired
+critique	critical
+alerte	warning
+contrôleur de domaine {} ({}) : {}	domain controller {} ({}): {}
+ok	ok
+contrôle anti-retour USN : {}	USN rollback check: {}
+réussi (invocationID renouvelé)	successful (invocationID renewed)
+entier hors bornes	integer out of range
+nom DNS invalide : {}	invalid DNS name: {}
+rôle FSMO inconnu	unknown FSMO role
+domaine du DC absent	DC domain missing
+inventaire AD en échec (code {}) : {}	AD inventory failed (code {}): {}
+ad	ad
+contrôleur de domaine découvert (writer NTDS) : lier un identifiant invité avec l'usage « ad » pour les contrôles AD	domain controller discovered (NTDS writer): link a guest credential with the "ad" use for the AD checks
+point {} du DC non utilisable pour l'AD : {}	DC point {} not usable for AD: {}
+restauration du contrôleur de domaine refusée : {}	domain controller restore refused: {}
+restauration du contrôleur de domaine refusée : le DC d'origine est allumé ; la VM restaurée ne peut pas démarrer avec ses cartes connectées (deux DC de même identité sur le réseau)	domain controller restore refused: the source DC is powered on; the restored VM cannot start with its adapters connected (two DCs with the same identity on the network)
+DC restauré : {}	restored DC: {}
+entier attendu	integer expected
+contrôleur de domaine : inventaire AD impossible ({})	domain controller: AD inventory impossible ({})
+contrôleur de domaine : {}	domain controller: {}
+aucun point de DC utilisable pour l'AD dans ce domaine	no DC point usable for AD in this domain
+{} : contrôle impossible	{}: check impossible
+contrôle AD en échec (code {}) : {}	AD check failed (code {}): {}
+dernier point de DC utilisable plus vieux que la durée de vie des tombstones ({} j) : inutilisable	last usable DC point older than the tombstone lifetime ({} d): unusable
+VMware Tools ne répond pas 20 min après le démarrage du DC restauré	VMware Tools does not answer 20 min after the restored DC started
+dernier point de DC utilisable à moins de {} j de la durée de vie des tombstones ({} j)	last usable DC point less than {} d from the tombstone lifetime ({} d)
+dernier point de DC utilisable : {} j (moitié de la durée de vie des tombstones dépassée)	last usable DC point: {} d (half of the tombstone lifetime exceeded)
+étape refusée : {} n'est pas une VM de test kastel	step refused: {} is not a kastel test VM
+étape refusée : {} n'a pas été restaurée par kastel	step refused: {} was not restored by kastel
+plan de reprise incomplet : {}	incomplete recovery plan: {}
+VM du DC racine absente de l'inventaire	root DC VM missing from the inventory
+reprise de forêt ({}) de {} : {} domaine(s), réseau isolé {}, hôte {}	forest recovery ({}) of {}: {} domain(s), isolated network {}, host {}
+test ou reprise de cette forêt déjà en cours	test or recovery of this forest already in progress
+serveurs de temps : noms ou adresses séparés par une espace (4 au plus)	time servers: names or addresses separated by a space (4 at most)
+VMware Tools ne répond pas après 20 min	VMware Tools does not answer after 20 min
+ad-foret	ad-foret
+reprise de forêt ({}) : échec, voir la session {}	forest recovery ({}): failed, see session {}
+test de reprise de forêt impossible : {}	forest recovery test impossible: {}
+fréquence du test : entier (jours)	test frequency: integer (days)
+fréquence du test : de 0 (jamais) à 365 jours	test frequency: from 0 (never) to 365 days
+{} : 80 caractères au plus	{}: 80 characters at most
+étape refusée : carte de {} hors du réseau isolé {}	step refused: adapter of {} outside the isolated network {}
+aucun réseau isolé : seconde carte de l'appliance ou réseau des réglages	no isolated network: second adapter of the appliance or network from the settings
+échec ({})	failed ({})
+set	set
+add	add
+LDAP sans chiffrement refusé : ldaps:// ou StartTLS	unencrypted LDAP refused: ldaps:// or StartTLS
+nom de la forêt : nom DNS du domaine racine (exemple.lan)	forest name: DNS name of the root domain (example.lan)
+cette forêt est déjà déclarée	this forest is already declared
+contrôleur de domaine et compte du journal obligatoires	domain controller and journal account required
+mot de passe du compte du journal obligatoire (500 caractères au plus)	journal account password required (500 characters at most)
+lecture du journal en cours : réessayer dans une minute	journal read in progress: try again in a minute
+mot de passe du compte du journal absent	journal account password missing
+rootDSE illisible	rootDSE unreadable
+objet inconnu du journal	object unknown to the journal
+la seconde heure doit suivre la première	the second time must follow the first
+heure antérieure au début du journal	time earlier than the start of the journal
+l'objet n'existait pas (ou était supprimé) à cette heure	the object did not exist (or was deleted) at that time
+{} {} : fait	{} {}: done
+identifiants du compte d'écriture perdus (service redémarré) : relancer la restauration	write account credentials lost (service restarted): start the restore again
+l'objet a changé depuis l'aperçu : refaire l'aperçu	the object has changed since the preview: run the preview again
+ad-journal	ad-journal
+restauration AD : valeurs relues différentes pour {}	AD restore: values read back differ for {}
+compte d'écriture : UPN ou DN et mot de passe	write account: UPN or DN and password
+restauration de cet objet déjà en cours	restore of this object already in progress
+changement inconnu	unknown change
+DC d'origine inconnu (heure exacte non relue)	originating DC unknown (exact time not read)
+DC d'origine {} absent de l'inventaire kastel	originating DC {} missing from the kastel inventory
+de 1 à 10 contrôleurs de domaine	from 1 to 10 domain controllers
+certificat de l'autorité : PEM attendu (20 000 caractères au plus)	authority certificate: PEM expected (20,000 characters at most)
+compte du journal : UPN ou DN (500 caractères)	journal account: UPN or DN (500 characters)
+partitions : DN de racine de partition (20 au plus), vide = découverte automatique	partitions: partition root DN (20 at most), empty = automatic discovery
+groupes sensibles : DN (50 au plus)	sensitive groups: DN (50 at most)
+compte refusé par l'annuaire	account refused by the directory
+compte du journal refusé par l'annuaire	journal account refused by the directory
+{} {} refusé par l'annuaire : {} {}{}	{} {} refused by the directory: {} {}{}
+(déjà fait : {} opération(s))	(already done: {} operation(s))
+compte d'écriture refusé par l'annuaire	write account refused by the directory
+lecture déjà en cours	read already in progress
+journal AD interrompu : {}	AD journal interrupted: {}
+opération inconnue : {}	unknown operation: {}
+lecture DirSync de {} : {}	DirSync read of {}: {}
+DirSync refusé sur {} : {} {}	DirSync refused on {}: {} {}
+point du contrôleur de domaine {}	domain controller point {}
+utilisable pour l'AD	usable for AD
+NON utilisable pour l'AD : {}	NOT usable for AD: {}
+contrôle anti-retour USN du DC restauré : session {}	USN rollback check of the restored DC: session {}
+« Dsa Not Writable » = {} : DC mis en quarantaine (retour arrière USN), point inutilisable pour l'AD	"Dsa Not Writable" = {}: DC quarantined (USN rollback), point unusable for AD
+{} événement(s) 2095 (retour arrière USN) depuis 30 jours	{} event(s) 2095 (USN rollback) in the last 30 days
+pas de retour arrière USN détecté (registre, événement 2095)	no USN rollback detected (registry, event 2095)
+Netlogon en pause (quarantaine du DC)	Netlogon paused (DC quarantine)
+aucun partenaire de réplication entrante (DC seul dans son domaine ?)	no inbound replication partner (only DC in its domain?)
+{} lien(s) de réplication en échec, dont {} / {} ({} échecs)	{} replication link(s) failing, including {} / {} ({} failures)
+{} lien(s) sans succès depuis plus de {} h	{} link(s) without success for more than {} h
+{} lien(s) de réplication entrante sans échec	{} inbound replication link(s) without failure
+contrôleur en lecture seule (RODC) : jamais choisi comme premier DC d'une reprise de forêt ni comme DC inscriptible	read-only controller (RODC): never chosen as the first DC of a forest recovery nor as a writable DC
+durée de vie des tombstones : {} j ; corbeille AD {}	tombstone lifetime: {} d; AD Recycle Bin {}
+writer NTDS absent du snapshot (pas de quiescence VSS du DC)	NTDS writer missing from the snapshot (no VSS quiescing of the DC)
+writer NTDS en échec pendant le snapshot	NTDS writer failed during the snapshot
+cohérence {} au lieu d'applicative	{} consistency instead of application consistency
+inventaire AD non lu avant le snapshot (identifiant invité avec l'usage « ad » requis)	AD inventory not read before the snapshot (guest credential with the "ad" use required)
+inventaire AD : {}	AD inventory: {}
+point sans contrôle AD (pris avant que la VM soit reconnue comme DC)	point without AD check (taken before the VM was recognised as a DC)
+point non utilisable pour l'AD	point not usable for AD
+point plus vieux que la durée de vie des tombstones ({} j) : un DC restauré réintroduirait des objets fantômes (lingering objects)	point older than the tombstone lifetime ({} d): a restored DC would bring back lingering objects
+version matérielle {} : VM-Generation ID absent (vmx-09 au moins)	hardware version {}: no VM-Generation ID (vmx-09 or higher)
+système invité {} : Windows Server 2012 ou suivant requis (protection VM-Generation ID)	guest OS {}: Windows Server 2012 or later required (VM-Generation ID protection)
+invocationID illisible	invocationID unreadable
+invocationID inchangé : la protection VM-Generation ID n'a pas joué (risque de retour arrière USN) — mettre le DC hors réseau	invocationID unchanged: the VM-Generation ID protection did not apply (risk of USN rollback) — take the DC off the network
+« Dsa Not Writable » présent : DC en quarantaine	"Dsa Not Writable" present: DC quarantined
+événement 2095 depuis le démarrage (retour arrière USN)	event 2095 since startup (USN rollback)
+service NTDS : {}	NTDS service: {}
+Démarrage et protection VM-Generation ID	Startup and VM-Generation ID protection
+SYSVOL autoritaire (DFSR)	Authoritative SYSVOL (DFSR)
+Prise des rôles FSMO	Seizing the FSMO roles
+Nettoyage des métadonnées des autres DC	Metadata cleanup of the other DCs
+DNS du DC restauré	DNS of the restored DC
+Pool RID relevé de 100 000	RID pool raised by 100,000
+Pool RID courant invalidé	Current RID pool invalidated
+Mot de passe du compte du DC (2 fois)	DC account password (twice)
+Mot de passe de krbtgt (2 fois)	krbtgt password (twice)
+Catalogue global	Global catalog
+Service de temps	Time service
+Contrôles du DC repris	Checks of the recovered DC
+seulement des RODC : aucun DC inscriptible à restaurer	only RODCs: no writable DC to restore
+aucun point utilisable plus récent que la durée de vie des tombstones	no usable point more recent than the tombstone lifetime
+aucun DC inventorié dans cette forêt (inventaire AD des VM de DC, identifiant invité « ad »)	no DC inventoried in this forest (AD inventory of the DC VMs, "ad" guest credential)
+domaine racine {} sans DC restaurable : la forêt ne peut pas être reprise	root domain {} without a restorable DC: the forest cannot be recovered
+{} : ajout de {}	{}: {} added
+{} : retrait de {}	{}: {} removed
+AdminSDHolder modifié ({})	AdminSDHolder changed ({})
+droits (délégation) modifiés sur {}	permissions (delegation) changed on {}
+GPO modifiée : {} ({})	GPO changed: {} ({})
+liaison de GPO modifiée sur {}	GPO link changed on {}
+adminCount = 1 sur {}	adminCount = 1 on {}
+sIDHistory modifié sur {}	sIDHistory changed on {}
+délégation sans contrainte (TRUSTED_FOR_DELEGATION) sur {}	unconstrained delegation (TRUSTED_FOR_DELEGATION) on {}
+délégation avec transition de protocole (TRUSTED_TO_AUTH_FOR_DELEGATION) sur {}	delegation with protocol transition (TRUSTED_TO_AUTH_FOR_DELEGATION) on {}
+pré-authentification Kerberos désactivée (DONT_REQ_PREAUTH) sur {}	Kerberos pre-authentication disabled (DONT_REQ_PREAUTH) on {}
+mot de passe non requis (PASSWD_NOTREQD) sur {}	password not required (PASSWD_NOTREQD) on {}
+délégation Kerberos modifiée sur {} ({})	Kerberos delegation changed on {} ({})
+nouvelle approbation : {}	new trust: {}
+compte de contrôleur de domaine supprimé : {}	domain controller account deleted: {}
+aucun événement d'audit trouvé	no audit event found
+objet supprimé depuis plus longtemps que la durée de vie des objets supprimés : restauration autoritaire (procédure guidée)	object deleted longer ago than the deleted object lifetime: authoritative restore (guided procedure)
+tombstone sans corbeille AD : attributs réécrits depuis le journal ; mot de passe à redéfinir, compte utilisateur désactivé par l'annuaire après la réanimation	tombstone without AD Recycle Bin: attributes written back from the journal; password to be set again, user account disabled by the directory after reanimation
+{} différent : non réécrit sans demande explicite (effet de sécurité)	{} differs: not written back without an explicit request (security effect)
+groupe à privilèges concerné : {}	privileged group involved: {}
+rien à changer : l'objet est déjà dans cet état	nothing to change: the object is already in this state
+chaînage rompu	chain broken
+lignes modifiées ou retirées	rows changed or removed
+Choisir le point du DC	Choose the DC point
+Dernier point utilisable d'un DC inscriptible du domaine pris avant la suppression (page Contrôleurs de domaine), plus récent que la durée de vie des tombstones.	Last usable point of a writable DC of the domain taken before the deletion (Domain controllers page), more recent than the tombstone lifetime.
+Arrêter le DC choisi	Shut down the chosen DC
+Arrêter le DC d'origine (il sera remplacé par sa restauration ; les autres DC restent en service).	Shut down the source DC (it will be replaced by its restore; the other DCs stay in service).
+Restaurer cartes déconnectées	Restore with adapters disconnected
+Restaurer le point « à la place », cartes réseau déconnectées au démarrage. La VM restaurée reçoit un nouveau VM-Generation ID (restauration non autoritaire de l'AD).	Restore the point "in place", network adapters disconnected at startup. The restored VM gets a new VM-Generation ID (non-authoritative AD restore).
+Démarrer en mode DSRM	Start in DSRM mode
+Console de la VM :	VM console:
+Marquer l'objet autoritaire	Mark the object authoritative
+Ouvrir une session avec le compte DSRM :	Sign in with the DSRM account:
+Redémarrer normalement	Restart normally
+Retirer le mode DSRM, reconnecter les cartes réseau :	Remove DSRM mode, reconnect the network adapters:
+Liens arrière	Back links
+Après la réplication, importer le fichier LDIF créé par ntdsutil (appartenances aux groupes) :	After replication, import the LDIF file created by ntdsutil (group memberships):
+Contrôler	Check
+kastel vérifie dans le journal que l'objet revient avec le même objectGUID et le même objectSid.	kastel checks in the journal that the object comes back with the same objectGUID and the same objectSid.
+vérification du certificat obligatoire : fournir le certificat de l'autorité (PEM)	certificate verification is mandatory: provide the authority certificate (PEM)
+serveurs, chiffrement ou compte modifiés : ressaisir le mot de passe du compte du journal	servers, encryption or account changed: re-enter the journal account password
+Ouvrir une session avec le compte DSRM, lancer ntdsutil puis taper les lignes suivantes une par une à son invite (le DN est lu par ntdsutil, pas par l'invite de commandes) :	Log on with the DSRM account, start ntdsutil, then type the following lines one by one at its prompt (the DN is read by ntdsutil, not by the command prompt):
+contrôleurs de domaine : VM vSphere seulement dans cette version	domain controllers: vSphere VMs only in this version
+VM non reconnue comme contrôleur de domaine (writer NTDS absent de ses derniers points)	VM not recognised as a domain controller (NTDS writer missing from its latest points)
+VM absente de la liste des contrôleurs de domaine	VM not in the list of domain controllers
+journal AD : lu sur {} au lieu de {}	AD journal: read from {} instead of {}
+journal AD : cookie DirSync refusé sur {} par {}, synchronisation complète (les écarts avec l'état connu sont journalisés)	AD journal: DirSync cookie rejected on {} by {}, full synchronisation (differences from the known state are logged)
+réplique PCA d'un contrôleur de domaine refusée : ajouter un DC sur le site B (réplication AD) ou utiliser la reprise de forêt	BC replica of a domain controller refused: add a DC on site B (AD replication) or use forest recovery
+réplique PCA d'un contrôleur de domaine refusée (anti-retour USN)	BC replica of a domain controller refused (USN rollback protection)
+contrôleur de domaine dont l'original existe : cartes déconnectées, reconnexion par l'invité interdite	domain controller whose original exists: adapters disconnected, reconnection by the guest forbidden
+restauration d'un contrôleur de domaine : vSphere seulement dans cette version (contrôles par les VMware Tools)	domain controller restore: vSphere only in this version (checks through VMware Tools)
+{} est un segment NSX (réseau opaque) : isolement non vérifiable, test refusé	{} is an NSX segment (opaque network): isolation cannot be verified, test refused
+réseau {} introuvable ou de type inconnu : isolement non vérifiable	network {} not found or of unknown type: isolation cannot be verified
+{} porte d'autres VM ({}) : réseau non isolé, reprise de forêt refusée	{} carries other VMs ({}): network not isolated, forest recovery refused
+étape refusée : carte de {} sur un segment NSX	step refused: adapter of {} on an NSX segment
+compte d'administration de la reprise perdu (service redémarré) : relancer la reprise	recovery administration account lost (service restarted): start the recovery again
+reprise de forêt : DC repris gardés sur le réseau isolé ({}) ; à remettre à 1 « Repl Perform Initial Synchronizations », ajouter un catalogue global, mots de passe des approbations et gMSA après validation (guide Microsoft)	forest recovery: recovered DCs kept on the isolated network ({}); set "Repl Perform Initial Synchronizations" back to 1, add a global catalog, trust and gMSA passwords after validation (Microsoft guide)
+reprise réelle : compte d'administration de l'entreprise (DOMAINE\compte) et mot de passe	real recovery: enterprise administration account (DOMAIN\account) and password
+identifiants du compte d'écriture perdus (service redémarré ou plus de 15 min d'attente) : relancer la restauration	write account credentials lost (service restarted or more than 15 min of waiting): start the restore again
+lecture du journal avant écriture impossible : {}	journal read before writing failed: {}
+lecture du journal déjà en cours depuis trop longtemps	journal read already running for too long
+journal AD : chaîne des points horaires rompue ({})	AD journal: hourly mark chain broken ({})
+trop de demandes : réessayer dans une minute	too many requests: try again in a minute
+confirmation : recopier le nom du DC	confirmation: type the DC name
+reprise de forêt : VM {} peut-être créée, à vérifier ({})	forest recovery: VM {} may have been created, to be checked ({})
+: au coffre	: in the vault
+WORM	WORM
+absente de la bibliothèque	not in the library
+action inconnue	unknown action
+au coffre : la remettre dans la porte d'import/export	in the vault: put it back in the import/export station
+aucun changeur (medium changer) vu{}	no medium changer seen{}
+aucun lecteur de bande vu{}	no tape drive seen{}
+aucun lecteur libre (cartouches restées chargées : inventaire, puis décharger)	no free drive (cartridges left loaded: run the inventory, then unload)
+aucune cartouche choisie	no cartridge chosen
+aucune cartouche {}disponible pour une copie {} de {} ({} Gio) : en ajouter dans la bibliothèque (porte d'import/export)	no {}cartridge available for a {} copy of {} ({} GiB): add some to the library (import/export station)
+bandothèque inconnue	unknown tape library
+bandothèque utilisée par le niveau {}	tape library used by the {} level
+catalogue : fichier hors du point restauré ({})	catalogue: file outside the restored point ({})
+catalogue sans manifeste : restauration impossible	catalogue without manifest: restore impossible
+catalogue sans tailles : analyser de nouveau la cartouche	catalogue without sizes: scan the cartridge again
+chargement de {} (case {}) dans le lecteur {}	loading {} (slot {}) into drive {}
+chemin hors de la copie : {}	path outside the copy: {}
+cinq cartouches écartées de suite : voir l'état des cartouches	five cartridges set aside in a row: check the state of the cartridges
+classe : hebdo, mensuel ou annuel	class: hebdo, mensuel or annuel (weekly, monthly or yearly)
+classe GFS	GFS class
+coffre : manuel ou apres-ecriture	vault: manuel or apres-ecriture (on demand or after writing)
+confirmation : retaper le code-barres exact de la cartouche	confirmation: type the exact barcode of the cartridge
+contrôle du moteur en échec, fichiers ramenés retirés ({})	engine check failed, files brought back removed ({})
+copie sur bande inconnue ou incomplète	unknown or incomplete tape copy
+de la source	of the source
+description du dépôt différente de celle de la copie : dépôt d'origine ou miroir exigé	repository description differs from the copy's: the original repository or a mirror is required
+données absentes (bande vierge ou fin des données)	no data (blank tape or end of data)
+du site B	of site B
+en-tête de copie illisible	unreadable copy header
+en-tête étendu trop grand	extended header too large
+enregistrement plus grand que la taille demandée	record larger than the requested size
+erreur d'écriture simulée	simulated write error
+fichier absent du catalogue ou de taille différente : {}	file missing from the catalogue or of a different size: {}
+fichier de bande illisible : {}	unreadable tape file: {}
+fichier de bande sans en-tête kastel	tape file without a kastel header
+fichier {} ({}) : {}	file {} ({}): {}
+fichier {} : en-tête kastel invalide ({})	file {}: invalid kastel header ({})
+fichier {} illisible : {}	file {} unreadable: {}
+fichier épars refusé	sparse file refused
+fin de bande	end of tape
+hot-add indisponible dans l'image Docker : sauvegarde vSphere par l'appliance (OVA)	hot-add not available in the Docker image: vSphere backup through the appliance (OVA)
+identifiant	identifier
+image Docker : mise à jour par la nouvelle image ({}), pas par fichier .kastel	Docker image: update by pulling the new image ({}), not with a .kastel file
+invalide	invalid
+le fichier de bande porte un autre point que le catalogue	the tape file holds another point than the catalogue
+lecteur {} : aucune case libre pour décharger {}	drive {}: no free slot to unload {}
+lecteur {} sans périphérique st	drive {} without st device
+lecteur {} vide	drive {} empty
+lecteurs : 1 à 16 couples /dev/nstN et /dev/sgN	drives: 1 to 16 /dev/nstN and /dev/sgN pairs
+liste des empreintes illisible	unreadable digest list
+mandataire : vCenter inconnu	proxy: unknown vCenter
+mandataire du site B non configuré pour ce vCenter	site B proxy not configured for this vCenter
+mandataire du site B non configuré{}	site B proxy not configured{}
+manifeste ramené d'un autre point, retiré	manifest brought back from another point, removed
+manifeste ramené illisible par le moteur, retiré ({})	manifest brought back unreadable by the engine, removed ({})
+mediumx	mediumx
+mt asf {} : au-delà de la fin des données	mt asf {}: beyond the end of data
+place insuffisante dans le dépôt pour les fichiers à ramener	not enough space in the repository for the files to bring back
+pleine	full
+plusieurs changeurs vus : une bibliothèque par cible iSCSI (ou préciser les périphériques)	several changers seen: one library per iSCSI target (or give the devices)
+porte d'import/export pleine : vider la porte puis relancer	import/export station full: empty the station, then run again
+position après la fin des données illisible (mt status)	position after the end of data unreadable (mt status)
+pour le vCenter du site B	for the site B vCenter
+recyclage d'une cartouche WORM refusé	recycling a WORM cartridge refused
+réinscriptible	rewritable
+réplique dans un autre vCenter : mode mandataire requis	replica in another vCenter: proxy mode required
+réplique dans un autre vCenter : mode mandataire requis (VM Linux du site B qui reçoit les disques ; l'appliance ne voit pas les datastores de l'autre vCenter)	replica in another vCenter: proxy mode required (site B Linux VM that receives the disks; the appliance does not see the datastores of the other vCenter)
+réseau « {} » sans correspondance sur le site B (et aucun réseau par défaut)	network "{}" without a mapping on site B (and no default network)
+secret CHAP : 12 à 128 caractères imprimables, sans espace	CHAP secret: 12 to 128 printable characters, no space
+secret CHAP requis avec un compte CHAP	CHAP secret required with a CHAP account
+session déjà en cours sur cette bandothèque	a session is already running on this tape library
+session en cours sur cette bandothèque	session running on this tape library
+site : correspondances networks, datastores, folders, pools	site: networks, datastores, folders, pools mappings
+site : nom invalide (63 caractères : lettres, chiffres, espace, . _ - ( ))	site: invalid name (63 characters: letters, digits, space, . _ - ( ))
+site : suffixe du nom (20 caractères : lettres, chiffres, . _ - ( ))	site: name suffix (20 characters: letters, digits, . _ - ( ))
+site : vCenter {} inconnu	site: unknown vCenter {}
+site : {} ({} correspondances au plus)	site: {} ({} mappings at most)
+site : {} requis	site: {} required
+site de reprise : il part d'un autre vCenter que celui de la VM	recovery site: it starts from another vCenter than the VM's
+site de reprise inconnu	unknown recovery site
+site utilisé par des répliques ({}) : les retirer d'abord	site used by replicas ({}): remove them first
+sortie de mtx status illisible	unreadable mtx status output
+sur la cible {}	on target {}
+taille de bloc : 64, 128, 256, 512 Kio ou 1 Mio	block size: 64, 128, 256, 512 KiB or 1 MiB
+transport : iscsi ou local	transport: iscsi or local
+un autre manifeste existe déjà pour ce point dans le dépôt : restauration refusée	another manifest already exists for this point in the repository: restore refused
+un site de reprise de ce nom existe	a recovery site with this name exists
+une bandothèque de ce nom existe	a tape library with this name exists
+vCenter du site B inconnu	unknown site B vCenter
+vierge	blank
+{} : WORM déjà utilisée, étiquette impossible	{}: WORM already used, label impossible
+{} : WORM, effacement impossible	{}: WORM, erasing impossible
+{} : bandothèque {} inconnue (la déclarer d'abord dans kastel)	{}: unknown tape library {} (declare it in kastel first)
+{} : cartouche de nettoyage	{}: cleaning cartridge
+{} : copies échues, cartouche recyclée (nouvelle étiquette)	{}: copies expired, cartridge recycled (new label)
+{} : empreinte différente, restauration arrêtée	{}: different digest, restore stopped
+{} : fin des données au fichier {}, catalogue {} (cartouche modifiée hors de kastel) : écriture refusée	{}: end of data at file {}, catalogue {} (cartridge changed outside kastel): writing refused
+{} : l'étiquette porte le code {}	{}: the label carries the code {}
+{} : pas dans une case de la bibliothèque	{}: not in a slot of the library
+{} : plus grand que dans le catalogue, restauration arrêtée	{}: larger than in the catalogue, restore stopped
+{} : point déjà sur {} (fichier {}), classe {} notée	{}: point already on {} (file {}), class {} recorded
+{} : taille changée pendant l'écriture	{}: size changed while writing
+{} : type relu dans la cartouche ({}) différent du code-barres ; cartouche écartée de cette copie	{}: type read in the cartridge ({}) differs from the barcode; cartridge set aside for this copy
+{} : {} fichiers, {} Mio sur {} (fichier {}, {})	{}: {} files, {} MiB on {} (file {}, {})
+{} : écriture en échec ({})	{}: write failed ({})
+{} : étiquette différente de celle du catalogue, analyse refusée	{}: label differs from the catalogue's, scan refused
+{} : étiquette différente du catalogue	{}: label differs from the catalogue
+{} : étiquette différente du catalogue (cartouche réétiquetée ailleurs ?)	{}: label differs from the catalogue (cartridge relabelled elsewhere?)
+{} : étiquette différente du catalogue, analyse refusée	{}: label differs from the catalogue, scan refused
+{} : étiquette différente du catalogue, recyclage refusé	{}: label differs from the catalogue, recycling refused
+{} : étiquette kastel absente alors que le catalogue en attend une	{}: kastel label missing while the catalogue expects one
+{} : étiquette kastel absente du catalogue, analyser la cartouche d'abord	{}: kastel label missing from the catalogue, scan the cartridge first
+{} absent de l'appliance	{} missing from the appliance
+{} cartouche(s) vue(s), {} nouvelle(s), {} rangée(s) depuis la porte	{} cartridge(s) seen, {} new, {} stored from the station
+{} dans la porte : aucune case libre pour la ranger	{} in the station: no free slot to store it
+{} dans la porte d'import/export (case {}) : à emporter au coffre	{} in the import/export station (slot {}): to be taken to the vault
+{} fichier {} : relecture en échec ({} écart(s))	{} file {}: read-back failed ({} difference(s))
+{} fichier(s) absent(s) ou altéré(s) sur la bande	{} file(s) missing or altered on the tape
+{} illisible	{} unreadable
+{} modifié : ressaisir le secret CHAP	{} changed: enter the CHAP secret again
+{} pleine pendant l'écriture de {} : reprise sur une autre cartouche	{} full while writing {}: continuing on another cartridge
+{} revenue du coffre (porte d'import/export)	{} back from the vault (import/export station)
+{} sortie de la bibliothèque{}	{} left the library{}
+{} trop grand sur la bande	{} too large on the tape
+{} {} : délai dépassé ({} s)	{} {}: timed out ({} s)
+{} écartée : {}	{} set aside: {}
+{} étiquetée ({})	{} labelled ({})
+écrite	written
+écriture partielle : fin de bande	partial write: end of tape
+étrangère	foreign
+bande	tape
+bande-analyse	bande-analyse
+bande-coffre	bande-coffre
+bande-copie	bande-copie
+bande-etiquette	bande-etiquette
+bande-inventaire	bande-inventaire
+bande-restauration	bande-restauration
+bande-verif	bande-verif
+cartouche WORM : jamais effacée	WORM cartridge: never erased
+cartouche WORM : réécriture refusée par le lecteur	WORM cartridge: rewrite refused by the drive
+cartouche inconnue	unknown cartridge
+cartouche {} au coffre ({}) : la remettre dans la porte d'import/export, puis lancer l'inventaire	cartridge {} in the vault ({}): put it back in the import/export station, then run the inventory
+cartouche {} {}	cartridge {} {}
+cartouche étrangère (contenu illisible pour kastel : {})	foreign cartridge (content unreadable for kastel: {})
+cartouche étrangère (fichier 0 vide)	foreign cartridge (file 0 empty)
+cartouche étrangère (format d'étiquette inconnu)	foreign cartridge (unknown label format)
+cartouche étrangère (pas d'étiquette kastel au début)	foreign cartridge (no kastel label at the start)
+cartouche étrangère (étiquette illisible)	foreign cartridge (unreadable label)
+cartouche étrangère ou illisible (lecture du début : {})	foreign or unreadable cartridge (reading the start: {})
+mtx load {} {} : élément occupé ou vide	mtx load {} {}: element busy or empty
+mtx transfer {} {} : élément occupé ou vide	mtx transfer {} {}: element busy or empty
+mtx unload {} {} : élément occupé ou vide	mtx unload {} {}: element busy or empty
+périphériques déclarés : changeur (mediumx) et lecteurs (tape) attendus selon lsscsi	declared devices: changer (mediumx) and drives (tape) expected according to lsscsi
+code-barres en double dans la bibliothèque	duplicate barcode in the library
+code-barres en double : {}	duplicate barcode: {}
+code-barres en double dans la bibliothèque ({}) : retirer le doublon puis relancer l'inventaire	duplicate barcode in the library ({}): remove the duplicate, then run the inventory again
+lecteur {} : pas prêt après le chargement de {} (ordre des lecteurs à vérifier : élément du robot et /dev/nstN ne correspondent pas)	drive {}: not ready after loading {} (check the drive order: the robot element and /dev/nstN do not match)
+CHAP mutuel : compte CHAP de l'appliance requis aussi	mutual CHAP: the appliance CHAP account is required too
+CHAP mutuel : secrets différents dans les deux sens (RFC 3720)	mutual CHAP: different secrets in each direction (RFC 3720)
+taille de bloc figée : des cartouches portent déjà l'étiquette kastel	block size fixed: cartridges already carry the kastel label
+secret CHAP de la cible requis avec un compte CHAP de la cible	target CHAP secret required with a target CHAP account
+même matériel que la bandothèque {}	same hardware as the tape library {}
+{} modifié : ressaisir le secret CHAP de la cible	{} changed: enter the target CHAP secret again
+copie mensuelle ou annuelle : administrateur	monthly or yearly copy: administrator
+retour arrière en cours : le confirmer d'abord, puis tester	rollback in progress: confirm it first, then test
+mandataire : choisir son vCenter (plusieurs vCenters déclarés)	proxy: choose its vCenter (several vCenters declared)
+réplique PCA : session interactive requise (jeton d'API refusé)	BC replica: interactive session required (API token refused)
+autre vCenter : passer par un site de reprise	other vCenter: go through a recovery site
+fonction {} : SMB seulement pour une cible de reprise ou une zone tampon	function {}: SMB only for a recovery target or a staging area
+fonction {} : smb_principals seulement pour un partage SMB	function {}: smb_principals only for an SMB share
+fonction {} : cible de reprise SMB sans groupe des hôtes Hyper-V	function {}: SMB recovery target without the Hyper-V hosts group
+fonction {} : quota_mode quota et reserve_gib : dataset ZFS seulement	function {}: quota_mode quota and reserve_gib: ZFS dataset only
+nœud {} : peer_token_role sans second nœud	node {}: peer_token_role without a second node
+mot de passe SMB de {} tiré au hasard (gardé chiffré par kastel)	random SMB password drawn for {} (kept encrypted by kastel)
+paramétrage déjà fait : seul le retrait des droits d'administration reste à finir	configuration already done: only the removal of the administration rights remains to be finished
+pas de mot de passe SMB pour cette fonction	no SMB password for this function
+pas de secret pour cette fonction (export NFS sans mot de passe)	no secret for this function (NFS export without a password)
+nœud kstore {} : jeton du second nœud {} absent (secrets.kstore_peer_tokens ; un jeton par nœud)	kstore node {}: token of the second node {} missing (secrets.kstore_peer_tokens; one token per node)
+{} ne se déclare pas second nœud du même cluster que {} : ajout refusé	{} does not declare itself the second node of the same cluster as {}: addition refused
+nœud sans second nœud : pas de jeton du second nœud	node without a second node: no second-node token
+quota : refquota (données seules) ou quota (snapshots compris)	quota: refquota (data only) or quota (snapshots included)
+quota avec snapshots et réservation : dataset ZFS seulement (pas de zvol ni de LVM)	quota with snapshots and reservation: ZFS dataset only (no zvol, no LVM)
+quota snapshots compris : taille requise	quota including snapshots: size required
+réservation : 1 Gio à la taille du volume	reservation: 1 GiB up to the size of the volume
+clients supplémentaires : seulement pour une cible de reprise NFS (hyperviseurs)	additional clients: only for an NFS recovery target (hypervisors)
+groupes SMB : seulement pour un partage SMB	SMB groups: only for an SMB share
+groupe SMB {} : groupe local ou DOMAINE\groupe attendu (un compte ordinateur « $ » se donne par un groupe AD qui le contient)	SMB group {}: local group or DOMAIN\group expected (a "$" computer account is given through an AD group that contains it)
+cible de reprise SMB : groupe AD des hôtes Hyper-V requis (contrôle total exigé par Hyper-V sur SMB pour les comptes ordinateur des hôtes)	SMB recovery target: AD group of the Hyper-V hosts required (Hyper-V over SMB requires full control for the hosts' computer accounts)
+jeton du second nœud refusé par {} (un jeton par nœud, créé sur {} lui-même) : {}	second node token refused by {} (one token per node, created on {} itself): {}
+cluster haute disponibilité : jeton d'API du second nœud {} attendu (ks_…, créé sur {} lui-même : les jetons ne sont pas répliqués entre les nœuds)	high-availability cluster: API token of the second node {} expected (ks_…, created on {} itself: tokens are not replicated between the nodes)
+jeton du second nœud {} : rôle {}, rôle Administrateur requis	token of the second node {}: role {}, Administrator role required
+jeton d'API du nœud {} absent (cluster haute disponibilité : un jeton par nœud)	API token of node {} missing (high-availability cluster: one token per node)
+kstore {} ({}) : {} {} refusé ({}) : {}	kstore {} ({}): {} {} refused ({}): {}
+jeton Lecture renvoyé par {} illisible	Reader token returned by {} unreadable
+le jeton créé sur {} n'est pas en lecture seule : arrêt avant de supprimer le jeton admin	the token created on {} is not read-only: stopping before deleting the admin token
+droits d'administration retirés sur {} : jeton {} supprimé, jeton Lecture {} gardé (contrôle de conformité)	administration rights removed on {}: token {} deleted, Reader token {} kept (compliance check)
+jeton de kastel refusé par {} : {}	kastel token refused by {}: {}
+coffre immuable : le jeton de kastel a encore le rôle Administrateur sur {}	immutable vault: the kastel token still has the Administrator role on {}
+jeton de kastel sur {} : rôle {}, Administrateur attendu	kastel token on {}: role {}, Administrator expected
+jeton d'API de kastel sur {} expiré ou proche de l'expiration : {}	kastel API token on {} expired or close to expiry: {}
+adresse du second nœud illisible	address of the second node unreadable
+taille (quota) de {} réduite sur le nœud : {} Gio au lieu de {} Gio	size (quota) of {} reduced on the node: {} GiB instead of {} GiB
+quota de {} : snapshots plus comptés (refquota au lieu de quota)	quota of {}: snapshots no longer counted (refquota instead of quota)
+compte de service {} : accès SMB désactivé	service account {}: SMB access disabled
+service {} arrêté sur le nœud	service {} stopped on the node
+partage SMB {} absent	SMB share {} missing
+partage SMB {} : ne pointe plus sur le volume {}	SMB share {}: no longer points to volume {}
+partage SMB {} en lecture seule	SMB share {} read-only
+partage SMB {} ouvert aux invités	SMB share {} open to guests
+partage SMB {} : contrôle total absent pour {}	SMB share {}: full control missing for {}
+partage SMB {} (masqué, sans invité) : contrôle total pour {}	SMB share {} (hidden, no guest): full control for {}
+compte de service {} (mot de passe SMB tiré au hasard, gardé chiffré par kastel)	service account {} (random SMB password, kept encrypted by kastel)
+Hyper-V sur SMB demande SMB 3 : le kstore accepte encore SMB 2 (réglage global du kstore, que kastel ne change pas)	Hyper-V over SMB requires SMB 3: the kstore still accepts SMB 2 (global kstore setting, which kastel does not change)
+groupe AD donné : le kstore doit être joint au domaine (sinon le plan du kstore le refuse)	AD group given: the kstore must be joined to the domain (otherwise the kstore plan refuses it)
+volume LVM : ni compression ni snapshots ZFS (les dépôts kastel sont déjà compressés)	LVM volume: neither compression nor ZFS snapshots (kastel repositories are already compressed)
+cluster haute disponibilité : données par l'adresse flottante {}	high-availability cluster: data through the floating address {}
+kastel n'a plus de droits d'administration sur ce nœud : retirer l'export sur le kstore lui-même	kastel no longer has administration rights on this node: remove the export on the kstore itself
+dataset	dataset
+zvol	zvol
+lvm	LVM
+plage horaire : HH:MM-HH:MM (ex. 08:00-20:00 ; à cheval sur minuit admis)	time window: HH:MM-HH:MM (e.g. 08:00-20:00; across midnight allowed)
+plage horaire : début et fin identiques	time window: same start and end
+plage horaire sans débit limité	time window without a bandwidth limit
+client {} : réseau trop large (/24 en IPv4, /64 en IPv6 au plus)	client {}: network too wide (/24 in IPv4, /64 in IPv6 at most)
+fonction {} : clients seulement pour une cible de reprise NFS	function {}: clients only for an NFS recovery target
+{} : jeton(s) d'API {} capables d'écrire : les supprimer sur le kstore (Accès › Jetons) avant de sceller le coffre, puis « Rétablir »	{}: API token(s) {} able to write: delete them on the kstore (Access › Tokens) before sealing the vault, then "Repair"
+client {} : réseau trop large (/24 en IPv4, /64 en IPv6 au plus), donner les hyperviseurs	client {}: network too wide (/24 in IPv4, /64 in IPv6 at most), give the hypervisors
+nœud kstore {} : {} changé, jeton du nœud à redonner (secrets.kstore_tokens)	kstore node {}: {} changed, give the node token again (secrets.kstore_tokens)
+nœud kstore {} : {} changé, jeton du second nœud à redonner (secrets.kstore_peer_tokens)	kstore node {}: {} changed, give the second node token again (secrets.kstore_peer_tokens)
+cible {} déjà présente sur le nœud et non créée par kastel	target {} already on the node and not created by kastel
+partage SMB {} déjà présent sur le nœud et non créé par kastel (choisir un autre nom)	SMB share {} already on the node and not created by kastel (choose another name)
+route vers {} introuvable : {} (donner l'adresse de kastel vue par le nœud)	no route to {}: {} (give the kastel address seen by the node)
+kstore {}:{} : réponse trop lente (plus de {} s)	kstore {}:{}: response too slow (more than {} s)
+cluster kstore en mode {} : seul le mode actif/passif à deux nœuds est géré	kstore cluster in {} mode: only the two-node active/passive mode is supported
+cluster haute disponibilité sans adresse du second nœud : ajout refusé	high-availability cluster without a second node address: add refused
+nœud sans second nœud : pas d'empreinte du second nœud	node without a second node: no second node fingerprint
+empreinte SHA-256 du certificat attendue	SHA-256 certificate fingerprint expected
+{} présente le certificat {}, pas celui confirmé : rien changé	{} presents certificate {}, not the confirmed one: nothing changed
+{} : le jeton de kastel n'a plus le rôle attendu avec ce certificat	{}: the kastel token no longer has the expected role with this certificate
+Volume {}	Volume {}
+Utilisateur {}	User {}
+Utilisateur {} modifié	User {} modified
+Groupe {}	Group {}
+Service {}	Service {}
+Politique {}	Policy {}
+Retrait de la politique {}	Removal of policy {}
+Montage {}	Mount {}
+Propriétés ZFS de {}	ZFS properties of {}
+Agrandissement de {}	Growing {}
+ACL du partage {}	ACL of share {}
+Exports NFS	NFS exports
+Cibles iSCSI	iSCSI targets
+Partages SMB	SMB shares
+Partage SMB {}	SMB share {}
+Export NFS {}	NFS export {}
+Cible iSCSI {}	iSCSI target {}
+Snapshots {}	Snapshots {}
+Retrait de l'export {}	Removal of export {}
+Retrait de la cible {}	Removal of target {}
+Retrait des snapshots {}	Removal of snapshots {}
+Retrait du partage {}	Removal of share {}
+Suppression de volume	Volume deletion
+introuvable	not found
+fichiers envoyés incomplets : kastel.paires et kastel.paires.sig requis	incomplete upload: kastel.paires and kastel.paires.sig required
+déjà 16 fichiers envoyés : vider la liste avant un nouvel envoi	16 files already uploaded: clear the list before a new upload
+Comptes de la sauvegarde non repris, ceux d'avant la restauration sont gardés : {}	Accounts of the backup not taken over, those from before the restore are kept: {}
+Sécurité : {} paquet(s) non comparé(s) à une base de CVE, absence de faille non vérifiée	Security: {} package(s) not compared with a CVE database, absence of vulnerabilities not verified
+compte ou système modifié : ressaisir le mot de passe de l'identifiant	account or system changed: enter the credential's password again
+compte {} non créé : aucun mot de passe dans le fichier	account {} not created: no password in the file
+compte {} : double authentification à enrôler à la première connexion (QR code)	account {}: two-factor authentication to enrol at first sign-in (QR code)
+serveur ou compte modifié : ressaisir le mot de passe du partage	server or account changed: enter the share's password again
+adresse, port ou identifiant du jeton modifié : ressaisir le secret du jeton	address, port or token ID changed: enter the token secret again
+compte invité {} modifié : ressaisir son mot de passe	guest account {} changed: enter its password again
+
+agent modifié hors de kastel : refusé	agent changed outside kastel: refused
+point inconnu dans ce vCenter	unknown point in this vCenter
+adresse avec préfixe attendue (ex. 192.0.2.30/24)	address with prefix expected (e.g. 192.0.2.30/24)
+mot de passe de la destination : une seule ligne, sans caractère de contrôle	destination password: a single line, without control characters
+mot de passe : une seule ligne, sans caractère de contrôle	password: a single line, without control characters
+Réglage {} illisible dans la base : ignoré, à refaire s'il manque	Setting {} unreadable in the database: ignored, set it again if it is missing
+sauvegarde en cours	backup in progress
+restauration en cours	restore in progress
+test de restauration ou de reprise en cours	restore or recovery test in progress
+reprise d'activité en cours	recovery in progress
+travail sur bande en cours	tape job in progress
+copie hors site en cours	off-site copy in progress
+rétention en cours	retention in progress
+réplication PCA en cours	replication in progress
+sauvegarde de kastel en cours	backup of kastel in progress
+indexation de fichiers en cours	file indexing in progress
+téléchargement de fichiers en cours	file download in progress
+point de sauvegarde ouvert pour en parcourir les fichiers	recovery point open for file browsing
+restauration de kastel en cours	restore of kastel in progress
+envoi d'un fichier en cours	file upload in progress
+écriture d'une image en cours	image being written
+restauration demandée, en attente dans la file	requested restore waiting in the queue
+dépôts non montés au démarrage : {}	repositories not mounted at startup: {}
+{} : le redémarrage complet l'interromprait (à confirmer)	{}: the full restart would interrupt it (to be confirmed)
+mise en service d'une mise à jour ou redémarrage en cours : réessayer dans quelques minutes	an update is being put into service or a restart is in progress: try again in a few minutes
+{} : {} (attendre la fin)	{}: {} (wait for it to finish)
+redémarrage refusé	restart refused
+arrêt refusé	shutdown refused
+plus tard	later
+changement de certificat refusé, il relance le service	certificate change refused, it restarts the service
+travaux en cours à chaque demande depuis plus d'un jour. Attendre un moment calme ou annuler les sessions ; sinon, un redémarrage complet confirmé la met en service en interrompant ces travaux	work in progress at every request for more than a day. Wait for a quiet moment or cancel the sessions; otherwise, a confirmed full restart puts it into service and interrupts that work
+kastel : {}	kastel: {}
+configuration non enregistrée, rien n'a été fait : {}	configuration not saved, nothing was done: {}
+configuration non enregistrée ({}){}	configuration not saved ({}){}
+Une version plus ancienne de kastel a servi sur ces données, ou ses tables ont été modifiées. Comptes, mots de passe et jetons sont ceux d'avant ce retour : ce qui a été changé ou retiré pendant est à refaire. Accès valables maintenant : comptes {} ; jetons {}	An older version of kastel ran on this data, or its tables were changed. Accounts, passwords and tokens are those from before that rollback: anything changed or removed in the meantime must be done again. Access valid now: accounts {}; tokens {}
+nom du DC invalide	invalid DC name
+restauration du contrôleur de domaine refusée : le DC d'origine existe encore ; la VM restaurée garde ses cartes déconnectées (deux DC de même identité sur le réseau). Supprimer ou renommer l'original avant de connecter la copie	domain controller restore refused: the original DC still exists; the restored VM keeps its network adapters disconnected (two DCs with the same identity on the network). Delete or rename the original before connecting the copy
+réseau invalide	invalid network
+annuaire injoignable : {}	directory unreachable: {}
+des copies sont cataloguées sur ses cartouches : les laisser expirer d'abord	copies are catalogued on its cartridges: let them expire first
+copie sur bande {} (fichier {}) : {} écart(s) à la relecture	copy to tape {} (file {}): {} mismatch(es) on read-back
+dépôt local d'une autre identité : rattacher le dépôt d'origine ou son miroir	local repository with another identity: attach the original repository or its mirror
+nettoyage du dépôt en cours : relancer la restauration ensuite	repository clean-up running: start the restore again afterwards
+dépôt de destination inconnu	unknown destination repository
+{} copie(s) encore conservée(s) sur {} : effacement refusé	{} copy(ies) still retained on {}: erase refused
+changeur : périphérique sg invalide	changer: invalid sg device
+lecteur : périphérique invalide	drive: invalid device
+taille de bloc : entier	block size: integer
+fichier inattendu sur la bande : {}	unexpected file on the tape: {}
+étiquette du code {} sur la cartouche {}	label of code {} on cartridge {}
+membre inattendu sur la bande : {}	unexpected member on the tape: {}
+{} : compte invité invalide	{}: invalid guest account
+VM : identifiant invalide	VM: invalid identifier
+plusieurs VM nommées {} : préciser le vCenter	several VMs named {}: specify the vCenter
+vm_refs : identifiant de VM invalide	vm_refs: invalid VM identifier
+vCenter {} : compte modifié, mot de passe absent des secrets	vCenter {}: account changed, password missing from the secrets
+fonction {} : groupe SMB {} invalide	function {}: invalid SMB group {}
+jeton du nœud kstore {} invalide	invalid token for kstore node {}
+empreinte du mot de passe de {} invalide	invalid password hash for {}
+secret du jeton Proxmox VE de {} invalide	invalid Proxmox VE token secret for {}
+mot de passe de l'identifiant invité {} invalide	invalid password for guest credential {}
+SLA {} : dépôt hors site {} inconnu	SLA {}: unknown off-site repository {}
+affectation Proxmox VE de {} en double	duplicate Proxmox VE assignment for {}
+identifiant invité {} : la VM {} de l'inventaire n'est plus celle du fichier (recréée ou homonyme) : retirer vm_refs pour lier par le nom	guest credential {}: VM {} in the inventory is no longer the one in the file (recreated or same name): remove vm_refs to link by name
+reprise : VM {} : date de fin {} invalide	recovery: VM {}: invalid end date {}
+jours : entre 1 et {}	days: between 1 and {}
+décalage horaire : entre -840 et 840 minutes	time offset: between -840 and 840 minutes
+des copies existent sur cette destination : la retirer des niveaux et laisser l'élagage les retirer à leur échéance	copies exist on this destination: remove it from the levels and let pruning delete them when they expire
+dépôt local d'une autre identité : rattacher le miroir du dépôt d'origine	local repository with another identity: attach the mirror of the original repository
+Object Lock relevé inactif sur le seau : copies plus immuables	Object Lock found inactive on the bucket: copies no longer immutable
+clé secrète invalide	invalid secret key
+{} : lsblk en échec ({}) : écriture refusée	{}: lsblk failed ({}): write refused
+{} : blkid en échec ({}) : écriture refusée	{}: blkid failed ({}): write refused
+nom d'hôte invalide	invalid host name
+jeton d'agent refusé	agent token rejected
+nom d'hôte ou de cluster invalide	invalid host or cluster name
+dossier de destination : chemin absolu Windows (D:\Hyper-V, C:\ClusterStorage\…)	destination folder: absolute Windows path (D:\Hyper-V, C:\ClusterStorage\…)
+nom de commutateur invalide	invalid switch name
+jeton d'enrôlement inconnu, expiré ou déjà utilisé	enrolment token unknown, expired or already used
+version du kstore illisible	kstore version unreadable
+jeton d'API kstore attendu (ks_…, créé dans kstore › Accès › Jetons, rôle Administrateur)	kstore API token expected (ks_…, created in kstore › Access › Tokens, Administrator role)
+jeton de rôle {} : rôle Administrateur requis pour paramétrer le nœud	token with role {}: Administrator role required to configure the node
+groupe SMB en double	duplicate SMB group
+dépôt pas encore créé et phrase de passe effacée : retirer la fonction et la recréer	repository not created yet and passphrase erased: remove the function and create it again
+jeton d'API du nœud {} absent	API token of node {} missing
+haute disponibilité : {} illisible	high availability: {} unreadable
+jeton d'API kstore attendu (ks_…)	kstore API token expected (ks_…)
+dépôt kastel {} créé sur {}:{}/{}	kastel repository {} created on {}:{}/{}
+dépôt utilisé par les SLA {} : leur donner un autre dépôt d'abord	repository used by SLAs {}: give them another repository first
+nœud kstore injoignable : {}	kstore node unreachable: {}
+application sur {} : pas finie après {} min	applying on {}: not finished after {} min
+volume {} déjà exporté pour d'autres clients sur le nœud : kastel ne reprend pas un export qu'il n'a pas créé (choisir un autre nom)	volume {} already exported for other clients on the node: kastel does not take over an export it did not create (choose another name)
+dossier de destination invalide	invalid destination folder
+vérification du point {} en échec : {}	verification of point {} failed: {}
+dans le vCenter du site B	in the vCenter of site B
+verrou de démarrage impossible sur la {} (privilège Global.Disable du compte de service) : opération refusée ; dérogation possible (« sans verrou », administrateur)	power-on lock impossible on the {} (Global.Disable privilege of the service account): operation refused; override possible ("without lock", administrator)
+mandataire : adresse invalide	proxy: invalid address
+mandataire : compte invalide	proxy: invalid account
+mandataire : chemin de l'agent invalide	proxy: invalid agent path
+disque du mandataire invalide	invalid proxy disk
+vCenter non modifiables : des répliques utilisent ce site (les retirer d'abord)	vCenters cannot be changed: replicas use this site (remove them first)
+dossier « {} » introuvable dans l'inventaire du vCenter du site B	folder "{}" not found in the inventory of the vCenter of site B
+pool de ressources « {} » introuvable dans l'inventaire du vCenter du site B	resource pool "{}" not found in the inventory of the vCenter of site B
+vCenter {} modifié hors de kastel : connexion refusée	vCenter {} changed outside kastel: connection refused
+dossier sans VM	folder without VMs
+dossier inconnu sous cet objet	unknown folder under this object
+adresse du nœud Proxmox VE invalide	invalid Proxmox VE node address
+dossier de travail des nœuds : chemin absolu simple	working folder of the nodes: plain absolute path
+pont des tests invalide	invalid test bridge
+stockage de transfert invalide	invalid transfer storage
+secret du jeton invalide	invalid token secret
+agent QEMU injoignable : point en cohérence brute	QEMU agent unreachable: crash-consistent point
+relais SSH vers {} : délai dépassé	SSH relay to {}: timed out
+nœud invalide	invalid node
+nœud ou adresse invalide	invalid node or address
+retour de l'adresse en échec : {}	address rollback failed: {}
+étape invalide	invalid step
+règle : nom de 1 à 63 caractères (lettres, chiffres, espace, . _ - ( ))	rule: name of 1 to 63 characters (letters, digits, space, . _ - ( ))
+règle {} : IPv4 seulement	rule {}: IPv4 only
+règle {} : réseaux source et cible de même taille (partie hôte conservée)	rule {}: source and target networks must be the same size (host part kept)
+règle {} : réseau cible identique au réseau source	rule {}: target network identical to the source network
+règle {} : réseau de reprise invalide	rule {}: invalid recovery network
+adresse MAC invalide	invalid MAC address
+préfixe invalide	invalid prefix
+règle {} : réseaux source et cible en notation CIDR (10.1.20.0/24)	rule {}: source and target networks in CIDR notation (10.1.20.0/24)
+règle {} : passerelle hors du réseau cible	rule {}: gateway outside the target network
+règle {} : passerelle invalide	rule {}: invalid gateway
+dépôt non monté : {}	repository not mounted: {}
+dépôt hors site inconnu	unknown off-site repository
+cible : {} invalide	target: invalid {}
+changement d'adresse : adresse, préfixe, passerelle ou DNS invalide	address change: invalid address, prefix, gateway or DNS
+copie sur bandes d'un niveau : session interactive requise (jeton d'API refusé)	tape copy of a level: interactive session required (API token refused)
+exception de niveau ou retrait du PCA : administrateur	level exception or BC removal: administrator
+nettoyage du dépôt {} reporté : restauration depuis bande en cours	clean-up of repository {} postponed: restore from tape running
+adresse de réception : port invalide	receiving address: invalid port
+adresse de réception invalide	invalid receiving address
+adresse de réception : nom d'hôte invalide	receiving address: invalid host name
+pool de ressources ou vApp : identifiant vCenter attendu (resgroup-N, resgroup-vN)	resource pool or vApp: vCenter identifier expected (resgroup-N, resgroup-vN)
+règle sur le nom : lettres, chiffres, espace, . _ - et les jokers * ? (100 caractères)	name rule: letters, digits, space, . _ - and the * ? wildcards (100 characters)
+SQL {} : {} {} Kio, LSN {} → {}	SQL {}: {} {} KiB, LSN {} → {}
+nom de base SQL invalide	invalid SQL database name
+paramètres invalides	invalid parameters
+instance cible invalide	invalid target instance
+{} sur la VM {} : réessayer ensuite	{} on VM {}: try again afterwards
+base rouverte, remplacement abandonné	database reopened, replacement abandoned
+dossier de travail inattendu	unexpected working folder
+la base {} n'existe plus sur l'instance : restaurer dans une nouvelle base	database {} no longer exists on the instance: restore into a new database
+SQL {}/{} : base en échec il y a moins d'une heure : nouvel essai plus tard	SQL {}/{}: database failed less than an hour ago: next attempt later
+nom d'hôte : minuscules, chiffres et « - », 63 caractères au plus	host name: lowercase letters, digits and "-", 63 characters at most
+{} est un segment NSX sur groupe de ports distribué : routable par NSX, reprise de forêt refusée	{} is an NSX segment on a distributed port group: routable by NSX, forest recovery refused
+groupe de ports {} introuvable sur {} : isolement non vérifiable	port group {} not found on {}: isolation cannot be verified
+vCenter modifié hors de kastel : connexion refusée	vCenter changed outside kastel: connection refused
+0.6.2 ou avant	0.6.2 or earlier
+délégation sans contrainte (TRUSTED_FOR_DELEGATION)	unconstrained delegation (TRUSTED_FOR_DELEGATION)
+délégation avec transition de protocole (TRUSTED_TO_AUTH_FOR_DELEGATION)	delegation with protocol transition (TRUSTED_TO_AUTH_FOR_DELEGATION)
+pré-authentification Kerberos désactivée (DONT_REQ_PREAUTH)	Kerberos pre-authentication disabled (DONT_REQ_PREAUTH)
+mot de passe non requis (PASSWD_NOTREQD)	password not required (PASSWD_NOTREQD)
+compte de contrôleur de domaine (SERVER_TRUST_ACCOUNT)	domain controller account (SERVER_TRUST_ACCOUNT)
+compte de RODC (PARTIAL_SECRETS_ACCOUNT)	RODC account (PARTIAL_SECRETS_ACCOUNT)
+mot de passe sans expiration (DONT_EXPIRE_PASSWORD)	password never expires (DONT_EXPIRE_PASSWORD)
+objet purgé de l'annuaire et aucun point de DC utilisable pris avant la suppression n'est plus jeune que la durée de vie des tombstones : objet perdu, à recréer (nouveau SID)	object purged from the directory and no usable DC point taken before the deletion is younger than the tombstone lifetime: object lost, to be recreated (new SID)
+Point {} du DC {} (pris avant la suppression, plus jeune que la durée de vie des tombstones).	Point {} of DC {} (taken before the deletion, younger than the tombstone lifetime).
+lignes manquantes entre deux points	rows missing between two points
+le conteneur parent {} est supprimé : le restaurer d'abord	the parent container {} is deleted: restore it first
+état des writers VSS non contrôlé ({})	state of the VSS writers not checked ({})
+empreintes absentes (fichier de bande tronqué)	hashes missing (truncated tape file)
+absent de la bande	missing from the tape
+empreinte différente	different hash
+absent du catalogue	missing from the catalogue
+Hyper-V génération {}	Hyper-V generation {}
+résultat illisible	unreadable result
+compte de service kastel {}	kastel service account {}
+nom de la machine	machine name
+vCenter : privilège manquant ({})	vCenter: missing privilege ({})
+aucune adresse concernée par les règles	no address matched by the rules
+aucune règle d'adressage ni adresse fixée	no address rule and no fixed address
+{} : adresse non changée	{}: address not changed
+adresse du plan	plan address
+VMware Tools absents ou sans adresse après le démarrage : adresse non changée	VMware Tools missing or without an address after boot: address not changed
+dépôt hors site sur un autre serveur ou copie sur bande	off-site repository on another server or tape copy
+dépôt hors site (site distant) ou cartouche au coffre	off-site repository (remote site) or cartridge in the vault
+coffre immuable kstore, cartouche WORM ou cartouche au coffre	kstore immutable vault, WORM cartridge or cartridge in the vault
+restauration depuis bande en cours	restore from tape running
+restauration de l'application	application restore
+Accès modifiés hors de l'interface : remis	Access changed outside the interface: restored
+Accès repris du disque de données : à vérifier	Access taken from the data disk: to be checked
+Connexion refusée : accès modifié hors de l'interface	Connection refused: access changed outside the interface
+Accès non protégés : partition de configuration absente	Access not protected: configuration partition missing
+Premier démarrage rejoué : refusé	First boot replayed: refused
+Contrôle d'intégrité du système en échec	System integrity check failed
+Configuration modifiée hors de l'interface : refusée	Configuration changed outside the interface: refused
+Configuration enregistrée invalide	Invalid saved configuration
+Clé de signature de la configuration absente	Configuration signing key missing
+Configuration signée invérifiable : disque de données absent ou refusé	Signed configuration cannot be verified: data disk missing or rejected
+Enregistrement de la configuration en échec	Saving the configuration failed
+Plusieurs disques de données candidats : liaison refusée	Several candidate data disks: binding refused
+Jeton de liaison inconnu sur le disque de données	Unknown binding token on the data disk
+Démarrage non sain	Unhealthy boot
+Redémarrage « nettoyage » non fait	"Cleanup" restart not done
+absente de la sortie du script	missing from the script output
+délai de {} s dépassé	{} s time limit exceeded
+SLA de sauvegarde kastel (géré par kastel)	kastel backup SLA (managed by kastel)
+Protégé par le SLA kastel « {} »	Protected by the kastel SLA "{}"
+dernière vérification en échec : copie à refaire	last verification failed: copy to be made again
+{} min mesurées ({})	{} min measured ({})
+réplique non créée	replica not created
+production basculée sur la réplique	production switched over to the replica
+retour arrière en cours	failback in progress
+amorçage en échec : {}	initial copy failed: {}
+réplique en cours d'amorçage	replica initial copy in progress
+dernière passe en échec : {}	last pass failed: {}
+réplique en retard sur le RPO PCA	replica behind the BC RPO
+aucune classe GFS prévue	no GFS class planned
+aucune copie sur bande	no tape copy
+relecture d'une cartouche en échec	read-back of a cartridge failed
+WORM exigé : aucune copie sur cartouche WORM	WORM required: no copy on a WORM cartridge
+configuration : clé de signature absente du disque de données (disque neuf ou remplacé) ; {} version(s) présente(s) invérifiable(s), aucune appliquée — restaurer la sauvegarde de l'application ou reconfigurer	configuration: signing key missing from the data disk (new or replaced disk); {} version(s) present cannot be verified, none applied — restore the application backup or configure it again
+configuration : l'enregistrement échouait depuis le {} ({}) ; version {} réappliquée, les changements faits depuis ne sont pas dedans	configuration: saving had been failing since {} ({}); version {} applied again, changes made since are not in it
+configuration : la dernière version écrite par la machine ({}) a disparu de la partition de configuration ; version {} appliquée (retour arrière hors de l'interface)	configuration: the last version written by the machine ({}) is gone from the configuration partition; version {} applied (rolled back outside the interface)
+cohérence {} ; méthode {}	{} consistency; method {}
+cohérence {} ; méthode {} ; VSS {}	{} consistency; method {}; VSS {}
+cohérence {} ; méthode {} ; writers : {}	{} consistency; method {}; writers: {}
+cohérence {} ; méthode {} ; VSS {} ; writers : {}	{} consistency; method {}; VSS {}; writers: {}
+ntfs-3g : {}	ntfs-3g: {}
+réponse invalide du bac à sable	invalid answer from the sandbox
+lecture du volume trop longue : arrêtée	reading the volume took too long: stopped
+volume {} du point {} non indexé : {}	volume {} of point {} not indexed: {}
+empreinte SHA-256 attendue	SHA-256 fingerprint expected
+Fichier de setup refusé	Setup file rejected
+rien n'en a été appliqué : {} / {}	nothing was applied from it: {} / {}
+lecture du volume : {}	reading the volume: {}
+volume NTFS refusé par ntfs-3g	NTFS volume rejected by ntfs-3g
+arrêt de ntfs-3g pendant la lecture	ntfs-3g stopped while reading
+nom interdit	forbidden name
+dossier contenu dans lui-même	folder contained in itself
+{} : introuvable dans le volume	{}: not found in the volume
+lien illisible	unreadable link
+fichier plus court que sa taille	file shorter than its size
+; {} élément(s) illisible(s), dont {}	; {} unreadable item(s), including {}
+volume {} ({}) indexé{}	volume {} ({}) indexed{}
+fichier lu en partie	file partly read
+archive incomplète : {}	incomplete archive: {}
+archive incomplète, téléchargement interrompu : {}	incomplete archive, download interrupted: {}
+archive sans {} élément(s) illisible(s), nommés dans {}	archive without {} unreadable item(s), named in {}
+point {} : archive incomplète, téléchargement interrompu : {}	point {}: incomplete archive, download interrupted: {}
+point {} : archive sans {} élément(s) illisible(s), nommés dans {}	point {}: archive without {} unreadable item(s), named in {}
+taille d'extent LVM incohérente	inconsistent LVM extent size
+volume logique {} : segment « {} » non pris en charge	logical volume {}: segment "{}" not supported
+volume logique {} : segments incohérents	logical volume {}: inconsistent segments
+volume logique {} : bandes incohérentes ou trop nombreuses	logical volume {}: inconsistent or too many stripes
+système de fichiers {} non lu : restaurer le disque ou la VM	file system {} not read: restore the disk or the VM
+restauré sans ses droits étendus : {}	restored without its extended permissions: {}
+point {} : {}	point {}: {}
+ntfs	ntfs
+xfs	xfs
+vfat	vfat
+telechargement	download
+fin non atteinte	end not reached
+système immuable	immutable system
+nom et réseau de la sauvegarde non repris : {}	host name and network of the backup not restored: {}
+statique	static
+nom, heure et réseau : réglés par l'hôte, ignorés	host name, time and network: set by the host, ignored
+base de kastel absente	kastel database missing
+réglages de sauvegarde seulement	backup settings only
+Moteur du système immuable muet	Immutable system engine not responding
+réglages non enregistrés dans la configuration signée : {}	settings not saved in the signed configuration: {}
+nom, heure et réseau : réglés par l'hôte de cette machine	host name, time and network: set by the host of this machine

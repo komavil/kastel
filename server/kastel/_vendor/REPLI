@@ -1,0 +1,6 @@
+repli 1.2.0
+kigrate 5d66fec294f3081f5c968718916ed57ca386e6f8
+sha256 4315b0b842edfc5d18b70e659a58ce8f7a6d5ce5ca2a2fbbb95e1be79baa0441
+Copie figée de la bibliothèque commune de réplication (source : kigrate/server/kigrate/repli), faite par
+tools/vendre-repli.sh. Ne pas modifier ici : corriger dans kigrate, puis relancer le script.
+en avance : flux.py (arrêt et avancement dans les zones de zéros) ; repris dans kigrate (55be766, branche socle-separe) : relancer le script après sa fusion.

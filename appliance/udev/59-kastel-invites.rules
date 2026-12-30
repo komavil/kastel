@@ -1,0 +1,3 @@
+# Disque d'une VM rattaché à chaud (server/kastel/hotadd.py, qui pose le fichier avant le rattachement) : udev ne sonde pas son contenu
+# (blkid tourne en root) ; ses liens /dev/disk/by-id viennent de son identifiant SCSI, pas de ce qu'il contient.
+ACTION!="remove", SUBSYSTEM=="block", KERNEL=="sd*", ATTRS{wwid}=="naa.*", TEST=="/run/kastel/invites/$attr{wwid}", ENV{UDEV_DISABLE_PERSISTENT_STORAGE_BLKID_FLAG}="1"

@@ -1,0 +1,116 @@
+{{- if not .Values.adresse }}
+{{- fail "adresse requise : adresse IP ou nom DNS de kastel vu par les navigateurs et vCenter (--set adresse=…)" }}
+{{- end }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "kastel.nom" . }}
+  labels:
+    {{- include "kastel.etiquettes" . | nindent 4 }}
+spec:
+  replicas: 1                      # une seule instance : base SQLite et tâches planifiées dans le processus
+  strategy:
+    type: Recreate                 # jamais deux pods sur le même volume (ReadWriteOnce)
+  selector:
+    matchLabels:
+      {{- include "kastel.selecteur" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "kastel.selecteur" . | nindent 8 }}
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      automountServiceAccountToken: false    # kastel n'appelle jamais l'API Kubernetes
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kastel
+          image: {{ include "kastel.image" . | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: TZ
+              value: {{ .Values.tz | quote }}
+            - name: KASTEL_ADRESSE
+              value: {{ .Values.adresse | quote }}
+            - name: KASTEL_NOMS
+              value: {{ join " " .Values.noms | quote }}
+            {{- if .Values.tlsSecret }}
+            - name: KASTEL_TLS_CERT
+              value: /run/kastel-tls/tls.crt
+            - name: KASTEL_TLS_KEY
+              value: /run/kastel-tls/tls.key
+            {{- end }}
+          ports:
+            - name: https
+              containerPort: 8443
+              protocol: TCP
+          # vie : le port répond. /health (503 : base illisible, tâche morte) retire le pod du service sans le tuer,
+          # sinon une sauvegarde en cours serait coupée
+          startupProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 5
+            failureThreshold: 36
+          livenessProbe:
+            tcpSocket: {port: https}
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet: {path: /health, port: https, scheme: HTTPS}
+            periodSeconds: 10
+            timeoutSeconds: 5
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            - name: donnees
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
+            {{- if .Values.tlsSecret }}
+            - name: tls
+              mountPath: /run/kastel-tls
+              readOnly: true
+            {{- end }}
+      volumes:
+        - name: donnees
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim:
+            claimName: {{ default (printf "%s-donnees" (include "kastel.nom" .)) .Values.persistence.existingClaim }}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}
+        - name: tmp
+          emptyDir:
+            sizeLimit: 256Mi
+        {{- if .Values.tlsSecret }}
+        - name: tls
+          secret:
+            secretName: {{ .Values.tlsSecret }}
+            defaultMode: 0440
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}

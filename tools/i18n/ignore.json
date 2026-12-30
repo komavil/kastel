@@ -1,0 +1,13 @@
+[
+ "Enter", "Escape",
+ "English", "Français",
+ "Kio", "Mio", "Gio", "Tio", "Pio",
+ "à l'instant",
+ "Private",
+ "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "Accept", "Tab",
+ "note note-",
+ "field-hint kc-ex",
+ ".modal-body input:not([type=checkbox]):not([type=radio]):not([disabled]), .modal-body select, .modal-body textarea, .wiz-main input:not([type=checkbox]):not([type=radio]):not([disabled])",
+ "kastel_*.appli.raw, kastel_*.appli-verity.raw, kastel_*.manifeste, kastel_*.manifeste.sig",
+ "Needs attention"
+]
