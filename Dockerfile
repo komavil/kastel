@@ -28,7 +28,7 @@ RUN RUSTFLAGS="--remap-path-prefix=/usr/local/cargo=/cargo --remap-path-prefix=/
  && install -m 644 target/x86_64-pc-windows-msvc/release/kastel-hv-agent.exe /kastel-hv-agent.exe
 
 # ---------------------------------------------------------------- plugin du vSphere Client (Angular)
-FROM --platform=$BUILDPLATFORM node:20-bookworm-slim@sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0 AS plugin
+FROM --platform=$BUILDPLATFORM node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS plugin
 WORKDIR /src/plugin
 COPY plugin/package.json plugin/package-lock.json /src/plugin/
 RUN npm ci --no-audit --no-fund
