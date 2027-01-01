@@ -13,7 +13,7 @@ import sqlite3
 import sys
 
 from ksocle.admin.acces import totp_nouveau
-from ksocle.admin.ctl import SANS_DESTINATION, reglages_illisibles
+from ksocle.admin.ctl import SANS_DESTINATION, attendu, reglages_illisibles
 from ksocle.admin.ctl import main as commune
 
 from . import __version__, administration, config, db
@@ -98,7 +98,7 @@ def main(argv=None):
             except (FileNotFoundError, NotADirectoryError):
                 # jamais créée ici : c'est au service de le faire
                 print('kastel n\'a pas encore démarré / kastel has not started yet', file=sys.stderr)
-                return SANS_DESTINATION if argv[0] == 'config-destination' else 1
+                return attendu(SANS_DESTINATION) if argv[0] == 'config-destination' else 1
             except (OSError, sqlite3.Error, ValueError) as e:
                 if argv[0] == 'config-destination':
                     return reglages_illisibles(e)
