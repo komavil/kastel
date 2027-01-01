@@ -252,7 +252,7 @@ SUID="$(find "$C/haut" -xdev -type f -perm /6000 2>/dev/null || true)"
 # code de l'appli importable avec les paquets de l'image, moteur lançable
 chroot "$R" /bin/sh -c 'd=$(mktemp -d) && cd / && KASTEL_VAR=$d KASTEL_ETC=$d KASTEL_NO_WORKERS=1 PYTHONPATH=/usr/lib/kastel python3 -P -s -B -c "import kastel, kastel.app, kastel.cli, kastel.reglages_socle; assert kastel.__version__ == \"'"$V"'\", kastel.__version__" && rm -rf "$d"' \
   || { echo "image : kastel $V non importable" >&2; exit 1; }
-chroot "$R" env -i PYTHONPATH=/usr/lib/kastel-socle:/usr/lib/kastel/kastel/_vendor python3 -B -P -s -c 'import kastel_socle, kastel_socle.configuration, ksocle; assert ksocle.integrite()["ok"], ksocle.integrite()' \
+chroot "$R" env -i PYTHONPATH=/usr/lib/kastel-socle:/usr/lib/kastel/kastel/_vendor python3 -B -P -s -c 'import kastel_socle, ksocle; from ksocle.appliance import moteur; import kastel_socle.configuration; assert ksocle.integrite()["ok"], ksocle.integrite()' \
   || { echo "image : kastel_socle non importable" >&2; exit 1; }
 chroot "$R" /usr/bin/kastel --version >/dev/null || { echo "image : moteur kastel non lançable" >&2; exit 1; }
 [ ! -e "$R/etc/iscsi/initiatorname.iscsi" ] || { echo "nom d'initiateur iSCSI dans l'image" >&2; exit 1; }
