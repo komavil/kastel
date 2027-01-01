@@ -67,6 +67,9 @@ for d in "$DSOCLE" ${PREC:+"$PREC"}; do
   sv="$(sed -n 's/^VERSION=//p' "$d/socle.env" | head -1 | tr -d '"')"
   [ "$(printf '%s\n' 0.0.2 "$sv" | sort -V | head -1)" = 0.0.2 ] || { echo "socle $sv ($d) : socle 0.0.2 au moins requis" >&2; exit 2; }
 done
+# architecture : celle du socle (amd64, ou arm64 pour Raspberry Pi : image USB seule)
+ARCH="$(sed -n 's/^ARCH=//p' "$DSOCLE/socle.env" | tr -d '"')"; ARCH="${ARCH:-amd64}"
+case "$ARCH" in amd64) SUFFIXE="" ;; arm64) SUFFIXE="-arm64" ;; *) echo "architecture du socle inconnue : $ARCH" >&2; exit 2 ;; esac
 [ -x "$SOCLE/construction/construire-couche.sh" ] || { echo "socle absent : $SOCLE" >&2; exit 1; }
 [ -s "$CLE" ] || { echo "clé publique absente : appliance/socle/kastel-publication.gpg (clé de publication à exporter, voir docs/systeme-immuable.md)" >&2; exit 1; }
 [ -s "$CLE_SOCLE" ] || { echo "clé publique du socle absente : appliance/socle/socle-publication.gpg" >&2; exit 1; }
@@ -102,7 +105,7 @@ if [ "$MODE" = livrables ]; then
   install -d "$OUT"
   "$SOCLE/construction/construire.sh" assembler --socle "$DSOCLE" --cle-socle "$CLE_SOCLE" --appli "$A" --sortie "$OUT" --formats "$FORMATS" \
     --ovf "$ICI/ovf.py" --disque-go 8 --donnees-go 20 --usb-go 16
-  mv "$OUT/kastel-$V.SHA256SUMS" "$OUT/SHA256SUMS"
+  mv "$OUT/kastel-$V$SUFFIXE.SHA256SUMS" "$OUT/SHA256SUMS"
   python3 -I "$ICI/../server/kastel/_vendor/ksocle/page_setup/generer.py" "$ICI/setup/setup.json" --version "$V" --sortie "$OUT/kastel-setup.html"
   (cd "$OUT" && sha256sum kastel-setup.html >> SHA256SUMS)
   if [ -n "$ESSAI" ]; then

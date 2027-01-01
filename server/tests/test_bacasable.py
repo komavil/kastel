@@ -27,7 +27,7 @@ def _sonder(tmp_path, image, corps):
     """Remplace la lecture par `corps`, dans le même bac à sable et avec les mêmes droits."""
     f = tmp_path / 'sonde.py'
     f.write_text(f'''
-import ctypes, errno, importlib.util, json, os, socket, sys
+import ctypes, encodings.idna, errno, importlib.util, json, os, socket, sys  # idna : lu avant que Python hors de /usr soit caché
 s = importlib.util.spec_from_file_location('b', {str(SOURCE)!r}); b = importlib.util.module_from_spec(s); s.loader.exec_module(b)
 def essai(f, *a):
     try: return f(*a) or 'permis'
