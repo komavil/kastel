@@ -54,8 +54,11 @@ def test_code_python_compile_dans_l_image():
 def test_reglages_de_l_image():
     t = lire('configurer-systeme.sh')
     setuid = re.search(r'for f in (.*?); do\n  chmod u-s', t).group(1).split()
-    assert set(setuid) == {'/usr/sbin/mount.nfs', '/usr/sbin/mount.cifs', '/usr/bin/ntfs-3g', '/usr/lib/openssh/ssh-keysign',
-                           '/usr/bin/ssh-agent'}
+    assert set(setuid) == {'/usr/sbin/mount.nfs', '/usr/sbin/mount.cifs', '/usr/bin/ntfs-3g'}
+    assert 'ssh-agent' not in t and 'ssh-keysign' not in t and 'update-alternatives --set mt ' in t      # fichiers du socle inchangés
+    for i in ('demarrage', 'accueil', 'nom', 'couleur'):
+        assert os.path.getsize(os.path.join(APPLIANCE, 'ecran', f'{i}.png')) > 0
+    assert '"$ICI/ecran/$i.png"' in lire('build-appli.sh')
     assert re.search(r'systemctl mask .*rpcbind\.service rpcbind\.socket', t) and 'rm -f /etc/iscsi/initiatorname.iscsi' in t
     assert 'sudoers' not in t
     assert 'LLMNR=no' in lire('build-appli.sh')

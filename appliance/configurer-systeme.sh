@@ -24,9 +24,11 @@ chmod 644 /etc/systemd/system/kastel*
 # aucun service à l'écoute hors 443 : client NFS 4 seulement (ni rpcbind ni statd)
 systemctl mask rpcbind.service rpcbind.socket rpc-statd.service rpc-statd-notify.service nfs-blkmap.service
 # kastel monte en root : aucun exécutable setuid ajouté (NoNewPrivileges les rendrait de toute façon sans effet)
-for f in /usr/sbin/mount.nfs /usr/sbin/mount.cifs /usr/bin/ntfs-3g /usr/lib/openssh/ssh-keysign /usr/bin/ssh-agent; do
+for f in /usr/sbin/mount.nfs /usr/sbin/mount.cifs /usr/bin/ntfs-3g; do
   chmod u-s,g-s "$f"
 done
+# la commande mt reste celle du socle : kastel appelle mt-st par son nom
+update-alternatives --set mt "$(update-alternatives --list mt | grep gnu)"
 # première carte : management ; la seconde (réseau de test isolé) reste sans adresse, pilotée par kastel ; ces deux
 # fichiers passent avant le DHCP par défaut du socle (90-socle-defaut) et sont réécrits au premier démarrage par adresse MAC
 echo kastel > /etc/hostname

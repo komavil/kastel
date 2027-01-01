@@ -227,6 +227,8 @@ install -m 0644 "$ICI/nftables.conf" "$R/etc/nftables.conf"
 # résolution de noms locale seulement : ni LLMNR ni mDNS (5355, 5353), absents du tableau des ports
 install -d "$R/etc/systemd/resolved.conf.d"
 printf '[Resolve]\nLLMNR=no\nMulticastDNS=no\n' > "$R/etc/systemd/resolved.conf.d/kastel.conf"
+# logo, nom et couleur de l'appli à l'écran de la machine (outils/ecran-appli.py du socle)
+for i in demarrage accueil nom couleur; do install -D -m 0644 "$ICI/ecran/$i.png" "$R/usr/share/plymouth/themes/socle/$i.png"; done
 install -m 0644 "$ICI/udev/59-kastel-invites.rules" "$R/usr/lib/udev/rules.d/59-kastel-invites.rules"
 sed "s/@VERSION@/$V/" "$ICI/socle/app.conf" > "$W/app.conf"
 install -m 0644 "$W/app.conf" "$R/usr/lib/socle-immuable/app.conf"

@@ -17,7 +17,7 @@ Matériel (commandes standard de Linux, jamais de pilote propre) :
   type » : 80h = WORM) par sg_read_attr de sg3_utils, sinon d'après le suffixe du code-barres (LV…LZ, LH = WORM).
 
 Format sur la bande (inspiré des étiquettes de volume de Bacula / Bareos, mais en tar POSIX pax pour être relu
-sans kastel : `mt -f /dev/nst0 asf N && tar -tvf /dev/nst0 -b <blocs>`) :
+sans kastel : `mt-st -f /dev/nst0 asf N && tar -tvf /dev/nst0 -b <blocs>`) :
 - fichier 0 : étiquette de la cartouche (tar d'un seul membre KASTEL-ETIQUETTE.json : format, code-barres,
   identifiant, date, WORM) ;
 - fichier N ≥ 1 : un point de sauvegarde, tar de « kastel-copie.json » (métadonnées du point, liste des fichiers),
@@ -324,7 +324,7 @@ class LecteurSt(Lecteur):
         self.nst, self.sg, self.bs = nst, sg, taille_bloc
 
     def _mt(self, *a, timeout=DELAI_CMD):
-        return _cmd(['mt', '-f', self.nst, *a], timeout)
+        return _cmd(['mt-st', '-f', self.nst, *a], timeout)
 
     def etat(self):
         return lire_mt(self._mt('status', timeout=60))
