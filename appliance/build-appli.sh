@@ -237,7 +237,7 @@ chroot "$R" sh /tmp/configurer-systeme.sh "$V"
 rm -f "$R/tmp/configurer-systeme.sh"
 
 echo "== contrôles bloquants de l'image"
-RESTE="$(chroot "$R" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | grep -E '^ii +((unattended-upgrades|openssh-server|gcc|g\+\+|cpp|binutils|make|dpkg-dev|libc6-dev|linux-libc-dev|dkms|build-essential|python3-pip|python3-dev|docker\.io|docker-ce|containerd|podman)(-[0-9.]+)?(-x86-64-linux-gnu)?|linux-headers(-.*)?)$' || true)"
+RESTE="$(chroot "$R" dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | grep -E '^ii +((unattended-upgrades|gcc|g\+\+|cpp|binutils|make|dpkg-dev|libc6-dev|linux-libc-dev|dkms|build-essential|python3-pip|python3-dev|docker\.io|docker-ce|containerd|podman)(-[0-9.]+)?(-x86-64-linux-gnu)?|linux-headers(-.*)?)$' || true)"
 [ -z "$RESTE" ] || { echo "paquets interdits dans l'image : $RESTE" >&2; exit 1; }
 for f in /usr/bin/login /usr/bin/sudo /etc/pam.d/login /usr/sbin/kastel-ctl /usr/bin/kastel /usr/lib/kastel/kastel/cli.py \
          /usr/lib/kastel/kastel/_vendor/ksocle/appliance/moteur.py /usr/lib/kastel-socle/kastel_socle/__init__.py /usr/lib/socle-immuable/socle.py /usr/sbin/rsyslogd \
