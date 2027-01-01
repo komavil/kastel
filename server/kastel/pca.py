@@ -41,6 +41,7 @@ from __future__ import annotations
 import contextlib
 import hashlib
 import json
+import logging
 import os
 import re
 import shlex
@@ -68,6 +69,7 @@ NOM_CLICHE = 'kastel-pca'
 NOM_TEST = 'kastel-pca-test'
 SOURCE_VERROU = 'kastel-pca'
 AGENT_DEFAUT = '/usr/lib/kastel/kastel/_vendor/repli/agent.py'
+log = logging.getLogger('kastel.pca')
 AGENT = re.compile(r'^/[A-Za-z0-9._/-]{1,200}/agent\.py$')
 HOTE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9.:-]{0,252}$')      # jamais « - » en tête (option ssh)
 UTILISATEUR = re.compile(r'^[a-z_][a-z0-9_-]{0,31}$')
@@ -717,6 +719,14 @@ def commande_agent(m: dict, verbe: str, dev: str) -> list[str]:
             '-l', m['username'], '--', m['host'], distant]
 
 
+def _dit(err: bytes) -> str:
+    """Dernière ligne dite par l'agent, pour l'écran ; le reste (trace Python) au journal."""
+    lignes = [x.strip() for x in err.decode(errors='replace').splitlines() if x.strip()]
+    if len(lignes) > 1:
+        log.warning('agent du mandataire : %s', ' | '.join(lignes)[-4000:])
+    return lignes[-1][:300] if lignes else ''
+
+
 class _Lecture(threading.Thread):
     """Sortie d'un processus lue en fond (jamais de blocage si l'agent écrit beaucoup sur stderr pendant le flux),
     gardée bornée (dernier Mio)."""
@@ -762,7 +772,7 @@ def _flux_vers_agent(m: dict, src_dev: str, dst_path: str, ext, zeros, ctx) -> d
     finally:
         os.close(fd)
     if p.returncode:
-        raise PcaError(f'agent du mandataire : {err.decode(errors="replace").strip()[-300:] or p.returncode}')
+        raise PcaError(f'agent du mandataire : {_dit(err) or p.returncode}')
     rep = json.loads(out.decode().strip().splitlines()[-1])
     return {'sha_src': res['sha256'], 'sha_dst': rep['sha256'], 'bytes': res['bytes']}
 
@@ -791,7 +801,7 @@ def _flux_depuis_agent(m: dict, src_path: str, dst_dev: str, ext, zeros, ctx) ->
     finally:
         os.close(fd)
     if p.returncode:
-        raise PcaError(f'agent du mandataire : {err.decode(errors="replace").strip()[-300:] or p.returncode}')
+        raise PcaError(f'agent du mandataire : {_dit(err) or p.returncode}')
     fin = json.loads(err.decode().strip().splitlines()[-1])
     return {'sha_src': fin['sha256'], 'sha_dst': res['sha256'], 'bytes': res['bytes']}
 

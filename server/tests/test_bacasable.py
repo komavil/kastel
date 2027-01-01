@@ -3,7 +3,6 @@ Essais réels sous un compte ordinaire : « unshare -Ur --map-auto » tient lieu
 test_lecteurs.py."""
 import json
 import os
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -40,7 +39,7 @@ sys.exit(b._lancer({I.UID}, [int(sys.argv[1])]))
 ''')
     fd = os.open(image, os.O_RDONLY)
     try:
-        r = subprocess.run([*I.RACINE, sys.executable, '-P', '-s', '-B', f, str(fd)], capture_output=True, text=True, timeout=60, pass_fds=[fd])
+        r = I.borne(*I.RACINE, sys.executable, '-P', '-s', '-B', f, fd, delai=60, text=True, pass_fds=[fd])
     finally:
         os.close(fd)
     assert r.returncode == 0, r.stderr

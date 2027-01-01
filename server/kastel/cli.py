@@ -9,10 +9,11 @@ import datetime
 import hashlib
 import ipaddress
 import os
+import sqlite3
 import sys
 
 from ksocle.admin.acces import totp_nouveau
-from ksocle.admin.ctl import SANS_DESTINATION
+from ksocle.admin.ctl import SANS_DESTINATION, reglages_illisibles
 from ksocle.admin.ctl import main as commune
 
 from . import __version__, administration, config, db
@@ -90,12 +91,18 @@ def main(argv=None):
         os.environ.pop('INVOCATION_ID', None)          # l'échec d'une commande n'est pas une erreur de démarrage
         # remise à zéro des réglages : une base absente n'a rien à effacer, une base illisible non plus (jamais migrée ici)
         sans_base = argv[0] in ('coupure', 'reglages-effacer')
-        if not sans_base and not os.path.isfile(config.DB):
-            # jamais créée ici : c'est au service de le faire
-            print('kastel n\'a pas encore démarré / kastel has not started yet', file=sys.stderr)
-            return SANS_DESTINATION if argv[0] == 'config-destination' else 1
         if not sans_base:
-            db.init()
+            try:
+                os.stat(config.DB)
+                db.init()
+            except (FileNotFoundError, NotADirectoryError):
+                # jamais créée ici : c'est au service de le faire
+                print('kastel n\'a pas encore démarré / kastel has not started yet', file=sys.stderr)
+                return SANS_DESTINATION if argv[0] == 'config-destination' else 1
+            except (OSError, sqlite3.Error, ValueError) as e:
+                if argv[0] == 'config-destination':
+                    return reglages_illisibles(e)
+                raise
         return commune(administration.appli(), argv, _destination)
     p = argparse.ArgumentParser(prog='kastel-ctl', description=f'kastel {__version__}',
                                 epilog='autres commandes : ' + ', '.join(COMMUNES[:2]))

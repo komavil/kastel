@@ -2,7 +2,7 @@
 # kastel — déploiement Docker Compose v2 (image publique ghcr.io/komavil/kastel, amd64 ; arm64 prêt).
 # Lancer : cp .env.exemple .env (remplir KASTEL_ADRESSE) ; docker compose up -d
 # Interface : https://<KASTEL_ADRESSE>:${KASTEL_PORT_HTTPS} (certificat autosigné créé au premier démarrage).
-# Premier accès : code d'enrôlement : docker compose exec kastel kastel-ctl enroll-code
+# Code de premier accès : docker compose exec kastel kastel-ctl enroll-code
 # Mise à jour : docker compose pull && docker compose up -d (ou bouton, service ksocle-maj activé : plus bas).
 # En conteneur : contrôleur, interface, API, Proxmox VE, Hyper-V, restauration vSphere ; PAS de sauvegarde vSphere
 # par hot-add, de montage des points ni de réseau de test isolé (appliance OVA) : README.md, « Docker and Kubernetes ».

@@ -63,7 +63,7 @@
         }, 'btn-primary', 'save'))));
   }
 
-  /* Restauration d'un .kbak sur une appliance neuve : la session ouverte par le code d'enrôlement suffit. */
+  /* Restauration d'un .kbak sur une appliance neuve : la session ouverte par le code de premier accès suffit. */
   function restaurer(zone, { session, retour }) {
     const z = etape(zone, 'Source : un fichier .kbak de ce poste, ou la destination des sauvegardes planifiées (NAS, serveur SFTP, export NFS du dépôt kastel).');
     const entetes = { 'X-Setup-Token': session };

@@ -300,7 +300,7 @@ Saisir le code à 6 chiffres de l'application d'authentification.	Enter the 6-di
 Code incorrect : vérifier l'heure du téléphone, puis réessayer.	Incorrect code: check the phone's clock, then try again.
 Trop d'échecs : réessayer dans 5 minutes.	Too many failed attempts: try again in 5 minutes.
 Le compte administrateur existe déjà.	The administrator account already exists.
-Session d'enrôlement expirée : recommencer.	Enrolment session expired: start again.
+Session de premier démarrage expirée : recommencer.	First-start session expired: start again.
 Identifiant : 3 à 32 caractères, minuscule en tête, puis minuscules, chiffres, « _ » ou « - ».	User name: 3 to 32 characters, lowercase letter first, then lowercase letters, digits, "_" or "-".
 Mot de passe : 12 caractères minimum.	Password: at least 12 characters.
 serveur invalide : {} (ldaps://dc01.exemple.lan:636)	invalid server: {} (ldaps://dc01.example.lan:636)

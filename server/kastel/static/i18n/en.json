@@ -2226,8 +2226,8 @@
 "Ses affectations de SLA et son inventaire sont oubliés ; les points déjà sauvegardés restent dans les dépôts.": "Its SLA assignments and inventory are forgotten; points already backed up stay in the repositories.",
 "Ses points perdent leur état « utilisable pour l'AD » et ne comptent plus dans l'âge du domaine ni dans le plan de reprise de forêt.": "Its points lose their \"usable for AD\" state and no longer count in the domain age nor in the forest recovery plan.",
 "Session": "Session",
-"Session d'enrôlement expirée : recommencer.": "Enrolment session expired: start again.",
 "Session de navigation fermée ou expirée : rouvrir le point.": "Browsing session closed or expired: open the point again.",
+"Session de premier démarrage expirée : recommencer.": "First-start session expired: start again.",
 "Sessions": "Sessions",
 "Sessions / alertes / audit": "Sessions / alerts / audit",
 "Sessions de navigation": "Browsing sessions",
@@ -2945,6 +2945,7 @@
 "cinq cartouches écartées de suite : voir l'état des cartouches": "five cartridges set aside in a row: check the state of the cartridges",
 "classe : hebdo, mensuel ou annuel": "class: hebdo, mensuel or annuel (weekly, monthly or yearly)",
 "classe GFS": "GFS class",
+"clavier : fr ou us": "keyboard: fr or us",
 "cliché VSS (FSRVP)": "VSS shadow copy (FSRVP)",
 "cliché VSS du serveur (FSRVP)": "server VSS shadow copy (FSRVP)",
 "cliché VSS supprimé": "VSS shadow copy deleted",
@@ -4094,6 +4095,7 @@
 "réglages de sauvegarde seulement": "backup settings only",
 "réinitialisation : disque de données absent, rien n'est effacé": "reset: data disk missing, nothing is erased",
 "réinitialisation : reglages ou donnees": "reset: reglages or donnees",
+"réinitialisation refusée : nom de la machine différent": "reset rejected: different machine name",
 "réinscriptible": "rewritable",
 "réinstallation": "reinstallation",
 "réinstallation possible seulement depuis le support d'installation (« Dépanner une machine installée »)": "reinstallation is only possible from the installation media (Repair an installed machine)",
@@ -5097,6 +5099,10 @@
 "image of another type: its content does not declare \"{1}\" (extension-release)"
 ],
 [
+"réinitialisation refusée : configuration illisible, donc non sauvegardée \\(([\\s\\S]*?)\\)",
+"reset rejected: configuration unreadable, so not backed up ({1})"
+],
+[
 "ATTENTION : ([\\s\\S]*?) non verrouillée dans vCenter \\(dérogation de l'administrateur\\)",
 "WARNING: {1} not locked in vCenter (administrator override)"
 ],
@@ -5789,6 +5795,10 @@
 "{1}: hash different from the signed hash — rejected"
 ],
 [
+"réinitialisation refusée : ([\\s\\S]*?) \\(menu de la console, root\\)",
+"reset rejected: {1} (console menu, root)"
+],
+[
 "UKI signée, plus un ajout de l'hyperviseur \\(SMBIOS\\) :(?: ([\\s\\S]*?))?",
 "signed UKI, plus an addition by the hypervisor (SMBIOS): {1}"
 ],
@@ -6115,6 +6125,10 @@
 [
 "archive incomplète, téléchargement interrompu :(?: ([\\s\\S]*?))?",
 "incomplete archive, download interrupted: {1}"
+],
+[
+"configuration illisible, donc non sauvegardée \\(([\\s\\S]*?)\\)",
+"configuration unreadable, so not backed up ({1})"
 ],
 [
 "retour à une configuration refusé par l'appli :(?: ([\\s\\S]*?))?",

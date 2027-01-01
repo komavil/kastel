@@ -16,3 +16,5 @@ First public version.
 - **Theme**: light or dark
 - **Languages**: English, French
 - **OVA, ISO, USB image or Docker**
+- **Restores** never interrupted by a requested restart
+- **Console**: short home screen, one language at a time

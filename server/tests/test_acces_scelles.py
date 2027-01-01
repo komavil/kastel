@@ -115,7 +115,7 @@ def enroler(c, code, nom='admin-exemple'):
 
 
 def code_affiche():
-    """Code d'enrôlement de la bannière de la console."""
+    """Code de premier accès de la bannière de la console."""
     return administration.secret('enroll-code')
 
 

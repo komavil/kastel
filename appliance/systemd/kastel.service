@@ -8,6 +8,8 @@ After=network-online.target kastel-premier.service kastel-socle.service kastel-c
 Wants=network-online.target kastel-socle.service kastel-coupure.service
 Requires=kastel-premier.service nftables.service
 OnFailure=kastel-echec.service
+# réinitialisation pas finie : jamais en service avec les anciens comptes
+ConditionPathExists=!/run/socle/conf/reinit.json
 
 [Service]
 Environment=KASTEL_VEX=/usr/share/kastel/vex.cdx.json:/usr/lib/socle-immuable/vex.cdx.json

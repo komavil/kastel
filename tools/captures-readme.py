@@ -120,8 +120,8 @@ PAGES = [
     ('immutable-dark-en', 'immuable', None, True), ('immutable-integrity-light-fr', 'immuable?t=integrite', None, True),
     ('about-light-fr', 'about', None, False),
 ]
-# noms donnés par l'utilisateur ; mention légale en anglais (« Logos »)
-SAISIES = ('invoice', 'Names and logos shown are trademarks')
+# noms donnés par l'utilisateur, nom de la bibliothèque ; mention légale en anglais (« Logos »)
+SAISIES = ('invoice', 'ksocle-immuable-app', 'Names and logos shown are trademarks')
 
 
 def main() -> int:
@@ -148,7 +148,7 @@ def main() -> int:
             page.route('**/api/v1/mounts/demo/ls?*', imm.repond(dossier_etc()))
             if route.startswith('immuable'):
                 maj = dict(ctx.request.get(url + '/api/v1/updates').json(), immutable=True)
-                page.route('**/api/v1/socle', imm.repond(imm.socle()))
+                imm.repondre(page, imm.socle(), langue)
                 page.route('**/api/v1/updates', imm.repond(maj))
             page.goto(url + '/#/' + route)
             page.wait_for_load_state('networkidle')

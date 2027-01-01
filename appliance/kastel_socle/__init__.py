@@ -60,6 +60,6 @@ declarer(
     nom='kastel', uid=0, unite_propre=True, depot='komavil/kastel', paquet='kastel', entree='app', module_ctl='kastel.cli',
     # 443 en direct : kastel sert aussi 443 aux hôtes Hyper-V et au vSphere Client
     port_https=443, sante='/health', coupure_garder=('/api/v1/hyperv/agent/',),
-    travaux=TRAVAUX, env=_env, format=_format, actions=('reglages_enregistrer', 'identite_ecrire'), op=_op,
+    travaux=TRAVAUX, intouchables=('restauration_appli', 'restauration', 'reprise'), env=_env, format=_format, actions=('reglages_enregistrer', 'identite_ecrire'), op=_op,
     occupe=_hook('occupe'), premier=_hook('premier'), deploiement=_hook('deploiement'),
     tables_reglages=('kastel.db:setting',))

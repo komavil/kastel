@@ -45,7 +45,7 @@ def lancer(commande: str, entree: dict | None = None, delai: int = DELAI_LIRE) -
     except subprocess.TimeoutExpired:
         raise RuntimeError(f'réglages de kastel : pas de réponse en {delai} s') from None
     if p.returncode:
-        raise RuntimeError('réglages de kastel : ' + ((p.stderr or '').strip()[-400:] or f'code {p.returncode}'))
+        raise RuntimeError(f'réglages de kastel : {m.raison(p)}')
     try:
         d = json.loads(p.stdout.strip().rsplit('\n', 1)[-1])
     except ValueError:

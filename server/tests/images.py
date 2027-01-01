@@ -1,8 +1,11 @@
 """Vraies images de disques pour les essais de lecture (lecteurs.py, bacasable.py) : écrites par les outils de chaque système de
 fichiers, sous un compte ordinaire, sans montage."""
+import contextlib
+import functools
 import json
 import os
 import shutil
+import signal
 import struct
 import subprocess
 import zlib
@@ -16,12 +19,32 @@ ACL = struct.pack('<I', 2) + b''.join(struct.pack('<HHI', t, p, i) for t, p, i i
     (1, 6, 0xFFFFFFFF), (2, 4, 1000), (4, 4, 0xFFFFFFFF), (8, 5, 1001), (16, 5, 0xFFFFFFFF), (32, 0, 0xFFFFFFFF)))
 
 
+def borne(*cmd, delai=120, input=None, **k):
+    """Commande bornée, tout son groupe arrêté ensuite : refusé (Docker), « unshare --map-auto » laisse un enfant qui garde la sortie
+    ouverte, et subprocess.run n'en revient jamais."""
+    with subprocess.Popen([str(x) for x in cmd], stdin=subprocess.DEVNULL if input is None else subprocess.PIPE, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, start_new_session=True, **k) as p:
+        try:
+            sortie, erreurs = p.communicate(input, timeout=delai)
+        finally:
+            with contextlib.suppress(ProcessLookupError):
+                os.killpg(p.pid, signal.SIGKILL)
+    return subprocess.CompletedProcess(cmd, p.returncode, sortie, erreurs)
+
+
+@functools.cache
+def espaces() -> bool:
+    """Espaces de noms permis ici : d'abord sans --map-auto, qui répond tout de suite."""
+    return (borne('unshare', '--map-root-user', '-m', 'true', delai=20).returncode == 0
+            and borne('unshare', '--map-root-user', '--map-auto', '-m', 'true', delai=20).returncode == 0)
+
+
 def outils(*noms) -> bool:
-    return all(shutil.which(x) for x in noms) and subprocess.run([*RACINE, 'true'], capture_output=True).returncode == 0
+    return all(shutil.which(x) for x in noms) and espaces()
 
 
 def lance(*a, **k):
-    r = subprocess.run([str(x) for x in a], capture_output=True, **k)
+    r = borne(*a, **k)
     assert r.returncode == 0, (a, r.stderr[-600:])
     return r
 

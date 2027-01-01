@@ -1,5 +1,5 @@
 """Accès administrateur (règle commune des appliances, 0.2.0) : propriétés OVF, compte de l'OVF avec ou sans double
-authentification, code d'enrôlement, connexion, ré-authentification, bannière de la console, reset-admin."""
+authentification, code de premier accès, connexion, ré-authentification, bannière de la console, reset-admin."""
 import importlib.util
 import os
 import re
@@ -20,7 +20,7 @@ def env(fresh_db, tmp_path, monkeypatch):
 
 
 def console(capsys, *args):
-    """Commande de la console ; rend le code d'enrôlement affiché."""
+    """Commande de la console ; rend le code de premier accès affiché."""
     assert cli.main(list(args)) == 0
     return re.search(r'[0-9A-F]{4}(?:-[0-9A-F]{4}){3}', capsys.readouterr().out)[0]
 
@@ -58,7 +58,7 @@ def test_ovf_proprietes_communes_et_traduction():
     assert any(m.text == 'Enable two-factor authentication (TOTP)' for m in en)
 
 
-# ------------------------------------------------------------------------------------------------ code d'enrôlement
+# ------------------------------------------------------------------------------------------------ code de premier accès
 def test_enrolement_sans_totp(env, capsys):
     c = console(capsys, 'enroll-code', '--new')
     assert enroler(env, c, 'adm.essai!').status_code in (400, 422)
@@ -97,3 +97,12 @@ def test_console_avant_le_premier_demarrage(tmp_path, monkeypatch, capsys):
     """La base est créée par le service, sous son verrou : jamais par une commande de la console."""
     monkeypatch.setattr(config, 'DB', str(tmp_path / 'absente.db'))
     assert cli.main(['enroll-code']) == 1 and not os.path.exists(config.DB) and 'démarré' in capsys.readouterr().err
+
+
+def test_config_destination_base_abimee(tmp_path, monkeypatch, capsys):
+    """65 : réglages illisibles ; 69 : jamais démarré."""
+    monkeypatch.setattr(config, 'DB', str(tmp_path / 'k.db'))
+    assert cli.main(['config-destination', 'lister']) == 69
+    (tmp_path / 'k.db').write_bytes(b'pas une base' * 900)
+    capsys.readouterr()
+    assert cli.main(['config-destination', 'lister']) == 65 and 'illisibles' in capsys.readouterr().err

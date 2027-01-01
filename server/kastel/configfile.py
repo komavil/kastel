@@ -1963,7 +1963,7 @@ def apply(cfg: KastelConfig, passphrase: str | None, actor: str, ip: str = '-') 
 
 def firstboot(text: str, passphrase: str | None, reprise: bool = False) -> dict:
     """Premier démarrage (kastel.reglages_socle deploiement) : fichier complet (admin + TOTP dans les secrets) → tout est appliqué, le code
-    d'enrôlement est supprimé, aucune question. `reprise` : application précédente interrompue ; les comptes déjà créés sont
+    de premier accès est supprimé, aucune question. `reprise` : application précédente interrompue ; les comptes déjà créés sont
     gardés tels quels (mot de passe changé, double authentification enrôlée depuis). Fichier incomplet : appliqué aussi, l'assistant reste ouvert."""
     cfg = load(text)
     sec = decrypt_secrets(cfg.secrets, passphrase)

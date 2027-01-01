@@ -1,6 +1,6 @@
 kastel {{ default .Chart.AppVersion .Values.image.tag }} : https://{{ .Values.adresse }}{{ if ne (int .Values.service.port) 443 }}:{{ .Values.service.port }}{{ end }}/
 
-Code d'enrôlement du premier accès :
+Code de premier accès :
   kubectl -n {{ .Release.Namespace }} exec deploy/{{ include "kastel.nom" . }} -- kastel-ctl enroll-code
 
 Mise à jour (données gardées dans le volume) :

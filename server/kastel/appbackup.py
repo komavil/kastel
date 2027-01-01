@@ -1436,7 +1436,7 @@ def api_restaurer(b: RestoreIn, request: Request, u: auth.User = ADMIN):
 
 
 # ---------------------------------------------------------------------------------------------- assistant
-# Appliance neuve (aucun administrateur) : restauration depuis l'assistant de premier démarrage. Le code d'enrôlement affiché
+# Appliance neuve (aucun administrateur) : restauration depuis l'assistant de premier démarrage. Le code de premier accès affiché
 # sur la console ouvre une session de l'assistant (POST /api/v1/setup/start), passée dans X-Setup-Token.
 setup_router = APIRouter(prefix='/api/v1/setup/appbackup', tags=['sauvegarde de l\'application'])
 

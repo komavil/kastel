@@ -2,12 +2,12 @@
 """Captures et contrôles au navigateur de la page Administration › Système immuable, sans appliance : état de liaison
 du disque de données (lié par l'UUID et le jeton, lié par l'UUID seul, pas encore lié, refusé au démarrage, plusieurs
 disques candidats) et alertes de la configuration signée (clé de signature absente, disque de données absent ou
-refusé, dernier enregistrement en échec), onglet Maintenance (mot de passe temporaire) ; thème clair et sombre,
+refusé, dernier enregistrement en échec), accès système ouvert ; thème clair et sombre,
 français et anglais.
 
 Serveur kastel lancé en local (127.0.0.1) sur la base simulée de tools/captures-reprise.py. Le navigateur reçoit, à la
-place de GET /api/v1/socle, des états inventés qui ont la forme exacte de la réponse de l'API (« socle etat » du socle
-commun + champs ajoutés par server/kastel/socle_api.py) : noms génériques, aucune machine réelle. Le texte d'erreur
+place de GET /api/v1/immuable, des états inventés qui ont la forme exacte de la réponse de l'API (« etat » du moteur root
+de ksocle.appliance) : noms génériques, aucune machine réelle. Le texte d'erreur
 de l'état « enregistrement en échec » contient du balisage : le contrôle vérifie qu'il est affiché comme du texte.
 
 Usage : python3 tools/captures-immuable.py [port]   (Python de l'environnement de test, Playwright installé)
@@ -50,8 +50,8 @@ def verifie(cond, msg):
 
 
 # ================================================================================================ états simulés
-def socle(donnees=None, config=None, enregistrement=None, maintenance=None):
-    """GET /api/v1/socle d'une appliance immuable saine (forme de « socle etat » + champs ajoutés par kastel)."""
+def socle(donnees=None, config=None, enregistrement=None, acces=None):
+    """GET /api/v1/immuable d'une appliance immuable saine (forme de « etat » du moteur root)."""
     d = {'partition': '/dev/sdb1', 'montee': True, 'fsck': 0, 'lie': UUID, 'jeton': True, 'refuse': None,
          'candidats': 1, 'taille': 500 * 2**30, 'libre': 312 * 2**30}
     d.update(donnees or {})
@@ -89,10 +89,9 @@ def socle(donnees=None, config=None, enregistrement=None, maintenance=None):
             {'controle': 'image en service', 'ok': True, 'detail': 'conforme à son arbre dm-verity'},
             {'controle': 'montage des données', 'ok': True, 'detail': 'options rw,nosuid,nodev,noexec,relatime'},
             {'controle': 'exécutables sur les données', 'ok': True, 'detail': 'aucun'}]},
-        'maintenance': maintenance or {'ouvert': False, 'dernier': None},
+        'acces': {'actif': True, 'mot_de_passe': True, 'ouvert': False, 'cles': [], **(acces or {})},
         'reglages': {'integrite': {'actif': True, 'intervalle_min': 60, 'redemarrage_auto': False},
-                     'nettoyage': {'actif': True, 'jour': 'Sun', 'heure': '03:30'},
-                     'maintenance': {'duree_max_min': 240}},
+                     'nettoyage': {'actif': True, 'jour': 'Sun', 'heure': '03:30'}},
         'ram': {'taille': 2 * 2**30, 'utilise': 73 * 2**20},
         'config': c,
         'enregistrement': enregistrement or {'ts': T - 900, 'erreur': None, 'n': c['n']},
@@ -102,6 +101,7 @@ def socle(donnees=None, config=None, enregistrement=None, maintenance=None):
 # texte d'erreur rendu par le socle (une ligne, déjà réduite) ; BALISE : même état avec du balisage dans le texte, qui
 # doit rester du texte à l'écran (contrôlé, sans capture)
 ERREUR = 'partition de configuration non inscriptible : [Errno 28] No space left on device'
+ERREUR_EN = 'configuration partition not writable: [Errno 28] No space left on device'
 BALISE = 'export refusé <b onclick="alert(1)">gras</b><img src=x onerror="alert(2)">'
 ECHEC = {'ts': T - 300, 'depuis': T - 2 * 3600, 'echecs': 9, 'erreur': ERREUR, 'derniere_version': 42}
 SANS_DISQUE = {'partition': None, 'montee': False, 'fsck': None, 'taille': None, 'libre': None}
@@ -127,8 +127,7 @@ ETATS = [
     ('plusieurs-candidats', socle(donnees=dict(SANS_DISQUE, jeton=False, candidats=2),
                                   config=dict(SANS_VERSION, indisponible=True),
                                   enregistrement={'ts': 0, 'erreur': None, 'n': None}), 'immuable',
-     [('plusieurs disques candidats', 'several candidate disks'),
-      ('Plusieurs disques de données candidats à ce démarrage (2).', 'Several candidate data disks at this boot (2).')],
+     [('2 disques candidats', '2 candidate disks')],
      [MODIFIEE]),
     ('cle-absente', socle(config=dict(SANS_VERSION, cle_absente=True, derniere_ecrite=None),
                           enregistrement={'ts': 0, 'erreur': None, 'n': None}), 'immuable',
@@ -145,16 +144,14 @@ ETATS = [
     ('enregistrement-echec', socle(config={'echec_enregistrement': ECHEC},
                                    enregistrement={'ts': T - 2 * 3600 - 300, 'erreur': ERREUR, 'n': 42}), 'immuable',
      [('Le dernier enregistrement de la configuration a échoué : ' + ERREUR,
-       'The last save of the configuration failed: configuration partition not writable: [Errno 28]'),
+       'The last save of the configuration failed: ' + ERREUR_EN),
       ('9 essai(s)', '9 attempt(s)'), ('en échec depuis le', 'failing since')], [MODIFIEE]),
     ('texte-brut', socle(config={'echec_enregistrement': dict(ECHEC, erreur=BALISE)}), 'immuable',
      [('Le dernier enregistrement de la configuration a échoué : ' + BALISE,
        'The last save of the configuration failed: ' + BALISE)], []),
-    ('signature-fausse', socle(config={'refusees': [43]}), 'immuable', [MODIFIEE], []),
-    ('maintenance', socle(), 'immuable?t=maintenance',
-     [('mot de passe temporaire, affiché une seule fois, valable jusqu\'à la fermeture',
-       'temporary password, shown only once, valid until maintenance is closed')],
-     [('usage unique', 'one-time')]),
+    ('signature-fausse', socle(config={'refusees': [43]}), 'immuable', [('refusée', 'rejected')], []),
+    ('acces-ouvert', socle(acces={'ouvert': True, 'ssh': True, 'permanent': False, 'fin': T + 3600, 'par': 'admin', 'reseaux': ['192.0.2.0/24']}),
+     'immuable', [('shell à la console et SSH', 'console shell and SSH'), ('192.0.2.0/24',) * 2, ('ouvert par admin', 'opened by admin')], []),
 ]
 
 
@@ -178,6 +175,30 @@ def repond(d):
     """Réponse JSON donnée à la place du serveur (Playwright appelle le gestionnaire avec la route et la requête)."""
     corps = json.dumps(d)
     return lambda route, _requete=None: route.fulfill(status=200, content_type='application/json', body=corps)
+
+
+def versions(etat):
+    """GET /api/v1/immuable/config : versions signées, refusées comprises."""
+    c = etat['config']
+    raison = 'cle_absente' if c['cle_absente'] else 'indisponible' if c['indisponible'] else 'signature'
+    bonnes = [] if c['n'] is None else range(c['n'], c['n'] - 3, -1)
+    l = [{'n': n, 'valide': n in bonnes, 'courante': n == c['n'], 'ts': T - (44 - n) * 86400, 'auteur': 'admin', 'motif': 'Gold',
+          'raison': '' if n in bonnes else raison} for n in sorted({*bonnes, *c['refusees']}, reverse=True)]
+    return {'versions': l}
+
+
+VOIE = {'attente': None, 'demarrage': 'complet', 'a_prouver': None, 'permises': ['complet'], 'reglages': {'services': True, 'soft_reboot': True, 'kexec': True},
+        'kexec_materiel': None, 'occupe': [], 'intouchables': [], 'bloques': [], 'pause': False, 'suivi': None, 'historique': [], 'boot_id': 'a', 'demarre_ts': T - 86400}
+CERTIFICAT = {'sujet': 'CN=kastel-01', 'emetteur': 'CN=kastel-01', 'autosigne': True, 'noms': ['kastel-01', '192.0.2.10'], 'fin': '2036-12-31 12:00:00',
+              'sha256': ':'.join(['5A', 'C1', '0E', '7F'] * 8)}
+
+
+def repondre(page, etat, langue='fr'):
+    """Réponses du moteur root, pour une page qui n'en a pas ; il traduit lui-même ses messages."""
+    if langue == 'en':
+        etat = json.loads(json.dumps(etat).replace(json.dumps(ERREUR), json.dumps(ERREUR_EN)))
+    for chemin, d in (('', etat), ('/voie', VOIE), ('/config', versions(etat)), ('/certificat', CERTIFICAT), ('/maj', {'etat': '', 'fichiers': []}), ('/acces', etat['acces'])):
+        page.route('**/api/v1/immuable' + chemin, repond(d))
 
 
 def main() -> int:
@@ -209,11 +230,11 @@ def main() -> int:
                     page.on('pageerror', lambda e, s=s: erreurs_js.append((s, str(e))))
                     page.on('dialog', lambda dlg, s=s: (erreurs_js.append((s, 'dialogue : ' + dlg.message)), dlg.dismiss()))
                     # état du socle répondu à la place du serveur ; menu : entrée « Système immuable » visible
-                    page.route('**/api/v1/socle', repond(etat))
+                    repondre(page, etat, lang)
                     page.route('**/api/v1/updates', repond(maj))
                     page.goto(url + '/#/' + route)
                     page.wait_for_load_state('networkidle')
-                    page.wait_for_selector('#main .imm-zone [role=tabpanel] .card')
+                    page.wait_for_selector('#im-zone .card')
                     page.wait_for_timeout(600)
                     if page.locator('.modal.fb-ask').count():
                         page.keyboard.press('Escape')
@@ -231,7 +252,7 @@ def main() -> int:
                     if nom == 'texte-brut':
                         ctx.close()
                         continue
-                    for d in ecran.defauts(page, lang):
+                    for d in ecran.defauts(page, lang, ('ksocle-immuable-app',)):
                         verifie(False, f'{s} : {d}')
                     page.evaluate('window.scrollTo(0, 0)')
                     page.screenshot(path=os.path.join(OUT, f'immuable-{nom}-{theme}-{lang}.png'), full_page=True)

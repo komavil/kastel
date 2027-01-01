@@ -35,6 +35,10 @@ def test_unites_fabriquees(tmp_path, capsys):
     assert 'UNITES="$(kastel-ctl unites /etc/systemd/system)"\nsystemctl enable $UNITES nftables.service' in c
 
 
+def test_restaurations_et_reprises_intouchables():
+    assert D.intouchables == ('restauration_appli', 'restauration', 'reprise') and all(D.travaux[n].duree for n in D.intouchables)
+
+
 def test_voies_sans_echange_a_chaud():
     c = app_conf()
     assert c['SOCLE_VOIES'] == 'soft-reboot kexec' and 'SOCLE_SERVICES' not in c and 'SOCLE_A_CHAUD' not in c
