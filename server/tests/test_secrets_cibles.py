@@ -136,7 +136,7 @@ def test_aucune_empreinte_ni_secret_sans_phrase(base, monkeypatch):
         'comptes': c.get('/api/v1/users').text, 'jetons': c.get('/api/v1/tokens').text,
         'réglages': c.get('/api/v1/settings').text, 'audit': c.get('/api/v1/audit').text}
     assert 'lecteur' in sorties['export'] and 'lecteur' in sorties['comptes']
-    interdits = ('JBSWY3DPEHPK3PXP', 'mdp-vcenter-exemple', 'secret-oidc-exemple', PW, j.rsplit('_', 1)[1])
+    interdits = ('JBSWY3DPEHPK3PXP', 'mdp-vcenter-exemple', 'secret-oidc-exemple', PW, j.split('_', 1)[1])
     for nom, texte in sorties.items():
         assert not re.search(r'scrypt\$|\b[0-9a-f]{32}\$', texte), nom
         assert not [x for x in interdits if x in texte], nom

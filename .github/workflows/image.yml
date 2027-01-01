@@ -29,6 +29,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install --require-hashes -r server/requirements-ci.txt
+      # Ubuntu 24.04 interdit les espaces de noms aux comptes ordinaires : les essais du bac à sable en ont besoin
+      - run: sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: cd server && python -m pytest -q tests
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable, 2026-12-28
         with:
