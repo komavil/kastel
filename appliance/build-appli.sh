@@ -24,6 +24,7 @@
 #         kastel-<v>.ova                    VM EFI : disque système 8 Gio + disque de données 20 Gio (à la demande)
 #         kastel-<v>-amd64.iso              installation EFI (serveur physique, Proxmox VE, Hyper-V, KVM, XCP-ng)
 #         kastel-<v>-usb-amd64.img.xz       appliance complète sur clé USB
+#         kastel-<v>-usb-arm64.img.xz       socle arm64 : ce seul livrable (Raspberry Pi), avec --formats usb
 #         SHA256SUMS(.gpg)
 # Entre les deux : paire (socle, appli) ajoutée à dist/appli-<v>/kastel.paires par
 # appliance/socle-immuable/outils/paires.py, puis signée ; refus des livrables sans elle.
@@ -188,6 +189,9 @@ fi
 for f in kastel-bin kastel/VERSION kastel/LICENSE kastel/agent/kastel-hv-agent.exe kastel/static/plugin/index.html; do
   [ -s "$E/$f" ] || { echo "étape incomplète : $f absent" >&2; exit 1; }
 done
+# moteur de l'architecture du socle (champ « machine » de l'en-tête ELF) : une étape de l'autre machine ne démarrerait pas
+case "$ARCH:$(od -An -tx1 -j18 -N1 "$E/kastel-bin" | tr -d ' ')" in amd64:3e|arm64:b7) ;;
+  *) echo "moteur compilé pour une autre architecture que $ARCH" >&2; exit 1 ;; esac
 echo "$COMMIT" > "$E/kastel/COMMIT"
 find "$E" -name __pycache__ -prune -exec rm -rf {} +
 chmod -R u=rwX,go=rX "$E"

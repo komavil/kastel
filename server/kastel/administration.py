@@ -123,10 +123,10 @@ class Administration(Socle):
         # routes de kastel qu'un jeton d'API appelait déjà ; celles qui sortent un secret demandent une preuve d'identité
         self.jetons_permis += [(None, '/api/v1/appbackup', False), (None, '/api/v1/config', False),
                                (None, '/api/v1/updates', False)]
-        # gestes passés dans l'administration commune : un jeton d'API reçoit la raison (403 auth.humain_requis)
+        # gestes de l'administration commune et de la machine : un jeton d'API reçoit la raison (403 auth.humain_requis)
         self.humains += [(('POST', 'PUT', 'PATCH', 'DELETE'), p, False) for p in (
             '/api/v1/users', '/api/v1/tokens', '/api/v1/settings/oidc', '/api/v1/settings/syslog', '/api/v1/alerts/email',
-            '/api/v1/alerts/level')]
+            '/api/v1/alerts/level', '/api/v1/immuable')]
         self.routes_kastel = []            # posées par kastel/app.py : le rôle exact est contrôlé par chaque route
         self.etapes_assistant(Assistant.communes(
             'reseau', 'heure', 'acces', 'oidc', 'sauvegarde', 'alertes', 'syslog', 'maj',
@@ -174,9 +174,8 @@ class Administration(Socle):
             self.journaux.syslog.configurer(self.journaux.cfg())
 
     def problemes(self) -> list[dict]:
-        """Alertes de kastel non acquittées (sauvegardes, dépôts, vCenter, agents…), au niveau minimal choisi et au-dessus, et celles du
-        système immuable (acquittées sur sa page)."""
-        from . import db, socle_kastel
+        """Alertes de kastel non acquittées (sauvegardes, dépôts, vCenter, agents…), au niveau minimal choisi et au-dessus."""
+        from . import db
         acquittes = [r['cle'].split('-', 1)[1] for r in self.stock.lire(
             "SELECT cle FROM socle_problemes WHERE code='alerte' AND acquitte IS NOT NULL")]
         for i in acquittes:
@@ -188,11 +187,6 @@ class Administration(Socle):
             n = NIVEAUX.get(a['level'], NIVEAUX['warning'])
             if n[0] >= mini:
                 out.append(self._probleme(a, n))
-        for a in socle_kastel.alertes():
-            n = NIVEAUX.get({'danger': 'error'}.get(a.get('niveau'), a.get('niveau')), NIVEAUX['warning'])
-            if n[0] >= mini:
-                out.append(self._probleme({'id': f'socle-{a["code"]}-{a.get("ts")}', 'kind': 'système immuable', 'target': '',
-                                           'message': f'{a.get("titre", "")} : {a.get("message", "")}', 'ts': a.get('ts')}, n))
         return out
 
     @staticmethod

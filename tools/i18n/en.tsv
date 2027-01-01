@@ -592,14 +592,8 @@ avertissements et erreurs	warnings and errors
 Adresse actuelle	Current address
 Adresse fixe	Static address
 Adresse/préfixe	Address/prefix
-Arrêt dans quelques secondes.	Shutting down in a few seconds.
-Certificat et chaîne (PEM)	Certificate and chain (PEM)
-Certificat importé : le service redémarre, recharger la page.	Certificate imported: the service restarts, reload the page.
-Certificat régénéré : le service redémarre, recharger la page.	Certificate regenerated: the service restarts, reload the page.
 Changer le réseau	Change the network
 Charge	Load
-Clé privée (PEM)	Private key (PEM)
-Clé privée (PEM, sans phrase de passe)	Private key (PEM, without passphrase)
 Commentaire	Comment
 Disponible	Available
 Domaine	Domain
@@ -610,32 +604,27 @@ Fuseau	Time zone
 Groupes	Groups
 Heure	Time
 Importer	Import
-Importer un certificat	Import a certificate
-L'interface et les sauvegardes planifiées sont indisponibles pendant le redémarrage.	The interface and scheduled backups are unavailable during the restart.
 La carte de management est reconfigurée tout de suite : si l'adresse change, rouvrir l'interface à la nouvelle adresse.	The management NIC is reconfigured immediately: if the address changes, reopen the interface at the new address.
-Machine, nom d'hôte, heure et NTP, réseau de management, certificat HTTPS et alimentation de l'appliance.	Machine, host name, time and NTP, management network, HTTPS certificate and power of the appliance.
+Machine, nom d'hôte, heure et NTP, réseau de management et certificat HTTPS de l'appliance.	Machine, host name, time and NTP, management network and HTTPS certificate of the appliance.
+Certificat : agents et plugin	Certificate: agents and plug-in
+Importer ou refaire le certificat, redémarrer ou éteindre : page Système immuable.	Import or recreate the certificate, restart or shut down: Immutable system page.
+Navigateurs, agents Hyper-V et plugin du vSphere Client gardent l'empreinte du certificat. Après l'avoir changé : enrôler de nouveau les agents, réenregistrer le plugin.	Browsers, Hyper-V agents and the vSphere Client plug-in keep the certificate fingerprint. After changing it: enrol the agents again, register the plug-in again.
 Mode	Mode
 Mémoire	Memory
 Noms	Names
 Notes de version	Release notes
 Passerelle	Gateway
-Plus aucune sauvegarde ne tourne tant que la VM n'est pas rallumée.	No backup runs until the VM is powered on again.
-Redémarrage dans quelques secondes.	Restarting in a few seconds.
 Redémarrer	Restart
-Redémarrer l'appliance	Restart the appliance
 Refusé pendant une session en cours (sauvegarde, restauration, test).	Refused while a session is running (backup, restore, test).
 Réglages de la machine	Machine settings
 Réglages de la machine enregistrés.	Machine settings saved.
 Réglages propres à kastel : reflet des SLA dans vCenter par étiquettes et adresse du code source.	kastel-specific settings: SLAs mirrored in vCenter as tags, and source code address.
-Régénérer l'autosigné	Regenerate self-signed
-Régénérer le certificat	Regenerate the certificate
 Réseau	Network
 Réseau enregistré.	Network saved.
 Serveurs	Servers
 Sujet	Subject
 Séparés par des virgules.	Comma-separated.
 Tester	Test
-Un nouveau certificat autosigné remplace le certificat actuel ; le navigateur et le plugin du vSphere Client devront accepter la nouvelle empreinte.	A new self-signed certificate replaces the current one; the browser and the vSphere Client plugin will have to accept the new fingerprint.
 Validité	Validity
 Version installée	Installed version
 arrêté	stopped
@@ -647,8 +636,6 @@ serveurs du DHCP	DHCP servers
 synchronisée	synchronised
 {l} libres sur {t}	{l} free of {t}
 Émetteur	Issuer
-Éteindre	Shut down
-Éteindre l'appliance	Shut down the appliance
 à jour ({v})	up to date ({v})
 Journaux	Logs
 Mises à jour	Updates
@@ -3317,7 +3304,6 @@ Sauvegarde des machines virtuelles vSphere, Proxmox VE et Hyper-V dans un dépô
 Serveur d'envoi et destinataires	Sending server and recipients
 action annulée	action cancelled
 Le fichier de sauvegarde contient tous les accès de l'appliance : confirmer le changement de destination ou de phrase de passe, l'arrêt de la sauvegarde ou la baisse du nombre de fichiers gardés.	The backup file contains every credential of the appliance: confirm the change of destination or passphrase, turning the backup off or keeping fewer files.
-Ce certificat identifie l'appliance auprès des navigateurs, des agents et du plugin.	This certificate identifies the appliance to browsers, agents and the plugin.
 Le serveur de temps décide des expirations et des rétentions.	The time server drives expirations and retentions.
 Le jeton d'enrôlement donne à un nouvel agent l'accès à l'appliance.	The enrolment token gives a new agent access to the appliance.
 Les administrateurs de ce vCenter pourront piloter kastel depuis le vSphere Client.	Administrators of this vCenter will be able to manage kastel from the vSphere Client.
@@ -3342,11 +3328,9 @@ Seule la première étape est installée. Rien ne change tout seul : après l'é
 Une sauvegarde, une restauration, un test, une bande ou une copie hors site en cours n'est jamais coupé : la mise en service attend. Les sessions en attente restent dans la file et partent après.	A running backup, restore, test, tape job or off-site copy is never cut: putting into service waits. Pending sessions stay in the queue and start afterwards.
 {nom} {de} → {vers}, puis mise en service	{nom} {de} → {vers}, then put into service
 Étape 1 : {i}. L'image est prise à la source choisie, sa signature et ses empreintes sont vérifiées, puis elle est écrite dans son emplacement libre. Rien ne change avant sa mise en service.	Step 1: {i}. The image is taken from the chosen source, its signature and checksums are verified, then it is written to its free slot. Nothing changes until it is put into service.
-Pendant un travail en cours (sauvegarde, restauration, test…), une seconde confirmation est demandée : il serait interrompu.	While work is in progress (backup, restore, test…), a second confirmation is asked for: that work would be interrupted.
 serveur injoignable :	server unreachable:
 journaux SQL	SQL logs
 ex. Europe/Paris, UTC	e.g. Europe/Paris, UTC
-Certificat (PEM)	Certificate (PEM)
 Ex. /srv/sauvegardes ; NFS 4 (port 2049/TCP).	E.g. /srv/backups; NFS 4 (port 2049/TCP).
 Empreinte (SHA-256)	Fingerprint (SHA-256)
 SLA / affectations	SLAs / assignments

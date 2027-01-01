@@ -96,8 +96,6 @@ OUVRANTS = [
     ('POST', '/api/v1/vcenters', {'host': 'vc.exemple.lab', 'username': 'x', 'password': 'x', 'thumbprint': FP}),
     ('PUT', '/api/v1/system/network', {'mode': 'dhcp', 'dns': ['192.0.2.66']}),
     ('PUT', '/api/v1/system/host', {'ntp': ['ntp.intrus.exemple']}),
-    ('PUT', '/api/v1/system/tls', {'certificate': 'x', 'key': 'x'}),
-    ('POST', '/api/v1/system/tls/selfsigned', {}),
     ('POST', '/api/v1/hyperv/enrolments', {}),
     ('POST', '/api/v1/proxmox/clusters', {'name': 'x', 'host': '192.0.2.1'}),
     ('PUT', '/api/v1/proxmox/clusters/p1', {'fingerprint': FP}),

@@ -83,7 +83,6 @@ def test_exceptions_une_par_une():
     ('POST', '/api/v1/appbackup/restore/apply', {'token': 'x' * 32, 'passphrase': VOLEUR}),
     ('POST', '/api/v1/repositories/r1/key', {}),
     ('POST', '/api/v1/points/20261220T000000Z/delete', {}),
-    ('POST', '/api/v1/system/power', {'action': 'poweroff'}),
     ('POST', '/api/v1/hyperv/agents/hva-1/delete', {}),
     ('POST', '/api/v1/reprise/plans/pl1/run', {'confirm': 'ERP'}),
     ('POST', '/api/v1/reprise/reip/journal/j-1/undo', {}),

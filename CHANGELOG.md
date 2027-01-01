@@ -12,6 +12,7 @@ First public version.
 - **Off-site copies**: S3, SFTP, LTO tape
 - **SQL Server** and **Active Directory**
 - **vSphere Client plugin**
+- **HTTPS certificate**: import your own
 - **Theme**: light or dark
 - **Languages**: English, French
 - **OVA, ISO, USB image or Docker**

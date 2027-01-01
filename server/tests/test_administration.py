@@ -144,7 +144,7 @@ def test_liste_des_alertes_lue_par_un_jeton(env):
 
 
 # ------------------------------------------------------------------------------------------------ système
-def test_systeme_machine_reseau_certificat(env, tmp_path, monkeypatch):
+def test_systeme_machine_et_reseau(env, monkeypatch):
     demandes = []
     monkeypatch.setattr(systeme.socle_kastel, 'identite_ecrire', lambda modif, auteur: demandes.append(modif) or True)
     s = env.get('/api/v1/system').json()
@@ -159,25 +159,6 @@ def test_systeme_machine_reseau_certificat(env, tmp_path, monkeypatch):
     assert env.put('/api/v1/system/network', json={'totp': PW, 'mode': 'static', 'address': '192.0.2.20/24',
                                                    'gateway': '192.0.2.254', 'dns': ['192.0.2.1']}).status_code == 200
     assert (demandes[-1]['adresse'], demandes[-1]['passerelle'], demandes[-1]['dns']) == ('192.0.2.20/24', '192.0.2.254', ['192.0.2.1'])
-    # certificat : régénération puis import d'une paire valide ; clé qui ne correspond pas refusée
-    monkeypatch.setattr(config, 'TLS_CERT', str(tmp_path / 'tls.crt'))
-    monkeypatch.setattr(config, 'TLS_KEY', str(tmp_path / 'tls.key'))
-    c = env.post('/api/v1/system/tls/selfsigned', json={'totp': PW}).json()['certificate']
-    assert c['self_signed'] is True and re.fullmatch(r'([0-9A-F]{2}:){31}[0-9A-F]{2}', c['sha256'])
-    crt, key = open(config.TLS_CERT).read(), open(config.TLS_KEY).read()
-    assert env.put('/api/v1/system/tls', json={'totp': PW, 'certificate': crt, 'key': key}).status_code == 200
-    from cryptography.hazmat.primitives import serialization
-    from cryptography.hazmat.primitives.asymmetric import ec
-    autre = ec.generate_private_key(ec.SECP256R1()).private_bytes(
-        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption()).decode()
-    assert env.put('/api/v1/system/tls', json={'totp': PW, 'certificate': crt, 'key': autre}).status_code == 400
-    assert env.get('/api/v1/system/tls').json()['sha256'] == c['sha256']
-
-
-def test_alimentation_reauth_et_sessions(env):
-    assert env.post('/api/v1/system/power', json={'action': 'reboot', 'totp': 'faux'}).status_code == 401
-    assert env.post('/api/v1/system/power', json={'action': 'formater', 'totp': PW}).status_code == 400
-    assert env.post('/api/v1/system/power', json={'action': 'reboot', 'totp': PW}).json() == {'ok': True, 'action': 'reboot'}
 
 
 # ------------------------------------------------------------------------------------------------ journaux, MAJ

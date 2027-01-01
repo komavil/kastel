@@ -83,25 +83,13 @@ def _boucle() -> None:
             time.sleep(60)
 
 
-def a_l_essai() -> bool:
-    """Image démarrée (socle ou kastel) pas encore validée par le contrôle de santé."""
-    try:
-        e = appeler('etat') or {}
-    except RuntimeError:                                 # moteur muet : la file part
-        return False
-    appli = next((i for i in (e.get('deux_images') or {}).get('images') or [] if i.get('couche') == 'appli'), {})
-    essai = appli.get('essai') or {}
-    return bool(e.get('essai')) or (bool(essai) and essai.get('version') == appli.get('version') and appli.get('origine') != 'chaud')
-
-
 def demarrer() -> None:
     if not actif():
         return
-    from . import sante, travaux
+    from . import sante
     t = threading.Thread(target=_boucle, daemon=True, name='kastel-socle-config')
     t.start()
     sante.fils.append(t)
-    travaux.attendre_validation(a_l_essai)
 
 
 # ============================================================================================== nom, réseau et heure de la machine
@@ -125,18 +113,6 @@ def identite_ecrire(modif: dict, auteur: str) -> bool:
         return False
     appeler('identite_ecrire', identite=modif, auteur=auteur)
     return True
-
-
-def alertes() -> list[dict]:
-    """Alertes du système immuable, pour la page Alertes et l'e-mail."""
-    if not actif():
-        return []
-    try:
-        d = appeler('alertes') or {}
-    except RuntimeError as e:
-        return [{'code': 'moteur', 'niveau': 'danger', 'ts': 0, 'titre': 'Moteur du système immuable muet',
-                 'titre_en': 'Immutable system engine not answering', 'message': str(e)[:300]}]
-    return [{'code': c, **a} for c, a in d.items()]
 
 
 def commande_redemarrage() -> list[str]:

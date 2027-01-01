@@ -6,6 +6,7 @@ import os
 import types
 
 import pytest
+from fastapi import HTTPException
 
 from compte import PW, compte, entrer, jeton, navigateur, par_jeton
 from kastel import administration, config, db, reglages_socle, socle_kastel as sk, systeme
@@ -81,29 +82,38 @@ def test_identite_par_le_moteur(client, socle):
 
 def test_hors_appliance_la_machine_est_celle_de_l_hote(fresh_db, monkeypatch):
     monkeypatch.setattr(config, 'SIMULATION', True)
-    assert not sk.actif() and sk.enregistrer() and sk.identite() is None and sk.alertes() == []
+    assert not sk.actif() and sk.enregistrer() and sk.identite() is None
     with pytest.raises(systeme.HTTPException) as e:
         systeme.poser_machine('autre', None, None, 'essai')
     assert e.value.status_code == 409
 
 
-def test_alertes_du_systeme_dans_celles_de_kastel(client, socle):
-    socle.reponses['alertes'] = {'integrite': {'niveau': 'danger', 'ts': 5, 'titre': 'Intégrité', 'message': 'bloc abîmé'}}
-    p = [x for x in administration.service().problemes() if 'bloc abîmé' in json.dumps(x, ensure_ascii=False)]
-    assert len(p) == 1 and p[0]['niveau'] == 'error'
-    socle.erreur = 'socket fermé'
-    assert any('socket fermé' in json.dumps(x, ensure_ascii=False) for x in administration.service().problemes())
+def test_alertes_du_systeme_dans_celles_de_kastel(client, monkeypatch):
+    """Ajoutées par ksocle à la page Alertes et à l'e-mail, une seule fois ; moteur muet deux fois de suite : signalé."""
+    al, m = administration.service().alertes, administration.service().moteur
+    reponses = {'integrite': {'niveau': 'danger', 'ts': 5, 'titre': 'Intégrité', 'message': 'bloc abîmé'}}
+    monkeypatch.setattr(m, 'chemin', '/nulle/part')
+    monkeypatch.setattr(m, 'appeler', lambda a, **k: reponses)
+    al.tour()
+    p = [x for x in al.problemes() if 'bloc abîmé' in json.dumps(x, ensure_ascii=False)]
+    assert len(p) == 1 and p[0]['niveau'] == 'crit'
+
+    def muet(a, **k):
+        raise HTTPException(503, 'muet')
+    monkeypatch.setattr(m, 'appeler', muet)
+    al.tour()
+    al.tour()
+    assert {'immuable', 'immuable.moteur'} <= {x['code'] for x in al.problemes()}
 
 
-@pytest.mark.parametrize('etat, attendu', [
-    ({}, False), ({'essai': True}, True),
-    ({'deux_images': {'images': [{'couche': 'appli', 'version': '1.0.0', 'essai': None}]}}, False),
-    ({'deux_images': {'images': [{'couche': 'appli', 'version': '1.0.0', 'essai': {'version': '1.0.0'}}]}}, True),
-    ({'deux_images': {'images': [{'couche': 'appli', 'version': '1.0.0', 'essai': {'version': '1.1.0'}}]}}, False),
-    ({'deux_images': {'images': [{'couche': 'appli', 'version': '1.0.0', 'essai': {'version': '1.0.0'}, 'origine': 'chaud'}]}}, False)])
-def test_image_a_l_essai(socle, etat, attendu):
-    socle.reponses['etat'] = etat
-    assert sk.a_l_essai() is attendu
+def test_certificat_et_extinction_reserves_a_une_personne(client):
+    """Page commune : nom de la machine et mot de passe de l'appliance, jamais un jeton d'API."""
+    for u in ('certificat', 'certificat/autosigne', 'eteindre'):
+        r = par_jeton(jeton('automate', 'admin')).post(f'/api/v1/immuable/{u}', json={})
+        assert r.status_code in (401, 403), (u, r.text)
+        assert navigateur().post(f'/api/v1/immuable/{u}', json={}).status_code == 401, u
+    for u in ('/api/v1/system/tls', '/api/v1/system/power'):
+        assert client.post(u, json={}).status_code in (404, 405), u
 
 
 def test_page_du_systeme_reservee_aux_administrateurs(client, fresh_db):

@@ -311,9 +311,6 @@ préfixe manquant (ex. 192.0.2.20/24)	missing prefix (e.g. 192.0.2.20/24)
 adresse invalide : {}	invalid address: {}
 domaine invalide	invalid domain
 certificat ou clé illisible (PEM attendu, clé sans phrase de passe) : {}	unreadable certificate or key (PEM expected, key without passphrase): {}
-la clé privée ne correspond pas au certificat	the private key does not match the certificate
-certificat expiré	certificate expired
-action : reboot ou poweroff	action: reboot or poweroff
 sessions en cours : arrêt refusé	sessions running: shutdown refused
 releases injoignables : {}	releases unreachable: {}
 VSS : partages SMB d'un serveur Windows seulement	VSS: SMB shares of a Windows server only

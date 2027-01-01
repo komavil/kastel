@@ -4,8 +4,9 @@
 mise à jour et le redémarrage « nettoyage » attendent leur fin (ksocle.appliance.voie) : aucun des deux ne coupe un travail vivant,
 même s'il dure des jours. Ces fichiers n'autorisent et n'interdisent rien d'autre ; dossier vidé au démarrage du service.
 
-Dans l'autre sens, une pause (KASTEL_PAUSE, posée par le moteur root) précède chaque bascule : les sessions en attente restent
-dans la file et partent après, le planificateur ne lance rien. La pause expire seule. Hors appliance : sans effet."""
+Dans l'autre sens, une pause posée par le moteur root (ksocle.appliance.travaux) précède chaque bascule et dure tant que l'image démarrée
+est à l'essai : les sessions en attente restent dans la file et partent après, le planificateur ne lance rien. Elle expire seule. Hors
+appliance : sans effet."""
 from __future__ import annotations
 
 import contextlib
@@ -20,6 +21,7 @@ import time
 
 from fastapi import Depends
 from fastapi.responses import FileResponse
+from ksocle.appliance import travaux as socle
 
 from . import config
 
@@ -59,22 +61,15 @@ TRAVAUX = {'sauvegarde': ('sauvegarde en cours', 'backup in progress', 8 * H),
            'envoi': ('envoi d\'un fichier en cours', 'file upload in progress', H),
            'controle': ('contrôle d\'un dépôt en cours', 'repository check in progress', 8 * H),
            'operation': ('réglage ou création en cours', 'setting or creation in progress', H)}
-INTOUCHABLE = 'restauration_appli'       # jamais interrompue, même par un arrêt confirmé
 EPHEMERE = ('restauration demandée, en attente dans la file', 'requested restore waiting in the queue')
 EPHEMERE_MAX = 24 * H                    # demande restée en file depuis plus longtemps : n'est plus attendue
-A_CONFIRMER = 'ce geste l\'interromprait (à confirmer)'
-RETENUE_MAX = 300                        # entre l'accord d'un arrêt et l'arrêt
-ESSAI_MAX, ESSAI_PAS = 1200, 5           # plus que le contrôle de santé du socle (900 s)
 ANGLAIS = {**{fr: en for fr, en, _ in TRAVAUX.values()}, **dict([EPHEMERE]),
            MESSAGE: 'an update is being put into service or a restart is in progress: try again in a few minutes',
-           ' : ' + A_CONFIRMER: ': this action would interrupt it (to be confirmed)',
            ' : attendre la fin': ': wait for it to finish',
-           ' : le certificat relance le service, attendre la fin': ': the certificate restarts the service, wait for it to finish',
            ' : la restauration relance le service, attendre la fin': ': the restore restarts the service, wait for it to finish'}
 _dossier: str | None = None
 _numeros = itertools.count(1)
 _ici = threading.local()              # travail du fil en cours
-_retenue = [0.0]                      # file suspendue par ce processus jusqu'à cette heure (horloge)
 
 
 class EnPause(RuntimeError):
@@ -85,11 +80,10 @@ class EnPause(RuntimeError):
 
 
 class Occupe(RuntimeError):
-    """Des travaux vivants interdisent l'arrêt demandé (HTTP 409). `a_confirmer` : permis après une seconde confirmation explicite."""
+    """Des travaux vivants interdisent l'arrêt demandé (HTTP 409)."""
 
-    def __init__(self, ici: list[str], suite: str, a_confirmer: bool = False):
+    def __init__(self, ici: list[str], suite: str):
         super().__init__(f'{", ".join(ici)} : {suite}')
-        self.a_confirmer = a_confirmer
 
 
 def en_anglais(t: str) -> str:
@@ -113,23 +107,24 @@ def demarrer() -> None:
     if os.path.islink(d) or os.path.isfile(d):
         os.unlink(d)
     shutil.rmtree(d, ignore_errors=True)
-    _retenue[0] = 0.0
+    socle.surveiller('kastel')
     noter_pause()
 
 
 # ============================================================================================== pause
-def pause() -> dict | None:
-    """Pause posée par le moteur root de l'appliance, ni levée ni expirée. Hors appliance : aucune."""
-    try:
-        with open(os.environ.get('KASTEL_PAUSE') or os.devnull, encoding='utf-8') as f:
-            d = json.loads(f.read(4096))
-        return d if horloge() < float(d['fin']) else None
-    except (OSError, ValueError, KeyError, TypeError):
-        return None
+en_pause = socle.en_pause
 
 
-def en_pause() -> bool:
-    return horloge() < _retenue[0] or pause() is not None
+def _debut() -> float:
+    """Début de la pause en cours (horloge) : maintenant s'il est illisible."""
+    p = os.environ.get('KASTEL_PAUSE') or os.devnull
+    debuts = []
+    for f in (p, os.path.join(os.path.dirname(p), 'essai.json')):
+        with contextlib.suppress(OSError, ValueError, KeyError, TypeError), open(f, encoding='utf-8') as x:
+            d = json.loads(x.read(4096))
+            if horloge() < float(d['fin']):
+                debuts.append(float(d['debut']))
+    return min(debuts, default=horloge())
 
 
 def fichier_pauses() -> str:
@@ -149,12 +144,12 @@ def pauses() -> list[list]:
 def noter_pause() -> None:
     """Pauses gardées sur le disque de données : leur durée n'est pas comptée comme un retard de sauvegarde. Relevé au démarrage et
     par le planificateur, puisque la pause est posée par un autre processus."""
-    l, t, p = pauses(), time.time(), pause()
+    l, t, p = pauses(), time.time(), en_pause()
     ouverte = bool(l) and l[-1][1] is None
     if bool(p) == ouverte:
         return
     if p:
-        l.append([t - max(0.0, horloge() - float(p.get('debut') or horloge())), None])
+        l.append([t - max(0.0, horloge() - _debut()), None])
     else:
         l[-1][1] = max(l[-1][0], min(t, l[-1][0] + PAUSE_MAX))
     try:
@@ -211,47 +206,11 @@ def vivants() -> list[str]:
     return [x for x in (*(v[0] for v in TRAVAUX.values()), EPHEMERE[0]) if x in ici]
 
 
-def libre(suite: str = 'attendre la fin', confirmable: bool = False, forcer: bool = False, sauf: str = '') -> None:
-    """Lève Occupe si un travail est en cours. `confirmable` : le refus propose une seconde confirmation ; `forcer` : elle est donnée,
-    seule la restauration de kastel refuse encore."""
+def libre(suite: str = 'attendre la fin', sauf: str = '') -> None:
+    """Lève Occupe si un travail est en cours."""
     ici = [x for x in vivants() if x != (TRAVAUX[sauf][0] if sauf else None)]
-    if confirmable and TRAVAUX[INTOUCHABLE][0] in ici:
-        raise Occupe([TRAVAUX[INTOUCHABLE][0]], 'attendre la fin')
-    if ici and not forcer:
-        raise Occupe(ici, suite, confirmable)
-
-
-def suspendre(suite: str = 'attendre la fin', confirmable: bool = False, forcer: bool = False, sauf: str = '') -> None:
-    """Avant un arrêt : file suspendue, PUIS contrôle des travaux ; reprise s'il y en a. Rien ne démarre donc entre l'accord et
-    l'arrêt. L'appelant rend la file (`reprendre`) si l'arrêt n'a pas lieu ; sinon la suspension disparaît avec le service."""
-    if en_pause():
-        raise EnPause()
-    _retenue[0] = horloge() + RETENUE_MAX
-    try:
-        libre(suite, confirmable, forcer, sauf)
-    except BaseException:
-        reprendre()
-        raise
-
-
-def reprendre() -> None:
-    _retenue[0] = 0.0
-
-
-def attendre_validation(a_l_essai) -> None:
-    """Image démarrée pas encore validée par le contrôle de santé : elle peut être abandonnée, la file ne part pas dessus. Suspendue
-    jusqu'à la validation, ESSAI_MAX au plus."""
-    if not a_l_essai():
-        return
-    fin = horloge() + ESSAI_MAX
-    _retenue[0] = fin
-
-    def suivre():
-        while horloge() < fin and a_l_essai():
-            time.sleep(ESSAI_PAS)
-        if _retenue[0] == fin:                       # pas la suspension d'un arrêt demandé entre-temps
-            reprendre()
-    threading.Thread(target=suivre, name='kastel-essai', daemon=True).start()
+    if ici:
+        raise Occupe(ici, suite)
 
 
 # ============================================================================================== travaux

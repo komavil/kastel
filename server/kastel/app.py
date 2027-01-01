@@ -58,8 +58,8 @@ async def en_pause(request: Request, e: travaux.EnPause):
 
 @api.exception_handler(travaux.Occupe)
 async def refuse(request: Request, e: travaux.Occupe):
-    """Arrêt refusé, avec la raison (travaux en cours tous nommés) ; a_confirmer : l'écran propose une seconde confirmation."""
-    return JSONResponse({'detail': _message(request, e), 'a_confirmer': e.a_confirmer}, status_code=409)
+    """Arrêt refusé, avec la raison (travaux en cours tous nommés)."""
+    return JSONResponse({'detail': _message(request, e)}, status_code=409)
 
 
 @api.exception_handler(RuntimeError)
@@ -1074,22 +1074,6 @@ class NetworkIn(BaseModel):
     totp: str | None = Field(None, max_length=200)
 
 
-class TlsIn(BaseModel):
-    certificate: str = Field(max_length=100000)
-    key: str = Field(max_length=20000)
-    totp: str | None = Field(None, max_length=200)
-
-
-class PreuveIn(BaseModel):
-    totp: str | None = Field(None, max_length=200)
-
-
-class PowerIn(BaseModel):
-    action: str
-    totp: str | None = None
-    forcer: bool = False                 # seconde confirmation : les travaux en cours sont interrompus
-
-
 @api.put('/api/v1/system/host')
 def system_host(b: HostIn, u: auth.User = ADMIN):
     """Le serveur de temps décide de l'heure, donc des expirations et des rétentions : preuve d'identité."""
@@ -1109,29 +1093,6 @@ def system_network(b: NetworkIn, u: auth.User = ADMIN):
 def system_tls(_: auth.User = READER):
     from . import systeme
     return systeme.certificat()
-
-
-@api.put('/api/v1/system/tls')
-def system_tls_set(b: TlsIn, u: auth.User = ADMIN):
-    from . import systeme
-    auth.require_reauth(u, b.totp)
-    return systeme.importer_certificat(b.certificate, b.key, u.name)
-
-
-@api.post('/api/v1/system/tls/selfsigned')
-def system_tls_selfsigned(b: PreuveIn | None = None, u: auth.User = ADMIN):
-    from . import systeme
-    auth.require_reauth(u, b.totp if b else None)
-    return systeme.regenerer_certificat(u.name)
-
-
-@api.post('/api/v1/system/power')
-def system_power(b: PowerIn, u: auth.User = ADMIN):
-    from . import systeme
-    if b.action in ('reboot', 'poweroff') and not travaux.en_pause():      # dit avant d'user la preuve, revérifié après
-        travaux.libre(travaux.A_CONFIRMER, confirmable=True, forcer=b.forcer)
-    auth.require_reauth(u, b.totp)
-    return systeme.alimentation(b.action, u.name, b.forcer)
 
 
 # ============================================================================================== mises à jour

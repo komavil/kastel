@@ -18,8 +18,8 @@ from pathlib import Path
 
 import pytest
 
-from kastel import (__version__, administration, app as appli, appbackup, config, db, engine, jobs, mounts, pca, reprise, sante,
-                    scheduler, socle_kastel as sk, systeme, travaux as tv)
+from kastel import (__version__, app as appli, appbackup, config, db, engine, jobs, mounts, pca, reprise, sante,
+                    scheduler, socle_kastel as sk, travaux as tv)
 
 RACINE = Path(__file__).resolve().parents[2]
 H = 3600
@@ -52,7 +52,7 @@ def ici(fresh_db, tmp_path, monkeypatch):
     os.makedirs(config.VAR)
     x = Ici(Path(config.VAR))
     monkeypatch.setenv('KASTEL_PAUSE', str(x.fichier))
-    monkeypatch.setattr(tv, 'horloge', lambda: x.t)
+    monkeypatch.setattr(tv.time, 'clock_gettime', lambda h: x.t)          # celle de ksocle aussi
     monkeypatch.setattr(tv, '_dossier', None)
     monkeypatch.setattr(jobs, '_running', set())
     monkeypatch.setattr(jobs, '_a_clore', {})
@@ -139,22 +139,19 @@ def test_pause_jamais_comptee_en_retard(ici, monkeypatch):
     assert etat() == 'warn' and etat(pause_s=0.5 * H) == 'ok'
 
 
-def test_file_en_pause_tant_que_l_image_est_a_l_essai(ici, genre, monkeypatch):
+def test_file_en_pause_tant_que_l_image_est_a_l_essai(ici, genre):
+    """essai.json, posé par le moteur root à côté de la pause : rien ne part, temps non compté en retard ; il expire seul."""
     genre(lambda ctx: None)
-    essai, fils = [True], []
-    monkeypatch.setattr(tv.threading, 'Thread', lambda target, **k: types.SimpleNamespace(start=lambda: fils.append(target)))
-    vrai = tv.time
-    monkeypatch.setattr(tv, 'time', types.SimpleNamespace(time=vrai.time, monotonic=vrai.monotonic, sleep=lambda s: (ici.passe(s), essai.__setitem__(0, ici.t < 1_000_060))))
-    jobs.submit('sauvegarde', 'vm-1', 'vm-1', 'planificateur')
-    tv.attendre_validation(lambda: essai[0])
-    assert jobs._pick() is None and len(fils) == 1
-    fils[0]()
-    assert 1_000_060 <= ici.t <= 1_000_070 and not tv.en_pause()
-    tv.time.sleep = ici.passe
-    tv.attendre_validation(lambda: True)
-    fin = ici.t + tv.ESSAI_MAX
-    fils[-1]()                                                     # jamais validée : la file repart
-    assert fin <= ici.t <= fin + 10 and not tv.en_pause() and tv.ESSAI_MAX > 900
+    essai = ici.fichier.parent / 'essai.json'
+    essai.write_text(json.dumps({'voie': 'essai', 'debut': ici.t - 60, 'fin': ici.t + 900}))
+    tv.demarrer()
+    sid = jobs.submit('sauvegarde', 'vm-1', 'vm-1', 'planificateur')
+    assert tv.en_pause() and jobs._pick() is None and tv.pauses()[-1][0] == pytest.approx(time.time() - 60, abs=5)
+    essai.unlink()                                                 # version confirmée
+    assert not tv.en_pause() and jobs._pick()[0]['id'] == sid
+    essai.write_text(json.dumps({'voie': 'essai', 'debut': ici.t, 'fin': ici.t + 900}))
+    ici.passe(901)
+    assert not tv.en_pause()
 
 
 def test_configuration_signee_dans_l_arret(ici, monkeypatch):
@@ -343,34 +340,6 @@ def test_sauvegarde_de_kastel_due_pendant_la_pause_rattrapee(ici, monkeypatch):
     assert len(lances) == 1 and appbackup.etat()['last_slot'] == hier
     appbackup.tick(now + 60)
     assert len(lances) == 1
-
-
-@pytest.mark.parametrize('action', ['reboot', 'poweroff'])
-def test_bouton_redemarrer_eteindre(ici, monkeypatch, action):
-    lances = []
-    monkeypatch.setattr(systeme, '_run', lambda c: lances.append(c))
-    with tv.en_cours('sauvegarde'), pytest.raises(tv.Occupe) as e:
-        systeme.alimentation(action, 'essai')
-    assert e.value.a_confirmer and 'sauvegarde en cours' in str(e.value) and not tv.en_pause()
-    ici.poser()
-    for forcer in (False, True):
-        with pytest.raises(tv.EnPause):
-            systeme.alimentation(action, 'essai', forcer)
-    assert lances == [] and tv.en_pause()
-    ici.lever()
-    assert systeme.alimentation(action, 'essai')['ok'] and len(lances) == 1
-    with tv.en_cours('sauvegarde'):
-        assert systeme.alimentation(action, 'essai', True)['ok'] and len(lances) == 2
-
-
-def test_certificat_relance_le_service_sans_couper(ici, monkeypatch):
-    from fastapi import HTTPException
-    with tv.en_cours('sauvegarde'), pytest.raises(tv.Occupe):
-        systeme.importer_certificat('x', 'y', 'essai')
-    assert not tv.en_pause()
-    with pytest.raises(HTTPException) as e:                        # certificat illisible : pause levée
-        systeme.importer_certificat('x', 'y', 'essai')
-    assert e.value.status_code == 400 and not tv.en_pause()
 
 
 def test_restauration_de_kastel_annoncee_jusqu_au_redemarrage(ici, monkeypatch):

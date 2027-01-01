@@ -125,13 +125,19 @@
     h('div', { class: 'btn-row' }, h('button', { class: 'btn btn-primary', type: 'submit' }, K.icon('save'), 'Enregistrer'))), null, 'scroll-text'));
   }
 
+  // page Système immuable : le certificat s'y change, son empreinte est épinglée ailleurs
+  IMMUABLE_CARTES.push({
+    si: () => true, brancher() {},
+    html: () => imCarte('alerte', K.t('Certificat : agents et plugin'), imNote(K.t('Navigateurs, agents Hyper-V et plugin du vSphere Client gardent l\'empreinte du certificat. Après l\'avoir changé : enrôler de nouveau les agents, réenregistrer le plugin.')))
+  });
+
   /* ------------------------------------------------------------------ système (règle commune § 3.3) */
   K.pages.system = {
     title: 'Système',
     async render(el) {
       const s = await K.get('/api/v1/system');
       const net = s.network || {}, cert = s.certificate || {};
-      el.append(K.pageHead(null, 'Machine, nom d\'hôte, heure et NTP, réseau de management, certificat HTTPS et alimentation de l\'appliance.'));
+      el.append(K.pageHead(null, 'Machine, nom d\'hôte, heure et NTP, réseau de management et certificat HTTPS de l\'appliance.'));
       el.append(K.card('Machine', K.summary([['Nom d\'hôte', s.hostname], ['Système', s.os], ['Version', 'kastel ' + s.version], ['Moteur de données', s.engine || '—'],
         ['En service depuis', s.uptime_s ? K.span(s.uptime_s) : '—'], ['Charge', s.load ? s.load.map((x) => K.num(x, 2)).join(' · ') : '—'],
         ['Mémoire', s.mem_total ? K.t('{l} libres sur {t}', { l: K.bytes(s.mem_available), t: K.bytes(s.mem_total) }) : '—'],
@@ -170,36 +176,11 @@
       h('div', { class: 'form-grid' }, K.field('Mode', mode), K.field('Adresse/préfixe', ip), K.field('Passerelle', gw), K.field('DNS', dns, 'Séparés par des virgules.'), K.field('Domaine de recherche', dom)),
       h('div', { class: 'btn-row' }, h('button', { class: 'btn btn-primary', type: 'submit' }, K.icon('save'), 'Enregistrer'))), null, 'network'));
       // ---------------------------------------------------------- certificat HTTPS
-      const crt = h('textarea', { class: 'input mono-sm', rows: 5, spellcheck: 'false', 'aria-label': 'Certificat (PEM)' });
-      const key = h('textarea', { class: 'input mono-sm', rows: 5, spellcheck: 'false', 'aria-label': 'Clé privée (PEM)' });
       el.append(K.card('Certificat HTTPS', h('div', { class: 'form' },
         K.summary([['Sujet', cert.subject], ['Émetteur', cert.self_signed ? h('span', {}, cert.issuer, ' ', K.pill('autosigné', 'off')) : cert.issuer],
           ['Validité', cert.not_after ? K.t('du {a} au {b}', { a: K.date(cert.not_before), b: K.date(cert.not_after) }) : '—'],
           ['Noms', (cert.names || []).join(', ')], ['Empreinte SHA-256', h('span', { class: 'mono-sm wrap' }, cert.sha256 || '—')]]),
-        K.advanced('Importer un certificat', h('div', { class: 'form' }, K.field('Certificat et chaîne (PEM)', crt), K.field('Clé privée (PEM, sans phrase de passe)', key),
-          h('div', { class: 'btn-row' }, K.btn('Importer', async () => {
-            const totp = await K.askTotp('Importer un certificat', 'Ce certificat identifie l\'appliance auprès des navigateurs, des agents et du plugin.');
-            if (totp === null) return;
-            await K.put('/api/v1/system/tls', { totp, certificate: crt.value, key: key.value });
-            K.toast('Certificat importé : le service redémarre, recharger la page.', 'ok', 9000);
-          }, 'btn-primary', {}, 'upload')))),
-        h('div', { class: 'btn-row' }, K.btn('Régénérer l\'autosigné', () => K.confirmDanger('Régénérer le certificat', 'Un nouveau certificat autosigné remplace le certificat actuel ; le navigateur et le plugin du vSphere Client devront accepter la nouvelle empreinte.', 'certificat', async (_n, totp) => {
-          await K.post('/api/v1/system/tls/selfsigned', { totp });
-          K.toast('Certificat régénéré : le service redémarre, recharger la page.', 'ok', 9000);
-        }), '', {}, 'rotate-ccw'))), null, 'lock-keyhole'));
-      // ---------------------------------------------------------- alimentation
-      // travail en cours : le refus le nomme, puis une seconde confirmation (nouvelle preuve) l'interrompt
-      const power = (action, titre, msg, forcer = false) => () => K.confirmDanger(titre, msg, s.hostname, async (_n, totp) => {
-        try { await K.post('/api/v1/system/power', { action, totp: totp || null, forcer }); } catch (e) {
-          if (forcer || e.status !== 409 || !(e.data && e.data.a_confirmer)) throw e;
-          power(action, titre, e.detail, true)();
-          return;
-        }
-        K.toast(action === 'reboot' ? 'Redémarrage dans quelques secondes.' : 'Arrêt dans quelques secondes.', 'ok', 9000);
-      });
-      el.append(K.card('Alimentation', h('div', { class: 'form' }, K.note('Pendant un travail en cours (sauvegarde, restauration, test…), une seconde confirmation est demandée : il serait interrompu.', 'info'),
-        h('div', { class: 'btn-row' }, K.btn('Redémarrer', power('reboot', 'Redémarrer l\'appliance', 'L\'interface et les sauvegardes planifiées sont indisponibles pendant le redémarrage.'), '', {}, 'rotate-ccw'),
-          K.btn('Éteindre', power('poweroff', 'Éteindre l\'appliance', 'Plus aucune sauvegarde ne tourne tant que la VM n\'est pas rallumée.'), 'btn-danger', {}, 'power'))), null, 'power'));
+        K.immuable ? h('p', {}, h('a', { href: '#/immuable' }, 'Importer ou refaire le certificat, redémarrer ou éteindre : page Système immuable.')) : null), null, 'lock-keyhole'));
     }
   };
 
