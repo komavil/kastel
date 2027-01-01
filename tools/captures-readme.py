@@ -111,10 +111,10 @@ def journal(page):
 # (nom de l'image, route, action, page entière) ; thème et langue dans le nom : <écran>-<dark|light>-<fr|en>
 PAGES = [
     ('dashboard-dark-en', 'dashboard', None, False), ('architecture-light-en', 'architecture', None, True),
-    ('vm-detail-light-fr', 'vms', lambda p: base.ligne(p, 'web-01'), False),
-    ('vm-detail-light-en', 'vms', lambda p: base.ligne(p, 'web-01'), False),
+    ('vm-detail-dark-fr', 'vms', lambda p: base.ligne(p, 'web-01'), False),
+    ('vm-detail-dark-en', 'vms', lambda p: base.ligne(p, 'web-01'), False),
     ('sla-dark-en', 'slas', lambda p: base.ligne(p, 'Gold'), False),
-    ('file-search-light-en', 'files?q=invoice*', None, False),
+    ('file-search-dark-en', 'files?q=invoice*', None, False),
     ('point-browsing-dark-fr', 'explore?mid=demo&vol=2&path=/etc', cocher, False),
     ('session-log-light-en', 'sessions', journal, False), ('ports-dark-en', 'ports', None, True),
     ('immutable-dark-en', 'immuable', None, True), ('immutable-integrity-light-fr', 'immuable?t=integrite', None, True),

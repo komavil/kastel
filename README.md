@@ -43,7 +43,7 @@ SQL Server, Active Directory, recovery plans and tape have not been tried on rea
 
 | | |
 |---|---|
-| ![Virtual machine](docs/screenshots/vm-detail-light-en.png) | ![File search](docs/screenshots/file-search-light-en.png) |
+| ![Virtual machine](docs/screenshots/vm-detail-dark-en.png) | ![File search](docs/screenshots/file-search-dark-en.png) |
 
 Keep the repository passphrase safe: without it, backups cannot be read.
 

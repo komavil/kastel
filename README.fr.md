@@ -8,7 +8,7 @@
 **Sauvegarde et reprise de machines virtuelles** : VMware vSphere, Proxmox VE et Hyper-V. Chaque point peut être démarré sur un réseau
 isolé pour prouver qu'il fonctionne. Version alpha. *[English](README.md)*
 
-![Virtual machine](docs/screenshots/vm-detail-light-fr.png)
+![Virtual machine](docs/screenshots/vm-detail-dark-fr.png)
 
 ## Télécharger
 
