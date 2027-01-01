@@ -16,7 +16,7 @@ CODE = ['server/kastel']
 UNITES = 'appliance/systemd'
 UNITES_PAQUETS: set[str] = {'open-vm-tools.service'}
 PROPRES = {'kastel-ctl', 'kastel', 'socle'}           # posés par l'image de kastel et par la pose du socle
-COMMANDES = {'iscsiadm': 'open-iscsi', 'lsscsi': 'lsscsi', 'mtx': 'mtx', 'sg_read_attr': 'sg3-utils', 'ntfs-3g': 'ntfs-3g',
+COMMANDES = {'iscsiadm': 'open-iscsi', 'lsscsi': 'lsscsi', 'mtx': 'mtx', 'mt-st': 'mt-st', 'sg_read_attr': 'sg3-utils', 'ntfs-3g': 'ntfs-3g',
              'rpcclient': 'smbclient', 'sftp': 'openssh-client', 'ssh-keygen': 'openssh-client',
              'ssh-keyscan': 'openssh-client'}          # commande -> paquet de l'image de kastel
 MODULES_PROPRES = {'kastel', 'ksocle', 'repli'}
