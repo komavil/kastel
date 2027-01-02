@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+**by [Komavil](https://komavil.eu)** · [GitHub](https://github.com/komavil) · [YouTube](https://www.youtube.com/@komavil)
+
 **Backup and recovery for virtual machines**: VMware vSphere, Proxmox VE and Hyper-V. Every restore point can be started on an isolated
 network to prove it works. Alpha version. *[Français](README.fr.md)*
 
