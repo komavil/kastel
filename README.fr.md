@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+**by [Komavil](https://komavil.eu)** · [GitHub](https://github.com/komavil) · [YouTube](https://www.youtube.com/@komavil)
+
 **Sauvegarde et reprise de machines virtuelles** : VMware vSphere, Proxmox VE et Hyper-V. Chaque point peut être démarré sur un réseau
 isolé pour prouver qu'il fonctionne. Version alpha. *[English](README.md)*
 
